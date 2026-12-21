@@ -147,6 +147,10 @@ body{padding-block:14px 120px}
 #app>.tab{width:100%;box-sizing:border-box}
 .dex{grid-template-columns:repeat(auto-fill,minmax(min(76px,100%),1fr))}
 .dexc{overflow-wrap:anywhere;word-break:keep-all;text-align:center}
+.scns{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.scn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 4px 6px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;word-break:keep-all}
+.scn img{width:100%;height:auto;aspect-ratio:200/155;object-fit:cover;border-radius:10px;display:block}
+.scn[aria-pressed="true"]{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun);font-weight:700}
 .stickers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .stk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2px dashed var(--line);border-radius:14px;background:#fff;color:#8a93a6;font-size:12px;text-align:center;word-break:keep-all}
 .stk b{font-size:28px;line-height:1.1;filter:grayscale(1);opacity:.5}
@@ -431,7 +435,7 @@ header p{font-size:14px}
     <div class="group">
       <div class="label">무대 배경
         <button class="chip sm" id="music" aria-pressed="false">배경 음악</button></div>
-      <div class="chips" id="scenes"></div>
+      <div class="scns" id="scenes"></div>
     </div>
   </section>
 
@@ -462,6 +466,7 @@ header p{font-size:14px}
       <div class="label">🦖 공룡 도감 <span class="note" id="dexCount"></span></div>
       <p class="note">공룡 밑그림을 색칠해서 살리면 칸이 채워져요. 빈 칸을 누르면 바로 색칠하러 가요.</p>
       <div class="dex" id="dex"></div>
+      <button class="btn" id="dexMore" type="button" aria-expanded="false">모두 보기</button>
     </div>
     <div class="group">
       <div class="label">친구 꾸미기</div>
@@ -815,8 +820,47 @@ const DINO_INFO={
   raptor:['벨로키랍터','몸집이 칠면조만 했고 아주 빨랐어요.'],
   egg:['아기 공룡','공룡은 알을 깨고 태어났어요.'],
   mosa:['모사사우루스','바다에 살던 커다란 파충류예요. 공룡은 아니에요!'],
+  dino09:['이구아노돈','엄지손가락이 뾰족한 가시처럼 생겼어요.'],
+  dino10:['아마르가사우루스','목과 등에 긴 가시가 두 줄로 나 있어요.'],
+  dino11:['알로사우루스','티라노사우루스보다 훨씬 먼저 살았던 사냥꾼이에요.'],
+  dino12:['카르노타우루스','눈 위에 황소처럼 뿔이 두 개 있어요.'],
+  dino14:['플레시오사우루스','목이 길고 지느러미로 헤엄쳤어요. 공룡은 아니에요!'],
+  dino15:['마이아사우라','이름이 착한 엄마 도마뱀이라는 뜻이에요.'],
+  dino16:['오비랍토르','새처럼 부리가 있고 알을 품었어요.'],
+  dino17:['갈리미무스','타조처럼 생겼고 아주 빨리 달렸어요.'],
+  dino18:['딜로포사우루스','머리 위에 볏이 두 개 나란히 있어요.'],
+  dino19:['니게르사우루스','입이 넓적하고 이빨이 500개쯤 있었어요.'],
+  dino20:['기가노토사우루스','티라노사우루스만큼 커다란 사냥꾼이었어요.'],
+  dino21:['코리토사우루스','머리에 둥근 투구 같은 볏이 있어요.'],
+  dino22:['프로토케라톱스','몸집이 양만 하고 목에 넓은 장식이 있어요.'],
+  dino23:['켄트로사우루스','등에는 골판, 꼬리에는 긴 가시가 있어요.'],
+  dino24:['데이노니쿠스','뒷발에 낫처럼 휜 큰 발톱이 있어요.'],
+  dino25:['콤프소그나투스','닭만 한 아주 작은 공룡이에요.'],
+  dino26:['타페자라','머리에 돛처럼 큰 볏이 있어요. 공룡은 아니에요!'],
+  dino27:['테리지노사우루스','손톱이 아주 길지만 풀을 먹었어요.'],
+  dino28:['사우로펠타','온몸이 단단한 갑옷으로 덮여 있어요.'],
+  dino29:['에드몬토사우루스','오리처럼 입이 넓적하고 작은 이빨이 아주 많아요.'],
+  dino30:['스티라코사우루스','목 장식에 긴 뿔이 여러 개 나 있어요.'],
+  dino31:['오우라노사우루스','등에 높은 돛이 있고 풀을 먹었어요.'],
+  dino32:['바리오닉스','커다란 엄지 발톱으로 물고기를 잡았어요.'],
+  dino33:['트로오돈','눈이 크고 아주 똑똑한 공룡이었어요.'],
+  dino34:['코엘로피시스','뼛속이 비어 있어서 몸이 가볍고 빨랐어요.'],
+  dino35:['수코미무스','악어처럼 주둥이가 길고 물고기를 먹었어요.'],
+  dino36:['미크로랍토르','팔과 다리에 모두 날개 깃털이 있었어요.'],
+  dino37:['프시타코사우루스','앵무새처럼 부리가 있어요.'],
+  dino38:['헤레라사우루스','아주 오래전, 공룡 시대 초기에 살았어요.'],
+  dino39:['이크티오사우루스','돌고래처럼 생겼고 바다에서 살았어요. 공룡은 아니에요!'],
+  dino40:['람포린쿠스','긴 꼬리 끝이 연처럼 생겼어요. 공룡은 아니에요!'],
+  dino41:['디메트로돈','등에 큰 돛이 있어요. 공룡보다 먼저 살았어요!'],
+  dino42:['케찰코아틀루스','날개를 펴면 작은 비행기만큼 컸어요. 공룡은 아니에요!'],
+  dino43:['크리올로포사우루스','추운 남극에서 화석이 발견됐어요.'],
+  dino44:['코스모케라톱스','얼굴과 목 장식에 뿔이 열다섯 개나 있어요.'],
+  dino45:['친타오사우루스','머리 위에 길쭉한 볏이 솟아 있어요.'],
+  dino46:['코리아케라톱스','우리나라에서 화석이 발견된 공룡이에요.'],
+  dino47:['레갈리케라톱스','목 장식이 왕관처럼 생겼어요.'],
+  dino49:['시조새','날개와 깃털이 있고 부리에 이빨이 있었어요.'],
 };
-const FACE={trex:1,ptera:1};
+const FACE={dino15:1,dino20:1,dino21:1,dino25:1,dino30:1,dino40:1,dino45:1,dino46:1};   // 오른쪽을 보는 그림 (나머지는 왼쪽)
 function josa(w,a,b){const c=w.charCodeAt(w.length-1);if(c<0xAC00||c>0xD7A3)return w+b;return w+((c-0xAC00)%28?a:b)}
 function sketchName(k){for(const g of LINEART.LIST)for(const [kk,n] of g.items)if(kk===k)return n;return k}
 function speakName(k){return DINO_INFO[k]?DINO_INFO[k][0]:sketchName(k)}
@@ -831,7 +875,8 @@ Object.assign(MOTIONS,{
   tail:{name:'🦖 꼬리 흔들기',f:(t,w)=>({y:-Math.abs(Math.sin(t*2.5))*4,rot:0,sx:1,sy:1,amp:0,freq:1,spd:1,cols:{amp:w*0.07,spd:6,freq:0.6,side:1}})},
   flap:{name:'🦖 날개 펄럭',f:(t,w)=>({y:-VH*0.2-Math.sin(t*4.5)*16,rot:Math.sin(t*1.3)*0.08,sx:1,sy:1,amp:0,freq:1,spd:1,cols:{amp:w*0.12,spd:9,freq:0,side:0},flying:true})},
 });
-function defaultMotion(k){return k==='ptera'?'flap':k==='mosa'?'tail':k==='egg'?'dance':'stomp'}
+const FLYERS=["ptera", "dino26", "dino36", "dino40", "dino42", "dino49"],SWIMMERS=["mosa", "dino14", "dino39"];
+function defaultMotion(k){return FLYERS.includes(k)?'flap':SWIMMERS.includes(k)?'tail':k==='egg'?'dance':'stomp'}
 
 /* --- 효과음(쿵·크앙·휘익)은 뺐어요 --- */
 /* 효과음은 뺐어요 (말소리·목소리·배경 음악만 남김) */
@@ -865,8 +910,48 @@ const NAME_EN={trex:'Tyrannosaurus',triceratops:'Triceratops',brachio:'Brachiosa
 const FACT_EN={trex:'Its teeth were as big as bananas.',triceratops:'It had three horns on its face.',brachio:'Its neck was so long it ate leaves from tall trees.',
   stego:'It had big plates along its back.',ankylo:'It had a hard club at the end of its tail.',pachy:'Its skull was very thick and hard.',
   ptera:'It was a flying reptile. Not a dinosaur!',spino:'It had a big sail on its back and ate fish.',parasaur:'It may have made a toot sound with its crest.',
-  raptor:'It was as small as a turkey and very fast.',egg:'Dinosaurs hatched from eggs.',mosa:'It was a big reptile that lived in the sea. Not a dinosaur!'};
-const STICKER_EN={'아기 탐험가':'Little explorer','공룡 친구':'Dino buddy','공룡 탐험대장':'Dino expedition leader','공룡 박사':'Dino expert'};
+  raptor:'It was as small as a turkey and very fast.',egg:'Dinosaurs hatched from eggs.',mosa:'It was a big reptile that lived in the sea. Not a dinosaur!',
+  dino09:"Its thumbs were shaped like spikes.",
+  dino10:"It had two rows of long spines on its neck and back.",
+  dino11:"It was a hunter that lived long before Tyrannosaurus.",
+  dino12:"It had two horns above its eyes, like a bull.",
+  dino14:"It had a long neck and swam with flippers. Not a dinosaur!",
+  dino15:"Its name means good mother lizard.",
+  dino16:"It had a beak and sat on its eggs like a bird.",
+  dino17:"It looked like an ostrich and ran very fast.",
+  dino18:"It had two crests side by side on its head.",
+  dino19:"It had a wide mouth with about 500 teeth.",
+  dino20:"It was a hunter as big as Tyrannosaurus.",
+  dino21:"It had a round crest like a helmet.",
+  dino22:"It was as big as a sheep and had a wide neck frill.",
+  dino23:"It had plates on its back and long spikes on its tail.",
+  dino24:"It had a big curved claw on each foot.",
+  dino25:"It was a tiny dinosaur, about as big as a chicken.",
+  dino26:"It had a big crest like a sail. Not a dinosaur!",
+  dino27:"It had very long claws, but it ate plants.",
+  dino28:"Its body was covered in hard armor.",
+  dino29:"It had a wide mouth like a duck and lots of tiny teeth.",
+  dino30:"It had many long horns on its neck frill.",
+  dino31:"It had a tall sail on its back and ate plants.",
+  dino32:"It caught fish with its huge thumb claws.",
+  dino33:"It had big eyes and was a very smart dinosaur.",
+  dino34:"Its bones were hollow, so it was light and fast.",
+  dino35:"It had a long snout like a crocodile and ate fish.",
+  dino36:"It had wing feathers on both its arms and legs.",
+  dino37:"It had a beak like a parrot.",
+  dino38:"It lived very long ago, when dinosaurs were just beginning.",
+  dino39:"It looked like a dolphin and lived in the sea. Not a dinosaur!",
+  dino40:"The tip of its long tail looked like a kite. Not a dinosaur!",
+  dino41:"It had a big sail and lived before the dinosaurs!",
+  dino42:"With open wings it was as big as a small plane. Not a dinosaur!",
+  dino43:"Its fossils were found in icy Antarctica.",
+  dino44:"It had fifteen horns on its face and frill.",
+  dino45:"It had a tall crest on top of its head.",
+  dino46:"Its fossils were found in Korea.",
+  dino47:"Its neck frill looked like a crown.",
+  dino49:"It had wings, feathers, and teeth in its beak.",
+};
+const STICKER_EN={'아기 탐험가':'Little explorer','공룡 친구':'Dino buddy','공룡 탐험대장':'Dino expedition leader','공룡 박사':'Dino expert','공룡 대장':'Dino captain','화석 발굴왕':'Fossil hunter','공룡 왕':'Dino king'};
 const nameEn=k=>NAME_EN[k]||'';
 
 /* --- 팔다리 (관절) --- */
@@ -949,49 +1034,12 @@ function partAngle(p,m,tt){const ph=p.side?Math.PI:0,sx=p.sx;
 
 /* ================= 배경 ================= */
 function grad(a,b){const g=ctx.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,a);g.addColorStop(1,b);ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
-function stars(t,n,col){for(let i=0;i<n;i++){const sx=(i*137)%VW, sy=(i*71)%(GROUND-40);ctx.globalAlpha=0.45+0.55*Math.abs(Math.sin(t*1.7+i));ctx.fillStyle=col;ctx.fillRect(sx,sy,3,3)}ctx.globalAlpha=1}
 function clouds(t,a){ctx.fillStyle='rgba(255,255,255,'+(a||.9)+')';[[(t*14)%(VW+200)-100,90],[(t*9+400)%(VW+200)-100,150]].forEach(([cx,cy])=>{ctx.beginPath();ctx.arc(cx,cy,24,0,7);ctx.moveTo(cx+58,cy-10);ctx.arc(cx+28,cy-10,30,0,7);ctx.moveTo(cx+82,cy);ctx.arc(cx+60,cy,22,0,7);ctx.fill()})}
 // 움직이지 않는 부분(뒷벽·바닥·커튼)은 한 번만 그려 두고 다시 씀
-let thBase=null,thFg=null;
 function curtainPanel(g,x0,dir,w,folds,H){
   for(let k=0;k<folds;k++){const xa=x0+dir*k*w/folds,xb=x0+dir*(k+1)*w/folds;
     const cg=g.createLinearGradient(Math.min(xa,xb),0,Math.max(xa,xb),0);cg.addColorStop(0,'#8E1426');cg.addColorStop(0.5,'#D7263D');cg.addColorStop(1,'#8E1426');
     g.fillStyle=cg;g.fillRect(Math.min(xa,xb),0,Math.abs(xb-xa)+0.5,H)}}
-function buildTheater(){
-  const mk=()=>{const c=document.createElement('canvas');c.width=VW*2;c.height=VH*2;const g=c.getContext('2d');g.scale(2,2);return [c,g]};
-  const [b,g]=mk();
-  const gr=g.createLinearGradient(0,0,0,GROUND);gr.addColorStop(0,'#24163A');gr.addColorStop(1,'#4B2C63');g.fillStyle=gr;g.fillRect(0,0,VW,VH);
-  g.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<9;i++)g.fillRect(130+i*62,70,30,GROUND-70);
-  const f=g.createLinearGradient(0,GROUND,0,VH);f.addColorStop(0,'#D99A5B');f.addColorStop(1,'#A86A35');g.fillStyle=f;g.fillRect(0,GROUND,VW,VH-GROUND);
-  g.strokeStyle='rgba(90,50,20,.35)';g.lineWidth=2;
-  for(let i=-6;i<=6;i++){g.beginPath();g.moveTo(VW/2+i*60,GROUND);g.lineTo(VW/2+i*110,VH);g.stroke()}
-  g.beginPath();g.moveTo(0,GROUND+40);g.lineTo(VW,GROUND+40);g.stroke();g.fillStyle='#7A4520';g.fillRect(0,GROUND-6,VW,8);
-  const [fc,h]=mk();
-  function curtain(x0,dir){const w=125,folds=5;
-    for(let k=0;k<folds;k++){const xa=x0+dir*k*w/folds,xb=x0+dir*(k+1)*w/folds;
-      const cg=h.createLinearGradient(Math.min(xa,xb),0,Math.max(xa,xb),0);cg.addColorStop(0,'#8E1426');cg.addColorStop(0.5,'#D7263D');cg.addColorStop(1,'#8E1426');
-      h.fillStyle=cg;h.beginPath();h.moveTo(xa,0);h.lineTo(xb,0);
-      const pull=dir*(k+1)*12;h.quadraticCurveTo(xb-pull,VH*0.55,xb-pull*0.4,VH);h.lineTo(xa-pull*0.4,VH);h.quadraticCurveTo(xa-pull+dir*12,VH*0.55,xa,0);h.fill()}
-    h.fillStyle='#F2C14E';h.beginPath();h.ellipse(x0+dir*70,VH*0.52,14,26,0,0,7);h.fill()}
-  curtain(0,1);curtain(VW,-1);
-  h.fillStyle='#B81D33';h.beginPath();h.moveTo(0,0);h.lineTo(VW,0);h.lineTo(VW,52);
-  for(let x=VW;x>=0;x-=50)h.quadraticCurveTo(x-25,92,x-50,52);h.closePath();h.fill();
-  h.strokeStyle='#F2C14E';h.lineWidth=5;h.beginPath();h.moveTo(0,54);for(let x=0;x<=VW;x+=50)h.quadraticCurveTo(x+25,94,x+50,54);h.stroke();
-  thBase=b;thFg=fc;
-}
-function drawTheater(t){
-  if(!thBase)buildTheater();
-  ctx.drawImage(thBase,0,0,VW,VH);
-  const sway=Math.sin(t*0.6)*40;
-  [[260+sway,'255,236,170'],[540-sway,'190,220,255']].forEach(([x,c])=>{
-    const sp=ctx.createRadialGradient(x,GROUND+20,10,x,GROUND+20,170);sp.addColorStop(0,`rgba(${c},.55)`);sp.addColorStop(1,`rgba(${c},0)`);
-    ctx.fillStyle=sp;ctx.beginPath();ctx.ellipse(x,GROUND+20,170,55,0,0,7);ctx.fill();
-    ctx.fillStyle=`rgba(${c},.13)`;ctx.beginPath();ctx.moveTo(x-18,60);ctx.lineTo(x+18,60);ctx.lineTo(x+150,GROUND+20);ctx.lineTo(x-150,GROUND+20);ctx.fill()});
-  ctx.drawImage(thFg,0,0,VW,VH);
-  for(let i=0;i<16;i++){ctx.fillStyle=`rgba(255,240,170,${0.5+0.5*Math.abs(Math.sin(t*2+i))})`;ctx.beginPath();ctx.arc(25+i*50,30,5,0,7);ctx.fill()}
-}
-
-/* --- 장면 바꿀 때 커튼 닫혔다 열리기 --- */
 let curtainFx=null;
 function curtainTransition(sceneKey,title,done){sfx.swoosh();curtainFx={t0:rt(),title,mid:()=>{setScene(sceneKey)},done,midDone:false}}
 function tickCurtain(){if(!curtainFx)return 0;const e=rt()-curtainFx.t0;
@@ -1003,7 +1051,8 @@ function drawCurtainOverlay(q){if(q<=0)return;const half=VW/2*Math.min(1,q)+2;
   if(q>0.95&&curtainFx&&curtainFx.title){ctx.fillStyle='#FFE7A3';ctx.font='700 64px Gaegu, "Gowun Dodum", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(curtainFx.title,VW/2,VH/2);ctx.textAlign='left';ctx.textBaseline='alphabetic'}}
 
-/* 배경 그림 (bg 폴더). 아직 못 불러왔으면 예전처럼 코드로 그려요 */
+/* 배경 그림 (bg 폴더) */
+const SKY={theater:['#3A2458','#8A5A36'],field:['#C6E5F0','#B9D27E'],sea:['#C6E5F0','#F3DDA8'],snow:['#C9E4F0','#F4F7FA'],night:['#232A55','#2C4A4C'],space:['#2B2352','#B9B6CC'],dino:['#F3C9BE','#C9B27A'],deep:['#8CCFD2','#F0DCB0'],castle:['#F6D3CC','#C9BBA8']};
 const BG={};
 ['theater','field','sea','snow','night','space','dino','deep','castle'].forEach((k,i)=>{const im=new Image();BG[k]=im;setTimeout(()=>{im.src='bg/'+k+'.jpg'},i?600+i*150:0)});
 const dot=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
@@ -1028,30 +1077,10 @@ function sceneFx(t){
 }
 function drawScene(t){
   const bg=BG[scene];if(bg&&bg.complete&&bg.naturalWidth){ctx.drawImage(bg,0,0,VW,VH);sceneFx(t);return}
-  if(scene==='theater'){drawTheater(t);return}
-  if(scene==='night'){grad('#141A3C','#3C3570');stars(t,40,'#FFF7C2');
-    ctx.fillStyle='#FFF1A8';ctx.beginPath();ctx.arc(650,95,40,0,7);ctx.fill();ctx.fillStyle='#262A5A';ctx.beginPath();ctx.arc(668,82,36,0,7);ctx.fill();
-    ctx.fillStyle='#4A3F7A';ctx.fillRect(0,GROUND,VW,VH-GROUND)}
-  else if(scene==='space'){grad('#06061A','#24124A');stars(t,70,'#FFFFFF');
-    ctx.fillStyle='#FF9D5C';ctx.beginPath();ctx.arc(640,120,46,0,7);ctx.fill();
-    ctx.strokeStyle='#FFD46A';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(640,120,78,16,-0.3,0,7);ctx.stroke();
-    ctx.fillStyle='#8FD3FF';ctx.beginPath();ctx.arc(120+Math.sin(t*0.3)*10,90,18,0,7);ctx.fill();
-    ctx.fillStyle='#8C8FA8';ctx.fillRect(0,GROUND,VW,VH-GROUND);
-    ctx.fillStyle='#6E7189';[[120,GROUND+40,30],[420,GROUND+60,22],[680,GROUND+35,26]].forEach(([a,b,r])=>{ctx.beginPath();ctx.ellipse(a,b,r,r*0.35,0,0,7);ctx.fill()})}
-  else if(scene==='snow'){grad('#B8C9DD','#E8EEF6');
-    ctx.fillStyle='#F7FAFF';ctx.beginPath();ctx.ellipse(200,GROUND+10,280,60,0,Math.PI,0);ctx.ellipse(640,GROUND+10,260,80,0,Math.PI,0);ctx.fill();
-    ctx.fillRect(0,GROUND,VW,VH-GROUND);
-    ctx.fillStyle='#2F7D5B';[[90,GROUND],[720,GROUND]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(a,b-120);ctx.lineTo(a-40,b);ctx.lineTo(a+40,b);ctx.fill()});
-    ctx.fillStyle='#FFFFFF';for(let i=0;i<60;i++){const sx=((i*97)+Math.sin(t+i)*20)%VW, sy=((i*53)+t*(30+i%5*10))%VH;ctx.beginPath();ctx.arc((sx+VW)%VW,sy,2+(i%3),0,7);ctx.fill()}}
-  else if(scene==='paper'){ctx.fillStyle='#FBFBF7';ctx.fillRect(0,0,VW,VH);
+  if(scene==='paper'){ctx.fillStyle='#FBFBF7';ctx.fillRect(0,0,VW,VH);
     ctx.strokeStyle='#D6DCE6';ctx.lineWidth=1;for(let y=40;y<VH;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(VW,y);ctx.stroke()}
     ctx.strokeStyle='#9AA7C0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,GROUND);ctx.lineTo(VW,GROUND);ctx.stroke()}
-  else {grad('#9FD8FF','#E4F5FF');ctx.fillStyle='#FFD24A';ctx.beginPath();ctx.arc(680,90,44,0,7);ctx.fill();clouds(t);
-    if(scene==='sea'){ctx.fillStyle='#4CB3E8';ctx.fillRect(0,GROUND-90,VW,90);ctx.strokeStyle='#E8F7FF';ctx.lineWidth=3;
-      for(let r=0;r<3;r++){ctx.beginPath();for(let x=0;x<=VW;x+=10){const y=GROUND-70+r*24+Math.sin(x/40+t*2+r)*5;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
-      ctx.fillStyle='#F2D59A';ctx.fillRect(0,GROUND,VW,VH-GROUND)}
-    else{ctx.fillStyle='#8FD18A';ctx.beginPath();ctx.ellipse(170,GROUND+10,260,80,0,Math.PI,0);ctx.ellipse(620,GROUND+10,280,70,0,Math.PI,0);ctx.fill();
-      ctx.fillStyle='#5DBB63';ctx.fillRect(0,GROUND,VW,VH-GROUND);ctx.fillStyle='#FF7DA0';for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(40+i*92,GROUND+40+(i%2)*30,5,0,7);ctx.fill()}}}
+  else{grad(...(SKY[scene]||SKY.field));ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(0,GROUND-60,VW,VH)}   // 그림이 뜨기 전 잠깐 보이는 바탕색
 }
 
 /* ================= 친구 ================= */
@@ -1214,7 +1243,8 @@ $('size').oninput=e=>{if(sel)sel.scale=e.target.value/100;$('sizeV').textContent
 $('remove').onclick=()=>{if(!sel)return;chars=chars.filter(c=>c!==sel);sel=chars[chars.length-1]||null;renderFriends();syncControls();
   toast.textContent=chars.length?'친구가 상자로 돌아갔어요.':'무대가 비었어요. 친구 상자에서 불러오거나 새로 그려 봐요.'};
 const scenesEl=$('scenes');
-Object.entries(SCENES).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=v;b.dataset.k=k;b.setAttribute('aria-pressed',String(k===scene));
+Object.entries(SCENES).forEach(([k,v])=>{const b=document.createElement('button');b.className='scn';b.dataset.k=k;b.setAttribute('aria-pressed',String(k===scene));
+  const im=document.createElement('img');im.src='bg/t-'+k+'.jpg';im.alt='';im.width=200;im.height=155;b.append(im,v);
   b.onclick=()=>{setScene(k);announce(v,SCENE_EN[k])};scenesEl.appendChild(b)});
 // 웹(아이폰 사파리 등)에서는 공유 창으로 '사진에 저장'·보내기
 async function webShare(blob,name,title){try{if(!navigator.canShare||!window.File)return false;const f=new File([blob],name,{type:blob.type});
@@ -1346,7 +1376,7 @@ const KEY='living-drawing-box-v1';
 /* v4.2: 그림이 많아지면 폰 기본 저장 공간(localStorage, 약 5MB)이 금방 차서, 큰 그림 기록은 IndexedDB에 넣는다.
    - 예전 기록(localStorage)은 처음 열 때 한 번 옮기고 지운다 (옛 백업 파일을 불러와도 같은 방법으로 옮겨짐)
    - 저장에 실패하면 조용히 넘어가지 않고 화면에 알려 준다 */
-const KV={db:'doodle-data',store:'kv'},kvMem={},KV_KEYS=['living-drawing-box-v1','doodle-stage-v1','doodle-draw-v1'];
+const KV={db:'doodle-data',store:'kv'},kvMem={},KV_KEYS=['living-drawing-box-v1','doodle-stage-v1','doodle-draw-v1','doodle-dex-v1'];
 let kvOK=true;
 function kvDB(){return new Promise(res=>{try{const r=indexedDB.open(KV.db);r.onupgradeneeded=()=>{try{r.result.createObjectStore(KV.store)}catch(e){}};
   r.onsuccess=()=>{const db=r.result;if(!db.objectStoreNames.contains(KV.store)){db.close();res(null);return}res(db)};r.onerror=()=>res(null)}catch(e){res(null)}})}
@@ -1382,210 +1412,9 @@ function renderBox(){
     d.onclick=go;d.onkeydown=e=>{if(e.key==='Enter')go()};el.appendChild(d)});
 }
 
-/* ================= 밑그림 (1000x900 기준, 직접 그린 선화) ================= */
+/* ================= 밑그림 (1000x900 기준, 선 좌표는 sketches.js) ================= */
 const LINEART=(function(){
-  let X=null;
   const W='#FFFFFF',K='#222222';
-  function sh(path){X.fillStyle=W;X.fill(path);X.stroke(path)}
-  function E(x,y,rx,ry,r){const p=new Path2D();p.ellipse(x,y,rx,ry,r||0,0,Math.PI*2);sh(p);return p}
-  function C(x,y,r){return E(x,y,r,r)}
-  function P(d){const p=new Path2D(d);sh(p);return p}
-  function L(d){X.stroke(new Path2D(d))}            // 선만
-  function D(x,y,r){X.fillStyle=K;X.beginPath();X.arc(x,y,r,0,7);X.fill()}  // 까만 점
-  function eyes(x1,x2,y,r){[x1,x2].forEach(x=>{D(x,y,r||15);X.fillStyle=W;X.beginPath();X.arc(x-(r||15)*0.35,y-(r||15)*0.4,(r||15)*0.35,0,7);X.fill()})}
-  function smile(x,y,w){L(`M${x-w} ${y} Q${x} ${y+w*0.8} ${x+w} ${y}`)}
-  function T(d){const w=X.lineWidth;X.lineWidth=w*0.55;X.stroke(new Path2D(d));X.lineWidth=w}   // 가는 결 선
-  function eyeR(x,y,r){E(x,y,r*1.2,r*0.95);D(x+r*0.2,y,r*0.62);X.fillStyle=W;X.beginPath();X.arc(x+r*0.02,y-r*0.28,r*0.24,0,7);X.fill()}
-  function feet(y){E(395,y,62,34);E(605,y,62,34)}
-  function base(by){E(500,by||610,205,155)}         // 동물 몸통
-  const A={
-  /* ---------- 12간지 ---------- */
-  rat(){P('M680 650 Q850 640 860 540 Q870 450 800 470');feet(745);base();C(370,235,78);C(630,235,78);C(370,235,45);C(630,235,45);C(500,370,150);
-    E(500,440,40,28);D(500,428,10);eyes(445,555,360);smile(500,455,30);L('M420 430 L330 410 M420 445 L330 455 M580 430 L670 410 M580 445 L670 455');E(500,620,110,90)},
-  ox(){feet(750);base(610);P('M370 270 Q300 250 290 170 Q340 220 400 240 Z');P('M630 270 Q700 250 710 170 Q660 220 600 240 Z');
-    E(335,330,60,30,-0.4);E(665,330,60,30,0.4);C(500,360,150);E(500,440,95,62);D(465,440,10);D(535,440,10);eyes(445,555,330);
-    E(420,610,45,35);E(590,580,55,40);E(540,680,40,30)},
-  tiger(){P('M690 640 Q820 650 830 560 Q840 500 800 490');feet(750);base();C(385,245,48);C(615,245,48);C(385,245,24);C(615,245,24);C(500,365,155);
-    E(500,435,70,50);D(500,418,12);eyes(440,560,355);smile(500,450,28);L('M500 225 L500 265 M470 230 L478 262 M530 230 L522 262 M352 350 L392 360 M352 385 L392 385 M648 350 L608 360 M648 385 L608 385');
-    L('M360 560 Q390 590 360 620 M640 560 Q610 590 640 620 M440 500 Q470 520 440 545 M560 500 Q530 520 560 545');E(500,630,100,85)},
-  rabbit(){C(700,640,45);feet(750);base();E(440,170,42,125,-0.12);E(560,170,42,125,0.12);E(440,175,18,85,-0.12);E(560,175,18,85,0.12);C(500,380,145);
-    E(500,435,22,15);eyes(445,555,370);L('M500 450 L500 470 M475 480 Q500 495 525 480');E(405,425,25,14);E(595,425,25,14);E(500,630,105,90)},
-  dragon(){P('M690 650 Q860 660 880 540 Q895 460 950 470 Q900 430 860 480 Q840 600 700 600 Z');feet(755);
-    P('M340 520 L360 470 L385 500 L405 455 L430 490 L455 450 L480 485 L500 445 L520 485 L545 450 L570 490 L595 455 L615 500 L640 470 L660 520 Z');base();
-    P('M410 260 L380 150 L440 230 Z');P('M590 260 L620 150 L560 230 Z');C(500,360,140);E(500,445,105,62);D(460,445,10);D(540,445,10);eyes(445,555,335);
-    L('M400 440 Q330 430 300 470 M600 440 Q670 430 700 470');E(500,630,105,85);L('M420 600 L580 600 M420 640 L580 640')},
-  snake(){E(500,720,260,95);E(500,620,200,80);E(500,530,140,65);P('M470 520 Q430 420 470 330 L530 330 Q570 420 530 520 Z');C(500,290,95);
-    eyes(462,538,275,12);P('M490 370 L490 420 L475 440 M490 420 L505 440');L('M455 320 Q500 345 545 320');L('M300 720 Q320 700 340 720 M660 720 Q680 700 700 720 M420 620 Q440 600 460 620 M560 620 Q580 600 600 620')},
-  horse(){P('M690 560 Q790 560 800 700 Q760 650 700 640 Z');E(420,760,40,30);E(600,760,40,30);E(480,610,230,135);
-    P('M330 560 Q300 420 360 320 L460 380 Q400 450 420 560 Z');P('M310 180 L330 110 L360 175 Z');P('M380 175 L405 105 L425 180 Z');
-    E(370,250,85,115,-0.35);E(320,330,55,42,-0.35);D(300,325,8);D(330,338,8);eyes(355,410,215,13);
-    P('M380 160 Q440 200 450 300 Q470 360 440 440 Q420 360 400 300 Z')},
-  sheep(){feet(750);[[340,560],[380,480],[470,450],[560,455],[640,500],[670,590],[620,680],[520,710],[410,690],[340,640]].forEach(([x,y])=>C(x,y,75));E(500,590,190,140);
-    P('M370 330 Q300 300 280 360 Q300 400 360 380');P('M630 330 Q700 300 720 360 Q700 400 640 380');E(500,360,105,130);
-    C(420,260,40);C(500,235,45);C(580,260,40);eyes(460,540,355,13);E(500,420,28,18);smile(500,450,25)},
-  monkey(){P('M690 650 Q850 680 840 540 Q830 470 770 490 Q800 520 790 560 Q770 620 690 600 Z');feet(750);base();C(330,360,65);C(670,360,65);C(330,360,38);C(670,360,38);C(500,360,150);
-    P('M500 300 Q440 240 400 300 Q370 350 400 400 Q420 470 500 470 Q580 470 600 400 Q630 350 600 300 Q560 240 500 300 Z');eyes(450,550,345);D(485,400,6);D(515,400,6);smile(500,425,35);E(500,630,110,90)},
-  rooster(){P('M640 560 Q720 380 800 400 Q760 460 790 470 Q720 500 700 600 Z');L('M420 760 L420 800 M580 760 L580 800 M400 805 L440 805 M560 805 L600 805');E(500,610,190,160);
-    C(440,210,32);C(495,190,36);C(550,210,32);C(495,330,140);P('M620 320 L700 340 L620 365 Z');E(610,400,22,35);eyes(470,545,310,13);
-    P('M400 560 Q480 520 560 580 Q480 660 400 600 Z')},
-  dog(){P('M690 620 Q790 560 820 470 Q840 520 760 640 Z');feet(750);base();E(370,360,50,105,0.3);E(630,360,50,105,-0.3);C(500,350,140);
-    E(500,425,80,55);E(500,400,30,20);eyes(445,555,330);smile(500,445,28);E(560,465,22,30);E(450,620,60,45)},
-  pig(){L('M700 610 Q760 580 740 560 Q720 540 750 520');feet(750);base();P('M390 260 L380 170 L460 225 Z');P('M610 260 L620 170 L540 225 Z');C(500,360,150);
-    E(500,420,70,48);E(480,420,13,18);E(520,420,13,18);eyes(445,555,335);smile(500,480,22);E(390,415,25,14);E(610,415,25,14)},
-  /* ---------- 공룡 (v3.6: 자연사 도감 스타일 선화) ---------- */
-  trex(){
-    P('M455 600 C 480 650 478 705 468 768 C 480 778 498 786 506 796 L 418 796 C 420 786 432 776 440 768 C 445 715 440 665 425 630 Z');
-    P('M172 300 C 196 252 296 230 380 242 C 430 250 458 280 472 318 C 500 360 560 380 640 394 C 760 416 872 468 952 540 C 900 548 800 540 704 546 C 684 604 642 652 572 664 C 500 672 442 644 412 592 C 388 548 382 492 396 444 C 362 428 324 414 300 404 C 260 398 200 384 178 352 C 166 334 166 316 172 300 Z');
-    P('M560 512 C 642 510 686 584 660 646 C 640 690 618 724 622 768 C 636 778 652 786 660 796 L 548 796 C 556 784 566 774 570 764 C 572 728 566 700 548 682 C 504 648 496 548 560 512 Z');
-    P('M432 520 C 408 538 390 560 382 584 C 378 598 396 600 400 588 C 406 572 420 558 442 550 Z');
-    T('M186 344 C 246 352 318 356 384 338');
-    T('M214 349 L 220 361 L 228 350 M 250 352 L 256 364 L 264 352 M 290 353 L 296 365 L 304 352');
-    D(200,302,5);eyeR(350,292,15);T('M320 274 Q 348 258 378 270');
-    T('M418 470 C 436 556 498 618 566 640');
-    T('M560 404 Q 552 432 564 458 M 610 414 Q 602 444 614 470 M 660 426 Q 652 456 664 482 M 712 440 Q 706 468 716 494 M 764 458 Q 760 484 768 508');
-    T('M548 796 L 548 784 M 585 796 L 585 782 M 622 796 L 622 784 M 418 796 L 418 786 M 462 796 L 462 784');
-    T('M600 560 C 628 584 636 616 624 646')},
-  triceratops(){
-    P('M528 600 L 530 778 C 540 786 548 792 548 800 L 494 800 C 494 790 500 784 504 776 L 498 610 Z');
-    P('M790 560 C 812 600 812 660 806 776 C 816 784 824 792 824 800 L 768 800 C 768 790 776 782 780 776 L 772 620 Z');
-    P('M398 470 C 430 382 560 352 682 368 C 772 382 834 440 862 498 C 900 540 940 578 962 608 C 902 612 862 602 820 592 C 800 640 760 664 700 666 L 480 666 C 428 660 394 600 398 470 Z');
-    P('M330 470 C 300 400 300 300 348 236 C 400 176 500 200 540 268 C 574 330 560 420 520 480 C 480 520 400 520 330 470 Z');
-    [[338,300],[360,246],[404,212],[456,206],[504,226],[536,268],[548,322],[540,380]].forEach(([x,y])=>C(x,y,9));
-    T('M372 440 C 400 380 430 320 470 270 M 430 470 C 460 420 490 360 520 320');
-    P('M444 430 C 434 474 422 522 382 560 C 342 592 272 602 212 592 C 172 586 142 572 120 546 C 140 530 160 520 176 504 C 202 470 252 442 312 432 C 362 422 412 420 444 430 Z');
-    P('M402 436 C 384 392 352 352 312 322 C 352 340 398 380 428 430 Z');
-    P('M336 444 C 314 398 280 360 236 330 C 280 346 322 382 364 438 Z');
-    P('M184 510 C 178 490 174 474 168 452 C 188 468 204 488 214 504 Z');
-    eyeR(328,480,13);T('M306 462 Q 330 452 354 462');T('M130 548 C 180 562 232 566 300 556');D(160,520,4);
-    T('M440 540 C 470 600 520 640 600 650 M 700 420 Q 692 450 702 478 M 760 448 Q 752 474 762 500 M 640 402 Q 632 432 642 460');
-    P('M432 590 C 462 596 494 612 500 650 L 496 770 C 506 782 512 792 510 800 L 428 800 C 426 790 432 780 440 770 Z');
-    P('M650 520 C 730 520 770 590 752 650 L 746 770 C 756 782 762 792 758 800 L 674 800 C 670 790 676 780 684 770 L 678 692 C 632 662 602 562 650 520 Z');
-    T('M446 800 L 446 788 M 470 800 L 470 788 M 696 800 L 696 788 M 722 800 L 722 788')},
-  brachio(){
-    P('M548 640 L 552 784 C 560 790 566 796 566 802 L 506 802 C 506 794 512 788 520 784 L 516 650 Z');
-    P('M808 600 C 822 650 820 720 816 784 C 824 790 830 796 830 802 L 770 802 C 770 794 776 788 784 784 L 778 640 Z');
-    P('M300 172 C 300 140 340 116 390 118 C 432 120 456 140 460 166 C 466 186 456 200 446 210 C 440 262 450 332 480 402 C 510 452 562 470 640 470 C 760 470 842 520 882 580 C 912 620 950 648 976 668 C 920 672 870 660 830 650 C 800 690 742 702 690 702 L 520 702 C 452 702 412 652 402 590 C 392 500 380 380 386 262 C 386 236 380 216 360 210 C 330 204 300 196 300 172 Z');
-    eyeR(398,158,11);T('M378 144 Q 398 134 418 142');T('M310 186 Q 334 198 364 194');D(316,166,4);
-    T('M404 230 Q 420 226 432 236 M 400 290 Q 418 286 432 298 M 402 350 Q 420 346 438 360 M 410 410 Q 430 408 448 424');
-    T('M420 600 C 470 660 560 680 660 676 M 600 490 Q 592 520 604 548 M 680 488 Q 672 520 684 548 M 760 508 Q 752 536 764 562');
-    P('M440 610 C 474 610 500 630 502 662 L 500 786 C 508 792 514 798 512 804 L 434 804 C 432 796 438 790 446 786 Z');
-    P('M700 560 C 760 556 790 610 778 660 L 774 786 C 782 792 788 798 786 804 L 708 804 C 706 796 712 790 720 786 L 714 690 C 680 660 664 586 700 560 Z');
-    T('M458 804 L 458 792 M 482 804 L 482 792 M 732 804 L 732 792 M 756 804 L 756 792')},
-  stego(){
-    const plates=[[372,528,46,70,-14],[430,492,52,92,-10],[500,466,58,112,-4],[572,458,58,118,4],[644,470,54,104,10],[712,500,48,86,16],[772,540,40,66,22]];
-    plates.forEach(([x,y,w,h,t])=>{P(`M${x-w} ${y+24} Q ${x-w*0.9} ${y-h*0.55} ${x+t} ${y-h} Q ${x+w*0.9} ${y-h*0.55} ${x+w} ${y+24} Z`);T(`M${x} ${y+10} L ${x+t*0.8} ${y-h*0.75}`)});
-    P('M512 640 L 514 784 C 522 790 528 796 528 802 L 470 802 C 470 794 476 788 484 784 L 482 650 Z');
-    P('M780 610 C 794 650 792 720 790 784 C 798 790 804 796 804 802 L 746 802 C 746 794 752 788 760 784 L 754 640 Z');
-    P('M884 612 L 950 548 L 912 620 Z');P('M930 618 L 992 586 L 950 628 Z');P('M888 642 L 948 696 L 902 640 Z');P('M930 640 L 990 672 L 946 632 Z');
-    P('M158 604 C 164 576 192 560 222 560 C 262 560 290 574 320 580 C 360 520 450 462 560 452 C 680 446 760 500 820 560 C 870 598 920 616 962 614 C 930 644 880 660 820 660 C 790 690 740 702 690 702 L 440 702 C 380 702 340 672 320 642 C 280 642 240 646 200 640 C 174 636 156 622 158 604 Z');
-    eyeR(206,590,10);T('M188 578 Q 206 570 224 578');T('M164 616 Q 186 626 214 620');D(170,598,3);
-    T('M350 640 C 420 680 560 686 680 676 M 470 520 Q 462 550 474 578 M 560 508 Q 552 540 564 568 M 650 520 Q 642 550 654 578');
-    P('M404 620 C 436 620 460 640 460 670 L 458 786 C 466 792 472 798 470 804 L 394 804 C 392 796 398 790 406 786 Z');
-    P('M660 560 C 722 556 752 610 740 660 L 736 786 C 744 792 750 798 748 804 L 672 804 C 670 796 676 790 684 786 L 678 690 C 644 660 626 586 660 560 Z');
-    T('M418 804 L 418 792 M 442 804 L 442 792 M 696 804 L 696 792 M 720 804 L 720 792')},
-  ankylo(){
-    P('M420 650 L 422 750 C 430 756 436 762 436 768 L 382 768 C 382 760 388 754 396 750 L 394 656 Z');
-    P('M700 650 L 702 750 C 710 756 716 762 716 768 L 662 768 C 662 760 668 754 676 750 L 674 656 Z');
-    [[292,560,-1],[760,560,1]].forEach(([x,y,s])=>{P(`M${x} ${y-24} L ${x+s*44} ${y} L ${x} ${y+24} Z`);P(`M${x+s*-8} ${y+30} L ${x+s*40} ${y+56} L ${x+s*-4} ${y+70} Z`)});
-    P('M140 640 C 140 610 166 594 200 594 C 230 594 250 600 270 606 C 300 520 400 468 520 466 C 650 466 740 520 772 590 C 820 600 860 604 878 604 L 878 642 C 840 646 800 650 772 656 C 740 670 700 680 650 680 L 360 680 C 310 680 280 670 266 660 C 230 666 200 670 170 666 C 150 660 140 652 140 640 Z');
-    P('M860 622 C 860 594 884 580 910 580 C 940 580 962 598 962 622 C 962 646 940 664 910 664 C 884 664 860 650 860 622 Z');
-    T('M880 600 Q 910 612 944 600 M 880 644 Q 910 632 944 644');
-    eyeR(196,616,10);T('M178 604 Q 196 596 214 604');T('M146 650 Q 168 658 196 652');D(152,630,3);
-    [[340,560,22],[410,520,24],[490,502,26],[572,504,26],[650,526,24],[716,566,20],[390,612,20],[470,596,22],[552,594,22],[632,606,20],[704,628,16]].forEach(([x,y,r])=>E(x,y,r,r*0.72));
-    T('M300 640 C 420 660 600 664 760 636');
-    P('M330 640 C 362 640 384 656 386 686 L 384 752 C 392 758 398 764 396 770 L 320 770 C 318 762 324 756 332 752 Z');
-    P('M600 640 C 640 640 664 660 662 690 L 660 752 C 668 758 674 764 672 770 L 596 770 C 594 762 600 756 608 752 Z');
-    T('M342 770 L 342 758 M 366 770 L 366 758 M 618 770 L 618 758 M 642 770 L 642 758')},
-  pachy(){
-    P('M455 620 C 480 668 478 715 468 770 C 480 780 498 788 506 798 L 418 798 C 420 788 432 778 440 770 C 445 722 440 680 425 648 Z');
-    P('M296 410 C 280 360 290 300 320 262 C 350 222 410 200 462 206 C 520 212 560 252 570 304 C 576 336 570 362 556 380 C 590 420 640 432 700 438 C 790 446 880 500 948 560 C 896 566 800 560 712 566 C 690 624 646 668 576 678 C 504 686 446 656 416 606 C 392 562 386 508 400 462 C 372 452 340 446 316 440 C 302 432 296 422 296 410 Z');
-    T('M318 300 C 350 282 400 274 450 280 C 500 286 540 300 566 322');
-    C(320,330,10);C(310,370,9);C(332,262,10);C(372,232,10);C(420,214,10);C(472,212,10);C(520,226,10);C(556,256,10);
-    eyeR(416,346,13);T('M392 330 Q 416 318 442 328');T('M304 414 C 330 424 360 426 392 416');D(312,394,4);
-    T('M420 488 C 438 570 500 630 568 654 M 600 450 Q 592 478 604 504 M 660 456 Q 652 484 664 510 M 720 470 Q 714 498 724 522');
-    P('M560 526 C 642 524 686 598 660 660 C 640 702 618 730 622 770 C 636 780 652 788 660 798 L 548 798 C 556 786 566 776 570 766 C 572 730 566 708 548 692 C 504 660 496 562 560 526 Z');
-    P('M436 534 C 412 552 394 574 386 598 C 382 612 400 614 404 602 C 410 586 424 572 446 564 Z');
-    T('M548 798 L 548 786 M 585 798 L 585 784 M 622 798 L 622 786 M 418 798 L 418 788 M 462 798 L 462 786')},
-  ptera(){
-    P('M500 404 C 400 384 260 342 88 330 C 160 382 200 432 212 484 C 282 474 362 492 440 524 C 470 502 490 472 500 452 Z');
-    P('M500 404 C 600 384 740 342 912 330 C 840 382 800 432 788 484 C 718 474 638 492 560 524 C 530 502 510 472 500 452 Z');
-    T('M498 410 C 400 400 260 360 92 332 M 502 410 C 600 400 740 360 908 332');
-    T('M300 366 C 260 400 230 440 212 484 M 700 366 C 740 400 770 440 788 484');
-    P('M460 470 C 456 430 472 404 500 404 C 528 404 544 430 540 470 C 540 540 528 600 500 612 C 472 600 460 540 460 470 Z');
-    T('M478 606 L 462 680 L 440 694 M 462 680 L 470 698 M 522 606 L 538 680 L 560 694 M 538 680 L 530 698');
-    P('M466 380 C 430 330 380 280 300 236 C 376 252 446 300 486 346 Z');
-    P('M462 372 C 464 338 486 320 512 322 C 540 324 556 346 560 362 C 640 368 720 380 780 394 C 720 404 640 410 560 404 C 540 418 500 420 478 404 C 466 396 460 384 462 372 Z');
-    T('M560 392 C 640 396 720 396 772 394');eyeR(510,358,10);T('M492 344 Q 510 336 530 342')},
-  spino(){
-    P('M330 486 C 342 360 400 240 470 226 C 540 214 610 236 650 290 C 690 346 704 420 696 480 Z');
-    T('M384 470 C 380 400 400 320 430 262 M 446 462 C 444 380 456 300 474 236 M 512 454 C 512 370 522 290 540 226 M 576 458 C 580 380 594 310 610 256 M 640 470 C 646 410 660 360 676 320');
-    P('M455 610 C 480 660 478 712 468 770 C 480 780 498 788 506 798 L 418 798 C 420 788 432 778 440 770 C 445 722 440 680 425 640 Z');
-    P('M104 452 C 140 432 220 430 286 440 C 330 448 360 470 380 500 C 420 470 500 452 580 456 C 680 462 760 496 830 548 C 870 580 920 620 962 664 C 900 662 830 640 760 620 C 720 650 660 674 590 676 C 520 678 460 660 420 620 C 390 590 376 560 372 540 C 330 528 260 512 200 504 C 150 498 110 488 100 472 C 98 464 100 456 104 452 Z');
-    T('M114 482 C 170 488 236 494 300 500 M 140 484 L 146 496 L 154 484 M 176 488 L 182 500 L 190 488 M 214 492 L 220 504 L 228 492 M 254 496 L 260 508 L 268 496');
-    eyeR(292,462,12);T('M270 448 Q 294 438 318 448');D(120,460,4);
-    T('M420 560 C 460 620 520 650 600 656 M 760 530 Q 754 556 764 582 M 820 566 Q 814 590 824 614');
-    P('M560 520 C 642 518 686 592 660 654 C 640 698 618 726 622 770 C 636 780 652 788 660 798 L 548 798 C 556 786 566 776 570 766 C 572 730 566 708 548 690 C 504 656 496 556 560 520 Z');
-    P('M430 590 C 408 610 392 632 384 656 C 380 670 398 672 402 660 C 408 644 422 630 444 622 Z');
-    T('M548 798 L 548 786 M 585 798 L 585 784 M 622 798 L 622 786 M 418 798 L 418 788 M 462 798 L 462 786')},
-  parasaur(){
-    P('M548 640 L 552 784 C 560 790 566 796 566 802 L 506 802 C 506 794 512 788 520 784 L 516 650 Z');
-    P('M800 600 C 814 650 812 720 808 784 C 816 790 822 796 822 802 L 762 802 C 762 794 768 788 776 784 L 770 640 Z');
-    P('M420 296 C 480 230 560 190 646 168 C 672 162 690 178 680 196 C 600 226 520 276 466 336 Z');
-    T('M440 300 C 500 248 572 210 652 184');
-    P('M252 340 C 262 306 300 284 350 284 C 400 284 440 304 460 336 C 470 360 466 386 456 404 C 470 460 500 500 560 516 C 640 520 760 536 840 586 C 890 620 940 650 976 672 C 920 674 870 662 830 652 C 800 690 742 702 690 702 L 520 702 C 452 702 410 660 398 600 C 386 540 380 480 370 420 C 340 400 300 392 270 384 C 254 376 248 358 252 340 Z');
-    T('M258 360 C 290 370 330 374 366 368');D(270,344,4);eyeR(372,332,12);T('M350 316 Q 374 306 398 316');
-    T('M410 600 C 460 662 560 682 660 676 M 620 532 Q 612 560 624 588 M 700 540 Q 692 568 704 594 M 780 566 Q 772 590 784 616');
-    P('M424 536 C 404 566 392 596 388 626 C 386 640 404 640 406 628 C 410 604 424 580 442 560 Z');T('M392 630 L 380 642 M 400 634 L 394 648');
-    P('M440 610 C 474 610 500 630 502 662 L 500 786 C 508 792 514 798 512 804 L 434 804 C 432 796 438 790 446 786 Z');
-    P('M700 560 C 760 556 790 610 778 660 L 774 786 C 782 792 788 798 786 804 L 708 804 C 706 796 712 790 720 786 L 714 690 C 680 660 664 586 700 560 Z');
-    T('M458 804 L 458 792 M 482 804 L 482 792 M 732 804 L 732 792 M 756 804 L 756 792')},
-  raptor(){
-    P('M452 560 C 470 610 470 650 456 690 L 446 770 C 456 776 466 782 470 790 L 410 790 C 412 782 420 776 428 772 L 432 690 C 432 640 428 600 420 576 Z');
-    P('M300 300 C 300 260 336 232 384 228 C 432 224 470 246 486 280 C 494 300 492 320 484 336 C 486 380 500 420 530 446 C 600 432 700 404 800 372 C 860 352 910 332 950 318 C 920 352 860 392 790 432 C 720 470 650 500 600 520 C 590 560 560 586 520 590 C 470 594 432 572 418 536 C 404 500 404 460 412 420 C 410 390 404 362 396 344 C 370 342 340 338 316 330 C 304 322 298 312 300 300 Z');
-    T('M306 314 C 334 324 366 328 398 322 M 322 318 L 328 330 L 334 320 M 346 322 L 352 334 L 358 324 M 370 324 L 376 336 L 382 324');
-    D(312,296,3);eyeR(396,276,11);T('M374 262 Q 398 252 420 262');
-    T('M640 466 Q 660 446 690 444 M 700 444 Q 720 424 750 420 M 760 418 Q 780 398 810 394');
-    P('M520 470 C 580 470 610 530 590 580 L 582 690 L 574 770 C 584 776 594 782 598 790 L 528 790 C 530 782 538 776 546 772 L 552 690 C 528 660 488 520 520 470 Z');
-    T('M548 790 C 538 776 540 760 554 752');
-    P('M430 470 C 408 488 390 510 378 534 C 372 548 390 552 396 540 C 404 524 418 508 440 496 Z');
-    T('M410 476 L 386 466 M 420 486 L 392 482 M 404 512 L 380 508')},
-  egg(){
-    P('M380 590 C 360 520 380 420 440 370 C 470 344 520 344 548 368 C 600 410 640 500 620 590 Z');
-    T('M420 470 Q 440 488 434 512 M 580 470 Q 560 488 566 512');
-    P('M376 330 C 380 270 430 232 492 232 C 556 232 610 270 620 330 C 628 370 616 400 596 420 C 560 450 440 450 404 420 C 384 402 372 370 376 330 Z');
-    P('M432 236 L 446 206 L 462 232 M 476 230 L 492 196 L 508 230 M 522 232 L 538 206 L 552 238');
-    eyeR(458,318,16);eyeR(546,318,16);T('M470 382 Q 500 400 530 382');D(486,356,3);D(514,356,3);
-    E(430,370,16,9);E(570,370,16,9);
-    P('M250 600 L 316 566 L 360 612 L 420 560 L 476 614 L 540 560 L 596 614 L 656 562 L 704 602 L 748 590 C 764 720 660 830 500 830 C 340 830 236 720 250 600 Z');
-    [[350,700,30,20],[600,720,34,22],[476,770,26,16],[680,650,18,12],[300,640,16,10]].forEach(([x,y,a,b])=>E(x,y,a,b));
-    T('M190 300 L 210 320 M 200 290 L 200 330 M 180 310 L 220 310 M 800 300 L 820 320 M 810 290 L 810 330 M 790 310 L 830 310')},
-  mosa(){
-    T('M60 800 Q 140 770 220 800 Q 300 830 380 800 Q 460 770 540 800 Q 620 830 700 800 Q 780 770 860 800 Q 920 822 960 808');
-    P('M690 560 C 720 610 760 650 820 672 C 760 690 700 666 650 586 Z');
-    P('M100 466 C 140 430 230 418 310 426 C 360 432 400 440 440 440 C 560 430 680 446 790 462 C 830 466 860 456 882 432 C 904 404 924 376 954 350 C 954 400 944 440 924 470 C 954 500 970 540 974 584 C 944 562 904 532 872 512 C 810 548 720 576 620 584 C 520 592 420 584 340 556 C 280 542 200 528 140 510 C 108 500 92 484 100 466 Z');
-    P('M440 560 C 420 620 390 680 340 720 C 400 724 462 690 500 570 Z');
-    T('M110 486 C 180 494 260 500 330 502 M 140 486 L 146 498 L 154 486 M 180 490 L 186 502 L 194 490 M 220 492 L 226 504 L 234 492 M 262 494 L 268 506 L 276 494');
-    eyeR(296,456,12);T('M274 442 Q 298 432 322 442');D(118,470,4);
-    T('M380 470 C 500 462 660 476 820 486 M 360 530 C 480 556 640 556 800 520')},
-  /* ---------- 동화 나라 (직접 만든 캐릭터) ---------- */
-  princess(){P('M500 420 L300 800 L700 800 Z');L('M340 720 Q500 760 660 720');P('M440 480 L360 640 L390 650 L460 510 Z');P('M560 480 L640 640 L610 650 L540 510 Z');
-    P('M380 330 Q380 160 500 160 Q620 160 620 330 Q640 470 580 460 L420 460 Q360 470 380 330 Z');C(500,320,105);
-    P('M420 200 L430 120 L465 175 L500 105 L535 175 L570 120 L580 200 Z');C(500,140,10);eyes(460,540,320,12);smile(500,360,25);E(445,355,18,10);E(555,355,18,10)},
-  robot(){P('M380 760 L380 820 L450 820 L450 760 Z');P('M550 760 L550 820 L620 820 L620 760 Z');P('M330 450 L670 450 L670 770 L330 770 Z');P('M380 520 L620 520 L620 640 L380 640 Z');
-    C(430,580,22);C(500,580,22);C(570,580,22);P('M330 500 L230 560 L250 590 L330 540 Z');P('M670 500 L770 560 L750 590 L670 540 Z');C(240,590,30);C(760,590,30);
-    P('M380 200 L620 200 L620 420 L380 420 Z');P('M470 420 L530 420 L530 450 L470 450 Z');L('M500 200 L500 130');C(500,115,22);
-    C(450,290,38);C(550,290,38);D(450,290,14);D(550,290,14);P('M440 360 L560 360 L560 385 L440 385 Z');L('M470 360 L470 385 M500 360 L500 385 M530 360 L530 385')},
-  unicorn(){P('M690 560 Q800 570 800 720 Q760 660 700 640 Z');E(420,760,40,30);E(600,760,40,30);E(480,610,230,135);
-    P('M330 560 Q300 420 360 320 L460 380 Q400 450 420 560 Z');P('M350 200 L330 60 L395 190 Z');L('M343 160 L375 150 M338 120 L365 112');P('M395 175 L420 110 L440 180 Z');
-    E(370,250,85,115,-0.35);E(320,330,55,42,-0.35);D(300,325,8);D(330,338,8);eyes(355,410,215,13);
-    P('M400 160 Q470 200 470 300 Q500 380 460 460 Q430 370 410 300 Z');L('M430 230 Q450 260 445 300 M450 330 Q470 370 455 410');
-    [[560,560],[620,600],[520,640]].forEach(([x,y])=>{X.fillStyle=W;const s=new Path2D(`M${x} ${y-22} L${x+7} ${y-7} L${x+22} ${y} L${x+7} ${y+7} L${x} ${y+22} L${x-7} ${y+7} L${x-22} ${y} L${x-7} ${y-7} Z`);sh(s)})},
-  castle(){P('M200 450 L800 450 L800 820 L200 820 Z');P('M150 300 L310 300 L310 820 L150 820 Z');P('M690 300 L850 300 L850 820 L690 820 Z');
-    P('M130 300 L230 160 L330 300 Z');P('M670 300 L770 160 L870 300 Z');P('M390 300 L610 300 L610 450 L390 450 Z');P('M370 300 L500 130 L630 300 Z');
-    L('M230 160 L230 90 L290 110 L230 130 M500 130 L500 60 L560 80 L500 100');P('M440 820 L440 680 Q500 600 560 680 L560 820 Z');
-    P('M200 380 L260 380 L260 440 L200 440 Z');P('M740 380 L800 380 L800 440 L740 440 Z');P('M470 350 L530 350 L530 410 L470 410 Z');
-    L('M200 450 L200 420 L240 420 L240 450 M280 450 L280 420 L320 420 L320 450 M680 450 L680 420 L720 420 L720 450 M760 450 L760 420 L800 420 L800 450')},
-  };
   const LIST=[
     {"cat":"공룡","items":[["trex","티라노"],["triceratops","트리케라톱스"],["brachio","브라키오"],["stego","스테고"],["ankylo","안킬로"],["pachy","파키케팔로"],["ptera","프테라노돈"],["spino","스피노"],["parasaur","파라사우롤로푸스"],["raptor","벨로키랍터"],["mosa","모사사우루스"],["egg","아기 공룡 알"],["dino09","이구아노돈"],["dino10","아마르가사우루스"],["dino11","알로사우루스"],["dino12","카르노타우루스"],["dino14","플레시오사우루스"],["dino15","마이아사우라"],["dino16","오비랍토르"],["dino17","갈리미무스"],["dino18","딜로포사우루스"],["dino19","니게르사우루스"],["dino20","기가노토사우루스"],["dino21","코리토사우루스"],["dino22","프로토케라톱스"],["dino23","켄트로사우루스"],["dino24","데이노니쿠스"],["dino25","콤프소그나투스"],["dino26","타페자라"],["dino27","테리지노사우루스"],["dino28","사우로펠타"],["dino29","에드몬토사우루스"],["dino30","스티라코사우루스"],["dino31","오우라노사우루스"],["dino32","바리오닉스"],["dino33","트로오돈"],["dino34","코엘로피시스"],["dino35","수코미무스"],["dino36","미크로랍토르"],["dino37","프시타코사우루스"],["dino38","헤레라사우루스"],["dino39","이크티오사우루스"],["dino40","람포린쿠스"],["dino41","디메트로돈"],["dino42","케찰코아틀루스"],["dino43","크리올로포사우루스"],["dino44","코스모케라톱스"],["dino45","친타오사우루스"],["dino46","코리아케라톱스"],["dino47","레갈리케라톱스"],["dino49","시조새"]]},
     {"cat":"동물","items":[["animal00","하마"],["animal01","사자"],["animal02","오리"],["animal03","여우"],["animal04","고래"],["animal05","기린"],["rabbit","토끼"],["pig","돼지"],["animal08","거북이"],["animal09","코끼리"],["tiger","호랑이"],["animal11","곰"],["animal12","판다"],["animal13","코알라"],["monkey","원숭이"],["animal15","고릴라"],["dog","강아지"],["animal17","고양이"],["animal18","햄스터"],["ox","소"],["horse","말"],["sheep","양"],["animal22","염소"],["rooster","닭"],["animal24","병아리"],["animal25","펭귄"],["animal26","부엉이"],["animal27","독수리"],["animal28","앵무새"],["animal29","홍학"],["animal30","개구리"],["animal31","악어"],["snake","뱀"],["animal33","도마뱀"],["animal34","문어"],["animal35","오징어"],["animal36","게"],["animal37","새우"],["animal38","상어"],["animal39","돌고래"],["animal40","물개"],["animal41","얼룩말"],["animal42","낙타"],["animal43","캥거루"],["animal44","사슴"],["animal45","고슴도치"],["animal46","너구리"],["animal47","박쥐"],["animal48","나비"],["animal49","달팽이"],["rat","쥐"]]},
@@ -1604,12 +1433,8 @@ const LINEART=(function(){
     return p}
   function drawData(ctx,key){const p=PC[key]||(PC[key]=DATA[key].map(shape));
     ctx.fillStyle=W;ctx.fill(p[0],'evenodd');ctx.fillStyle=K;ctx.fill(p[1],'evenodd')}
-  function draw(ctx,key,w,h){
-    X=ctx;ctx.save();ctx.clearRect(0,0,w,h);ctx.scale(w/1000,h/900);
-    ctx.lineWidth=9;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=K;
-    if(DATA[key])drawData(ctx,key);else{const k=key.replace(/^v1:/,'');A[k]&&A[k]()}ctx.restore();
-  }
-  return {LIST,draw,has:k=>!!DATA[k]};
+  function draw(ctx,key,w,h){ctx.save();ctx.clearRect(0,0,w,h);ctx.scale(w/1000,h/900);if(DATA[key])drawData(ctx,key);ctx.restore()}
+  return {LIST,draw};
 })();
 
 /* ================= 탭 ================= */
@@ -1679,7 +1504,8 @@ async function restoreStage2(st){const ids=[];
     if(l.voice){ln.voice=l.voice;fetch(l.voice).then(r=>r.arrayBuffer()).then(ab=>audio().decodeAudioData(ab)).then(b=>{ln.buf=b;renderLines()}).catch(()=>{})}return ln});
   select(chars[st.sel]||chars[0]);restoring=false;lastSig=stageSig();return true}
 async function restoreDraw(){let d=null;try{d=JSON.parse(kvMem[DKEY]||'null')}catch(e){}if(!d)return;
-  if(d.sketch)setSketch(d.sv!==3&&LINEART.has(d.sketch)&&(d.sv!==2||['rat','dragon','princess','robot','unicorn','castle','egg'].includes(d.sketch))?'v1:'+d.sketch:d.sketch);if(d.img){const cv=await imgCanvas(d.img);if(cv)px.drawImage(cv,0,0)}}
+  // 예전 그림체 밑그림(v5.0.1까지)은 지웠어요. 새 선과 어긋나지 않게 칠한 것만 불러와요
+  if(d.sketch&&(d.sv===3||d.sketch==='hatch'))setSketch(d.sketch);if(d.img){const cv=await imgCanvas(d.img);if(cv)px.drawImage(cv,0,0)}}
 
 /* ================= v3: 되돌리기 (바뀐 부분만 보관) ================= */
 let undoStack=[],redoStack=[],pendingSnap=null,undoBytes=0,snapSk=null;const UNDO_MAX=16e6;
@@ -1843,7 +1669,7 @@ function lineAlpha(){const im=lnx.getImageData(0,0,PW,PH),d=im.data;
   for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const lum=(d[i]+d[i+1]+d[i+2])/3;d[i+3]=Math.round(d[i+3]*(1-lum/255));d[i]=d[i+1]=d[i+2]=34}
   lnx.putImageData(im,0,0)}
 const SKETCH_KEYS=new Set(LINEART.LIST.flatMap(g=>g.items.map(i=>i[0])));
-function setSketch(key){sketchKey=key;lnx.clearRect(0,0,PW,PH);if(key==='hatch'){drawEggArt(lnx);lineAlpha();return}if(!key||!SKETCH_KEYS.has(key.replace(/^v1:/,''))){sketchKey=null;return}
+function setSketch(key){sketchKey=key;lnx.clearRect(0,0,PW,PH);if(key==='hatch'){drawEggArt(lnx);lineAlpha();return}if(!key||!SKETCH_KEYS.has(key)){sketchKey=null;return}
   LINEART.draw(lnx,key,PW,PH);lineAlpha()}
 let skCat=0;
 function loadSketch(k){if(TR.on)traceStop();traceKind=null;snap();px.clearRect(0,0,PW,PH);setSketch(k);commit();drawDirty=true;drawDirtyAt=Date.now();fitPaper();pen='fill';
@@ -1980,13 +1806,17 @@ $('wake').onclick=async()=>{
 
 /* ================= v3: 도감 ================= */
 const DEX_KEY='doodle-dex-v1';
-let dex=(()=>{try{const o=JSON.parse(localStorage.getItem(DEX_KEY)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}})();
-function saveDex(){try{localStorage.setItem(DEX_KEY,JSON.stringify(dex))}catch(e){warnStore()}}
+let dex={};
+function loadDex(){try{const o=JSON.parse(kvMem[DEX_KEY]||'{}');dex=o&&typeof o==='object'&&!Array.isArray(o)?o:{};for(const k in dex)if(!dex[k]||typeof dex[k].img!=='string')delete dex[k]}catch(e){dex={}}}
+function saveDex(){kvPut(DEX_KEY,JSON.stringify(dex))}
 const DINO_KEYS=Object.keys(DINO_INFO);
+let dexAll=false;$('dexMore').onclick=()=>{dexAll=!dexAll;renderDex()};
 function renderDex(){
   const el=$('dex');el.innerHTML='';const got=DINO_KEYS.filter(k=>dex[k]).length;
   $('dexCount').textContent=(got>=DINO_KEYS.length?'🏆 완성! ':'')+got+' / '+DINO_KEYS.length;
-  DINO_KEYS.forEach(k=>{const b=document.createElement('button');b.className='dexc'+(dex[k]?' got':'');
+  const show=dexAll?DINO_KEYS:DINO_KEYS.filter(k=>dex[k]).reverse().concat(DINO_KEYS.filter(k=>!dex[k])).slice(0,12);
+  $('dexMore').textContent=dexAll?'접기':DINO_KEYS.length+'마리 모두 보기';$('dexMore').setAttribute('aria-expanded',String(dexAll));
+  show.forEach(k=>{const b=document.createElement('button');b.className='dexc'+(dex[k]?' got':'');
     if(dex[k]){const im=document.createElement('img');im.src=dex[k].img;im.alt='';b.appendChild(im)}
     else{const c=document.createElement('canvas');c.width=200;c.height=180;LINEART.draw(c.getContext('2d'),k,200,180);b.appendChild(c);const q=document.createElement('i');q.textContent='?';b.appendChild(q)}
     const s=document.createElement('span');s.textContent=sketchName(k);b.appendChild(s);
@@ -2002,7 +1832,7 @@ $('dexStage').onclick=async()=>{const k=dexOpen,d=dex[k];$('dexBox').hidden=true
   addChar(cv,defaultMotion(k),sketchName(k),{kind:k,parts:d.parts});showTab('stage');toast.textContent=DINO_INFO[k][0]+' 등장! 크앙!'};
 $('dexReplay').onclick=()=>{const k=dexOpen;$('dexBox').hidden=true;goColor(k)};
 /* 도감 스티커: 3·6·9마리, 다 모으면(12) 공룡 박사 + 축하 화면 */
-const STICKERS=[[3,'🥚','아기 탐험가'],[6,'🦕','공룡 친구'],[9,'🧭','공룡 탐험대장'],[12,'🏆','공룡 박사']];
+const STICKERS=[[3,'🥚','아기 탐험가'],[6,'🦕','공룡 친구'],[9,'🧭','공룡 탐험대장'],[12,'🏆','공룡 박사'],[20,'🌋','공룡 대장'],[35,'🦴','화석 발굴왕'],[51,'👑','공룡 왕']];
 function dexGot(){return DINO_KEYS.filter(k=>dex[k]).length}
 function renderStickers(){const box=$('stickers');if(!box)return;const got=dexGot();box.innerHTML='';
   STICKERS.forEach(([n,e,name])=>{const on=got>=Math.min(n,DINO_KEYS.length);const d=document.createElement('div');d.className='stk'+(on?' on':'');
@@ -2015,7 +1845,7 @@ function celebrate(all,st){
   for(let i=0;i<(all?60:28);i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=['#FFC83D','#FF6B4A','#4CB3E8','#2FAE6B','#FF7DA0','#9B6BFF'][i%6];c.style.animationDelay=(Math.random()*1.2)+'s';c.style.animationDuration=(2.2+Math.random()*1.6)+'s';o.appendChild(c)}
   const close=()=>{o.remove();partyOpen=null};o.querySelector('button').onclick=close;o.onclick=e=>{if(e.target===o)close()};partyOpen=close;
   document.body.appendChild(o);try{sfx.pop()}catch(e){}
-  announce(all?'우와! 공룡 도감을 다 채웠어요! 공룡 박사 스티커를 받았어요!':st[2]+' 스티커를 받았어요!',all?'Wow! You filled the whole dino book! You got the Dino expert sticker!':'You got the '+(STICKER_EN[st[2]]||'new')+' sticker!');
+  announce(all?'우와! 공룡 도감을 다 채웠어요! '+st[2]+' 스티커를 받았어요!':st[2]+' 스티커를 받았어요!',all?'Wow! You filled the whole dino book! You got the '+(STICKER_EN[st[2]]||'new')+' sticker!':'You got the '+(STICKER_EN[st[2]]||'new')+' sticker!');
   if(!all)setTimeout(()=>{if(o.isConnected)close()},4500)}
 let partyOpen=null;
 /* 휴대폰 뒤로 가기: 열린 창 → 크게 그리기 → 연극 멈춤 → 무대 탭 순서로 하나씩 닫고, 무대에서 누르면 앱을 닫는다 */
@@ -2145,7 +1975,8 @@ function loadEgg(){if(TR.on){TR.on=false;$('traceBar').hidden=true}traceKind=nul
 function padColor(){const d=px.getImageData(0,0,PW,PH).data;let r=0,g=0,b=0,n=0;
   for(let i=0;i<d.length;i+=4*37){if(d[i+3]<128)continue;const s=d[i]+d[i+1]+d[i+2];if(s<120||s>720)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}
   if(n<20)return pick(PASTEL);const m=v=>Math.round(v/n*0.7+255*0.3);return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
-const HATCH_POOL=['trex','triceratops','brachio','stego','ankylo','pachy','spino','parasaur','raptor'];
+const HATCH_POOL=['trex','triceratops','brachio','stego','ankylo','pachy','spino','parasaur','raptor','dino09','dino10','dino11','dino12','dino15','dino16','dino17','dino18','dino19','dino20','dino21','dino22','dino23','dino24','dino25','dino27','dino28','dino29','dino30','dino31','dino32','dino33','dino34','dino35','dino36','dino37','dino38','dino43','dino44','dino45','dino46','dino47'];
+const QUIZ_POOL=['trex','triceratops','brachio','stego','ankylo','pachy','ptera','spino','parasaur','raptor','egg','mosa','dino10','dino14','dino16','dino27','dino30','dino40'];   // 닮은 공룡끼리 헷갈리지 않게
 let hatch=null;
 async function hatchFromPad(){const s=makeSprite(composite());if(!s){toast2('알이 너무 작거나 연해요.');return}
   if($('drawbox').classList.contains('big'))await setBig(false);
@@ -2177,8 +2008,8 @@ function dinoCard(k){const b=document.createElement('button');b.className='qcard
   else{const c=document.createElement('canvas');c.width=200;c.height=180;LINEART.draw(c.getContext('2d'),k,200,180);b.appendChild(c)}
   const s=document.createElement('span');s.textContent=DINO_INFO[k][0];b.appendChild(s);return b}
 function quizNext(){if(QZ.n>=QZ.total){quizEnd();return}
-  const pool=DINO_KEYS.filter(k=>!QZ.used.includes(k));const k=pick(pool);QZ.used.push(k);QZ.ans=k;QZ.first=true;QZ.lock=false;QZ.n++;
-  const others=DINO_KEYS.filter(x=>x!==k).sort(()=>Math.random()-.5).slice(0,2),opts=[k,...others].sort(()=>Math.random()-.5);
+  const pool=QUIZ_POOL.filter(k=>!QZ.used.includes(k));const k=pick(pool);QZ.used.push(k);QZ.ans=k;QZ.first=true;QZ.lock=false;QZ.n++;
+  const others=QUIZ_POOL.filter(x=>x!==k).sort(()=>Math.random()-.5).slice(0,2),opts=[k,...others].sort(()=>Math.random()-.5);
   const grid=$('quizGrid');grid.className='qgrid';grid.innerHTML='';
   opts.forEach((o,i)=>{const b=dinoCard(o);b.setAttribute('aria-label',(i+1)+'번 공룡');b.onclick=()=>quizPick(b,o);grid.appendChild(b)});
   $('quizScore').textContent='⭐ '+QZ.score+' · '+QZ.n+'/'+QZ.total;quizAsk()}
@@ -2467,14 +2298,14 @@ $('saveWarnX').onclick=()=>{$('saveWarn').hidden=true};
   await kvReady;
   const ok=await restoreStage();
   // 처음 열면 빈 무대에서 시작 (예시 친구를 미리 넣지 않음)
-  renderBox();renderDex();renderStickers();restoreDraw();syncEmpty();
+  loadDex();renderBox();renderDex();renderStickers();restoreDraw();syncEmpty();
   toast.textContent=ok?'친구를 톡 누르면 점프, 빈 곳을 누르면 걸어가요!':'그림을 그리거나 찍어서 첫 친구를 만들어 봐요!';
 })();
 requestAnimationFrame(loop);
 })();
 </script>
 <!--APPINFO--><script>
-window.APP_INFO={"name": "Doodle", "repo": "mini-2026/doodle", "version": "5.0.2", "mount": ".ver", "notes": [{"v": "current", "d": "2026.12.22", "items": ["🏞️ 무대 배경을 그림책 같은 새 그림으로 바꾸고 공룡 시대·바닷속·성 앞마당을 더했어요", "👑 공주·로봇·유니콘·성·용·쥐·아기 공룡 알 밑그림도 새 그림체로 바꿨어요", "🥚 아기 공룡이 알에서 머리와 두 팔을 흔들어요"]}, {"v": "5.0.1", "d": "2026.12.22", "items": ["🎨 밑그림을 새 그림체로 바꾸고 28가지에서 207가지로 늘렸어요 — 공룡·동물·탈것·음식·동화 나라", "🦖 공룡 11마리의 팔다리·꼬리 움직임을 새 그림에 맞추고, 움직일 때 머리가 안 보이던 문제를 고쳤어요", "🖍️ 색칠하던 그림은 예전 밑그림 그대로 이어서 칠할 수 있어요"]}, {"v": "5.0.0", "d": "2026.12.21", "items": ["☀️ 화면이 어둡게 보이던 문제를 고쳤어요 — 업데이트하면 한 번 '밝게'로 맞춰요 (어둡게 쓰려면 정보 창 '화면'에서 다시 골라 주세요)", "🔢 버전 표시를 새 방식(5.0.0)으로 바꿨어요"]}, {"v": "4.21", "d": "2026.12.21", "items": ["🎨 화면 색·글자 크기를 왼쪽 아래 버전을 누르면 나오는 정보 창의 '화면' 칸으로 옮겼어요 (모든 앱 같은 자리)", "☀️ 화면 색 기본값을 '밝게'로 바꿨어요"]}, {"v": "4.20", "d": "2026.12.21", "items": ["🔄 웹페이지 정보 창도 앱처럼 '지금 쓰는 버전이 최신이에요'와 새 버전 확인 버튼이 보여요"]}, {"v": "4.19", "d": "2026.12.13", "items": ["🔄 정보 창의 '새 버전 확인'을 동그란 아이콘 버튼으로 바꾸고, 버튼을 누르기 쉽게 했어요"]}, {"v": "4.18", "d": "2026.12.13", "items": ["🎨 왼쪽 아래 버전 표시를 모든 앱과 같은 모양·크기로 맞췄어요. 새 버전이 있으면 연노랑으로 바뀌어요", "🗂️ 버전을 누르면 나오는 정보 창을 모든 앱과 같은 카드 모양으로 바꿨어요", "✨ 업데이트 버튼을 작게 줄이고 이름을 '업데이트'로 짧게 바꿨어요"]}, {"v": "v4.17", "d": "2026.12.13", "items": ["🔔 새 버전 알림 창을 없앴어요. 새 버전이 나오면 왼쪽 아래 버전 표시가 진한 노란색으로 바뀌어요 — 눌러서 받으면 돼요"]}, {"v": "v4.16", "d": "2026.12.13", "items": ["🔔 새 버전 확인이 안 됐을 때 '최신이에요'로 잘못 보이던 문제를 고쳤어요. 이제 30분마다 새 버전을 확인해요"]}, {"v": "v4.15", "d": "2026.12.11", "items": ["✏️ 안내 말을 더 다정하게 다듬었어요. 부모님 확인 창의 버튼 이름도 '답 확인'으로 바꿨어요"]}, {"v": "4.14", "d": "2026.12.08", "items": ["🔒 휴대폰 보안 검사(Play 프로텍트)에 걸리지 않도록 앱 안에서 바로 설치하는 기능을 뺐어요. 새 버전은 [업데이트 받기]를 누르면 브라우저에서 받아져요. 받은 파일을 열어 설치하면 돼요"]}, {"v": "v4.13", "d": "2026.12.04", "items": ["✨ 종이에 그린 그림을 찍으면 종이는 지우고 그림만 가져와요 (「✨ 종이 지우기」를 눌러 사진 그대로 쓸 수도 있어요)"]}, {"v": "v4.12", "d": "2026.12.04", "items": ["✏️ 백업 비밀번호가 틀렸을 때 어떻게 하면 되는지 같이 알려 드려요"]}, {"v": "v4.11", "d": "2026.12.03", "items": ["🛠️ 저장된 무대·친구 상자가 망가져 있어도 첫 화면이 그대로 보이고, 새 친구와 대사가 저장돼요", "🦖 \"다 지울까요?\"에서 취소하면 따라 그리던 공룡 정보가 그대로 남아요", "🗣️ 연극 시작 안내와 읽어 주기 버튼 이름을 쉽게 고쳤어요"]}, {"v": "v4.10", "d": "2026.11.27", "items": ["✏️ 글씨를 더 크고 또렷하게 바꿨어요", "📷 무대 사진에 '사진 저장' 버튼을 넣었어요", "🔒 부모님 확인 문제를 아이가 풀기 어려운 곱셈으로 바꿨어요"]}, {"v": "v4.9", "d": "2026.11.26", "items": ["🔢 버전 정보 창에 지난 버전 번호가 보여서 계속 '새 버전이 있어요'라고 뜨던 문제를 고쳤어요", "👓 아래 탭과 버튼 이름 글자를 더 크게 했어요"]}, {"v": "v4.8", "d": "2026.11.26", "items": ["🛡 너무 큰 백업 파일(50MB 넘음)과 내용이 빈 백업 파일은 불러오지 않아요. 지금 그림이 지워지지 않게 막았어요", "✏️ 저장한 뒤에는 '적던 글이 남아 있어요' 알림이 다시 뜨지 않아요"]}, {"v": "v4.7", "d": "2026.11.26", "items": ["⬇️ 새 버전을 앱 안에서 바로 받아요. 왼쪽 아래 버전을 누르고 '업데이트 받기'를 누르면 얼마나 받았는지(%) 보이고, 다 받으면 설치 화면이 열려요", "🔒 받은 파일이 Doodle에서 만든 진짜 새 버전인지 확인한 뒤에만 설치해요. 받은 파일은 앱을 다시 열 때 저절로 지워져요", "🙋 처음 한 번은 폰이 '설치 허용'을 물어봐요. 켜고 돌아오면 이어서 설치돼요. 잘 안 되면 '브라우저로 받기'를 누르면 돼요"]}, {"v": "v4.6", "d": "2026.11.26", "items": ["👆 버튼 크게: 그리기·연극·친구들 탭의 작은 버튼과 색 동그라미를 아이 손가락으로 누르기 쉽게 키웠어요", "↶ 되돌리기: 「다 지우기」를 한 번 더 눌러야 지워지고, 되돌리면 밑그림까지 돌아와요", "🎭 연극 대사와 장면의 ×도 한 번 더 눌러야 지워져요", "📤 그림 앨범의 그림 하나를 저장하거나 보낼 수 있어요", "⚡ 그림이 많이 쌓여도 앨범과 「살아나라!」가 느려지지 않게 했어요", "🧹 보내려고 잠깐 만든 사진·영상·백업 파일을 폰에 남기지 않아요", "✏️ '적던 글이 남아 있어요' 안내가 자꾸 뜨던 문제를 고치고, 아이폰·마이크 안내 문구를 상황에 맞게 바꿨어요"]}, {"v": "v4.5", "d": "2026.11.20", "items": ["📝 적던 글 지키기: 글을 적다가 앱이 꺼져도 사라지지 않아요. 다시 열어 같은 칸을 열면 적던 글이 그대로 이어져요 (필요 없으면 '지우기'를 눌러 주세요)"]}, {"v": "v4.4", "d": "2026.11.15", "items": ["✏️ 글자 다듬기: '저장하세요'를 '저장해 주세요'처럼 부드럽게 바꾸고, 띄어쓰기(읽어 줘요·알려 주기)를 맞췄어요. 비밀번호·저장 공간 안내를 다른 앱과 같은 말로 맞추고, '내 데이터 백업'을 '내 기록 백업'으로 바꿨어요"]}, {"v": "v4.3", "d": "2026.11.13", "items": ["🎪 친구가 없을 때 무대 버튼(연극·녹화·자동 놀이·사진)은 흐리게 보여요. 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고 친구 만드는 곳으로 안내해요", "🌗 부모님 칸에 「화면 색」이 생겼어요. 폰 설정 따라·밝게·어둡게 중에 골라요", "🎨 주황 버튼 색을 진하게 해서 흰 글씨가 더 잘 보여요. 새 버전 알림 글씨도 밝은 화면에서 잘 보이게 했어요", "🔒 백업 비밀번호를 더 튼튼하게 만들어요. 이제 8글자 이상이고, 숫자만 쓰면 한 번 더 확인해요 (예전에 만든 백업도 그대로 열려요)", "💾 저장이 안 될 때 알림 문구를 알기 쉽게 바꾸고, 또 실패하면 다시 알려 줘요", "🔒 아이폰 웹앱이 같은 주소의 다른 앱 저장 파일을 지우지 않게 고쳤어요", "왼쪽 아래 버전 글씨를 누르기 쉽게 조금 넓혔어요"]}, {"v": "v4.2", "d": "2026.11.13", "items": ["🦖 처음 열면 무대 아래에 「공룡 색칠부터 해 보기」 버튼이 있어요. 눌러서 바로 시작해요", "🎭 친구가 없을 때 연극 탭이나 친구 꾸미기를 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고, 「친구 만들러 가기」로 바로 가요", "▶ 무대 버튼 아래에 연극·녹화·자동 놀이·소리·사진 이름을 붙였어요. 오른쪽 위 말하기 버튼도 「한국어·영어·조용히」로 보여요", "💾 그림을 더 넉넉한 저장 공간에 보관해요. 그림이 많아도 안 사라지고, 저장이 안 되면 화면에 알려 줘요 (예전 그림은 저절로 옮겨져요)", "🔒 백업 파일에 비밀번호를 걸 수 있어요 (6글자 이상). 아이 그림과 목소리를 더 안전하게 지켜요", "🧸 친구 상자에서 ×를 한 번 더 눌러야 빠져요 (실수로 지우지 않게). 빼도 그림 앨범에는 남아요", "🌙 어두운 화면에서 스티커·도감 카드가 눈부시지 않게 했어요. 부모님 칸에 글자 크기(보통·크게·아주 크게)가 생겼어요", "🔤 낱말이 중간에서 끊기지 않게 줄을 바꿔요. 왼쪽 아래 버전 글씨가 화면 내용을 가리지 않아요", "🔒 보안: 폰 자동 백업으로 그림이 밖으로 나가지 않게 하고, 암호화 안 된 인터넷 주소는 막았어요. 글꼴 파일을 줄여 앱이 더 가벼워졌어요", "「무대에서 내보내기」→「무대에서 빼기」, 「모두 같게」→「모두 같은 움직임」으로 쉬운 말로 바꿨어요"]}, {"v": "v4.1", "d": "2026.11.12", "items": ["🦴 화석 발굴 버튼 이름을 다른 놀이와 같게 「살아나라!」로 맞췄어요", "🔒 앱을 만들 때 쓰는 부품 버전을 고정해서 더 안전하게 만들어요"]}, {"v": "v4.0", "d": "2026.11.08", "items": ["🦴 화석 발굴: 모래를 문질러 공룡 화석을 찾고 살려내요 (도감에도 들어가요)", "🥚 알 부화: 알을 색칠하고 살아나라! 하면 흔들흔들 깨지며 아기 공룡이 태어나요", "🔊 누구일까?: 설명을 듣고 공룡 세 마리 중에 맞혀요 (한국어·영어)", "✏️ 따라 그리기: 점선을 순서대로 따라 그리면 공룡 완성 (알·티라노·브라키오·스테고)", "🎤 목소리 이름: 이름을 말로 담으면 무대에서 누를 때마다 그 목소리로 불러 줘요", "📅 그림 앨범: 만든 친구들이 날짜별로 모여요", "📖 연극 그림책: 대사 한 줄이 한 쪽! 그림책(PDF)으로 저장·카톡 보내기", "🔒 놀이 시간(부모님): 정한 시간이 되면 친구들이 인사하고 커튼을 닫아요", "보안: 앱이 쓰지 않는 바깥 글꼴·그림 주소를 막고, 인터넷은 업데이트 확인 주소만 쓰게 했어요"]}, {"v": "v3.8", "d": "2026.11.05", "items": ["보안 강화: 앱 화면이 허락된 곳 말고는 스크립트를 불러오지 못하게 막고, 폰의 다른 파일을 읽지 못하게 하고, 업데이트 파일은 이 앱 저장소 주소에서만 받아요"]}, {"v": "v3.7", "d": "2026.11.05", "items": ["📷 그림 사진: 사진 찍기와 앨범 고르기를 따로 눌러요 (앱에서 카메라가 안 열리던 문제 고침)", "사진에서 원하는 곳만 손가락으로 둘러 고르면, 사진 모습 그대로 그리기 화면에 들어가요. 그 위에 그리고 색칠한 뒤 살아나라!", "말로 알려 주기를 한국어·영어 중에 골라요 (오른쪽 위 🗣️ 버튼: 한 → EN → 끄기)", "종이 색칠 놀이를 뺐어요"]}, {"v": "v3.6", "d": "2026.11.05", "items": ["공룡 밑그림 12종을 도감처럼 고급스럽게 새로 그렸어요 (팔다리·꼬리 움직임도 새 그림에 맞춤)", "사진으로 밑그림: 사진을 찍고 색칠하고 싶은 것만 손가락으로 빙 두르면 배경을 빼고 색칠 밑그림으로 바꿔요 (선 적게·보통·많이)", "만든 사진 밑그림은 밑그림 고르기 → 📸 내 사진에 모여요"]}, {"v": "v3.5", "d": "2026.11.05", "items": ["아이폰·아이패드에서도 써요 (사파리에서 열고 홈 화면에 추가)", "스케치북에 그린 그림 사진에서 책상·그림자·누런 종이·스프링을 빼고 그림만 오려 친구로", "띠링·쿵 같은 효과음을 뺐어요 (말소리·목소리·배경 음악은 그대로)", "내 기록 백업: 왼쪽 아래 버전 → 친구·그림·대본을 파일로 저장했다가 새 폰(아이폰도)에서 불러오기"]}, {"v": "v3.4", "d": "2026.11.01", "items": ["그리기 탭에서도 '📷 그림 사진'으로 종이에 그린 그림을 찍어 친구 만들기", "작은 폰에서 그리기 탭 위쪽 버튼 글자가 두 줄로 깨지지 않게"]}, {"v": "v3.3", "d": "2026.11.01", "items": ["공룡 3·6·9·12마리를 모으면 스티커를 받고, 도감을 다 채우면 축하 화면이 떠요", "친구들 탭 맨 위에 '새 친구 만들기' 버튼", "휴대폰 뒤로 가기 버튼으로 열린 창부터 닫아요 (예전에는 바로 앱이 꺼졌어요)"]}, {"v": "v3.2", "d": "2026.11.01", "items": ["작은 폰에서 친구들 탭이 옆으로 밀리던 문제를 고쳤어요", "작은 폰에서 무대 버튼이 화면 밖으로 나가지 않게 했어요", "친구가 없을 때 꾸미기 버튼을 누르면 친구부터 만들라고 알려 줘요"]}, {"v": "v3.1", "d": "2026.11.01", "items": ["처음 열면 빈 무대에서 시작해요 (예시 친구를 미리 넣지 않아요)", "보안: 앱 서명 키를 새로 바꿨어요. 이번 한 번만 지우고 새로 설치해 주세요", "왼쪽 아래 버전을 누르면 앱 정보·업데이트 내용을 볼 수 있고, 새 버전이 있으면 노란색으로 알려 줘요"]}, {"v": "v3.0", "d": "2026.10.30", "items": ["공룡이 공룡처럼 걷고 울고 꼬리를 흔들어요, 공룡 도감 12칸", "누르는 것마다 이름을 읽어 줘요", "팔다리 만들기, 종이 색칠, 장면이 있는 연극과 영상 저장", "앱을 껐다 켜도 무대·대본·그림이 그대로"]}, {"v": "v2.2", "d": "2026.10.29", "items": ["앱 받기·사용 설명 페이지", "화면을 길게 눌러도 글자가 선택되지 않아요", "펜 굵기 미리보기 모양 수정"]}, {"v": "v2.1", "d": "2026.10.29", "items": ["무대 버튼을 아이콘으로 작게 정리", "친구 꾸미기는 친구들 탭, 배경·음악은 연극 탭으로"]}, {"v": "v1.8", "d": "2026.10.28", "items": ["새 버전이 나오면 앱을 켤 때 알려 줘요", "업데이트해도 만든 친구들은 그대로"]}], "privacy": "그린 그림, 가져온 사진, 친구, 대본, 녹음한 목소리, 그림 앨범은 이 폰에만 저장돼요. 저장하거나 보내려고 잠깐 만든 파일은 다음에 보낼 때나 앱을 열 때 지워요. 폰 자동 백업에도 실리지 않아요. 인터넷은 새 버전을 확인하고 받을 때만 써요.", "backup": {"keys": ["living-drawing-box-v1", "doodle-*"], "idb": [{"db": "doodle-data", "store": "kv"}, {"db": "doodle-album", "store": "items"}]}};
+window.APP_INFO={"name": "Doodle", "repo": "mini-2026/doodle", "version": "5.0.3", "mount": ".ver", "notes": [{"v": "current", "d": "2026.12.22", "items": ["📖 공룡 도감이 12마리에서 51마리로 늘었어요 — 모두 설명을 읽어 주고, 새 스티커 3개도 있어요", "🏞️ 무대 배경을 작은 그림을 보고 고를 수 있어요", "🦖 공룡이 걸어가는 방향을 바라보게 고쳤어요", "🧹 예전 밑그림과 예전 배경은 지웠어요"]}, {"v": "5.0.2", "d": "2026.12.22", "items": ["🏞️ 무대 배경을 그림책 같은 새 그림으로 바꾸고 공룡 시대·바닷속·성 앞마당을 더했어요", "👑 공주·로봇·유니콘·성·용·쥐·아기 공룡 알 밑그림도 새 그림체로 바꿨어요", "🥚 아기 공룡이 알에서 머리와 두 팔을 흔들어요"]}, {"v": "5.0.1", "d": "2026.12.22", "items": ["🎨 밑그림을 새 그림체로 바꾸고 28가지에서 207가지로 늘렸어요 — 공룡·동물·탈것·음식·동화 나라", "🦖 공룡 11마리의 팔다리·꼬리 움직임을 새 그림에 맞추고, 움직일 때 머리가 안 보이던 문제를 고쳤어요", "🖍️ 색칠하던 그림은 예전 밑그림 그대로 이어서 칠할 수 있어요"]}, {"v": "5.0.0", "d": "2026.12.21", "items": ["☀️ 화면이 어둡게 보이던 문제를 고쳤어요 — 업데이트하면 한 번 '밝게'로 맞춰요 (어둡게 쓰려면 정보 창 '화면'에서 다시 골라 주세요)", "🔢 버전 표시를 새 방식(5.0.0)으로 바꿨어요"]}, {"v": "4.21", "d": "2026.12.21", "items": ["🎨 화면 색·글자 크기를 왼쪽 아래 버전을 누르면 나오는 정보 창의 '화면' 칸으로 옮겼어요 (모든 앱 같은 자리)", "☀️ 화면 색 기본값을 '밝게'로 바꿨어요"]}, {"v": "4.20", "d": "2026.12.21", "items": ["🔄 웹페이지 정보 창도 앱처럼 '지금 쓰는 버전이 최신이에요'와 새 버전 확인 버튼이 보여요"]}, {"v": "4.19", "d": "2026.12.13", "items": ["🔄 정보 창의 '새 버전 확인'을 동그란 아이콘 버튼으로 바꾸고, 버튼을 누르기 쉽게 했어요"]}, {"v": "4.18", "d": "2026.12.13", "items": ["🎨 왼쪽 아래 버전 표시를 모든 앱과 같은 모양·크기로 맞췄어요. 새 버전이 있으면 연노랑으로 바뀌어요", "🗂️ 버전을 누르면 나오는 정보 창을 모든 앱과 같은 카드 모양으로 바꿨어요", "✨ 업데이트 버튼을 작게 줄이고 이름을 '업데이트'로 짧게 바꿨어요"]}, {"v": "v4.17", "d": "2026.12.13", "items": ["🔔 새 버전 알림 창을 없앴어요. 새 버전이 나오면 왼쪽 아래 버전 표시가 진한 노란색으로 바뀌어요 — 눌러서 받으면 돼요"]}, {"v": "v4.16", "d": "2026.12.13", "items": ["🔔 새 버전 확인이 안 됐을 때 '최신이에요'로 잘못 보이던 문제를 고쳤어요. 이제 30분마다 새 버전을 확인해요"]}, {"v": "v4.15", "d": "2026.12.11", "items": ["✏️ 안내 말을 더 다정하게 다듬었어요. 부모님 확인 창의 버튼 이름도 '답 확인'으로 바꿨어요"]}, {"v": "4.14", "d": "2026.12.08", "items": ["🔒 휴대폰 보안 검사(Play 프로텍트)에 걸리지 않도록 앱 안에서 바로 설치하는 기능을 뺐어요. 새 버전은 [업데이트 받기]를 누르면 브라우저에서 받아져요. 받은 파일을 열어 설치하면 돼요"]}, {"v": "v4.13", "d": "2026.12.04", "items": ["✨ 종이에 그린 그림을 찍으면 종이는 지우고 그림만 가져와요 (「✨ 종이 지우기」를 눌러 사진 그대로 쓸 수도 있어요)"]}, {"v": "v4.12", "d": "2026.12.04", "items": ["✏️ 백업 비밀번호가 틀렸을 때 어떻게 하면 되는지 같이 알려 드려요"]}, {"v": "v4.11", "d": "2026.12.03", "items": ["🛠️ 저장된 무대·친구 상자가 망가져 있어도 첫 화면이 그대로 보이고, 새 친구와 대사가 저장돼요", "🦖 \"다 지울까요?\"에서 취소하면 따라 그리던 공룡 정보가 그대로 남아요", "🗣️ 연극 시작 안내와 읽어 주기 버튼 이름을 쉽게 고쳤어요"]}, {"v": "v4.10", "d": "2026.11.27", "items": ["✏️ 글씨를 더 크고 또렷하게 바꿨어요", "📷 무대 사진에 '사진 저장' 버튼을 넣었어요", "🔒 부모님 확인 문제를 아이가 풀기 어려운 곱셈으로 바꿨어요"]}, {"v": "v4.9", "d": "2026.11.26", "items": ["🔢 버전 정보 창에 지난 버전 번호가 보여서 계속 '새 버전이 있어요'라고 뜨던 문제를 고쳤어요", "👓 아래 탭과 버튼 이름 글자를 더 크게 했어요"]}, {"v": "v4.8", "d": "2026.11.26", "items": ["🛡 너무 큰 백업 파일(50MB 넘음)과 내용이 빈 백업 파일은 불러오지 않아요. 지금 그림이 지워지지 않게 막았어요", "✏️ 저장한 뒤에는 '적던 글이 남아 있어요' 알림이 다시 뜨지 않아요"]}, {"v": "v4.7", "d": "2026.11.26", "items": ["⬇️ 새 버전을 앱 안에서 바로 받아요. 왼쪽 아래 버전을 누르고 '업데이트 받기'를 누르면 얼마나 받았는지(%) 보이고, 다 받으면 설치 화면이 열려요", "🔒 받은 파일이 Doodle에서 만든 진짜 새 버전인지 확인한 뒤에만 설치해요. 받은 파일은 앱을 다시 열 때 저절로 지워져요", "🙋 처음 한 번은 폰이 '설치 허용'을 물어봐요. 켜고 돌아오면 이어서 설치돼요. 잘 안 되면 '브라우저로 받기'를 누르면 돼요"]}, {"v": "v4.6", "d": "2026.11.26", "items": ["👆 버튼 크게: 그리기·연극·친구들 탭의 작은 버튼과 색 동그라미를 아이 손가락으로 누르기 쉽게 키웠어요", "↶ 되돌리기: 「다 지우기」를 한 번 더 눌러야 지워지고, 되돌리면 밑그림까지 돌아와요", "🎭 연극 대사와 장면의 ×도 한 번 더 눌러야 지워져요", "📤 그림 앨범의 그림 하나를 저장하거나 보낼 수 있어요", "⚡ 그림이 많이 쌓여도 앨범과 「살아나라!」가 느려지지 않게 했어요", "🧹 보내려고 잠깐 만든 사진·영상·백업 파일을 폰에 남기지 않아요", "✏️ '적던 글이 남아 있어요' 안내가 자꾸 뜨던 문제를 고치고, 아이폰·마이크 안내 문구를 상황에 맞게 바꿨어요"]}, {"v": "v4.5", "d": "2026.11.20", "items": ["📝 적던 글 지키기: 글을 적다가 앱이 꺼져도 사라지지 않아요. 다시 열어 같은 칸을 열면 적던 글이 그대로 이어져요 (필요 없으면 '지우기'를 눌러 주세요)"]}, {"v": "v4.4", "d": "2026.11.15", "items": ["✏️ 글자 다듬기: '저장하세요'를 '저장해 주세요'처럼 부드럽게 바꾸고, 띄어쓰기(읽어 줘요·알려 주기)를 맞췄어요. 비밀번호·저장 공간 안내를 다른 앱과 같은 말로 맞추고, '내 데이터 백업'을 '내 기록 백업'으로 바꿨어요"]}, {"v": "v4.3", "d": "2026.11.13", "items": ["🎪 친구가 없을 때 무대 버튼(연극·녹화·자동 놀이·사진)은 흐리게 보여요. 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고 친구 만드는 곳으로 안내해요", "🌗 부모님 칸에 「화면 색」이 생겼어요. 폰 설정 따라·밝게·어둡게 중에 골라요", "🎨 주황 버튼 색을 진하게 해서 흰 글씨가 더 잘 보여요. 새 버전 알림 글씨도 밝은 화면에서 잘 보이게 했어요", "🔒 백업 비밀번호를 더 튼튼하게 만들어요. 이제 8글자 이상이고, 숫자만 쓰면 한 번 더 확인해요 (예전에 만든 백업도 그대로 열려요)", "💾 저장이 안 될 때 알림 문구를 알기 쉽게 바꾸고, 또 실패하면 다시 알려 줘요", "🔒 아이폰 웹앱이 같은 주소의 다른 앱 저장 파일을 지우지 않게 고쳤어요", "왼쪽 아래 버전 글씨를 누르기 쉽게 조금 넓혔어요"]}, {"v": "v4.2", "d": "2026.11.13", "items": ["🦖 처음 열면 무대 아래에 「공룡 색칠부터 해 보기」 버튼이 있어요. 눌러서 바로 시작해요", "🎭 친구가 없을 때 연극 탭이나 친구 꾸미기를 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고, 「친구 만들러 가기」로 바로 가요", "▶ 무대 버튼 아래에 연극·녹화·자동 놀이·소리·사진 이름을 붙였어요. 오른쪽 위 말하기 버튼도 「한국어·영어·조용히」로 보여요", "💾 그림을 더 넉넉한 저장 공간에 보관해요. 그림이 많아도 안 사라지고, 저장이 안 되면 화면에 알려 줘요 (예전 그림은 저절로 옮겨져요)", "🔒 백업 파일에 비밀번호를 걸 수 있어요 (6글자 이상). 아이 그림과 목소리를 더 안전하게 지켜요", "🧸 친구 상자에서 ×를 한 번 더 눌러야 빠져요 (실수로 지우지 않게). 빼도 그림 앨범에는 남아요", "🌙 어두운 화면에서 스티커·도감 카드가 눈부시지 않게 했어요. 부모님 칸에 글자 크기(보통·크게·아주 크게)가 생겼어요", "🔤 낱말이 중간에서 끊기지 않게 줄을 바꿔요. 왼쪽 아래 버전 글씨가 화면 내용을 가리지 않아요", "🔒 보안: 폰 자동 백업으로 그림이 밖으로 나가지 않게 하고, 암호화 안 된 인터넷 주소는 막았어요. 글꼴 파일을 줄여 앱이 더 가벼워졌어요", "「무대에서 내보내기」→「무대에서 빼기」, 「모두 같게」→「모두 같은 움직임」으로 쉬운 말로 바꿨어요"]}, {"v": "v4.1", "d": "2026.11.12", "items": ["🦴 화석 발굴 버튼 이름을 다른 놀이와 같게 「살아나라!」로 맞췄어요", "🔒 앱을 만들 때 쓰는 부품 버전을 고정해서 더 안전하게 만들어요"]}, {"v": "v4.0", "d": "2026.11.08", "items": ["🦴 화석 발굴: 모래를 문질러 공룡 화석을 찾고 살려내요 (도감에도 들어가요)", "🥚 알 부화: 알을 색칠하고 살아나라! 하면 흔들흔들 깨지며 아기 공룡이 태어나요", "🔊 누구일까?: 설명을 듣고 공룡 세 마리 중에 맞혀요 (한국어·영어)", "✏️ 따라 그리기: 점선을 순서대로 따라 그리면 공룡 완성 (알·티라노·브라키오·스테고)", "🎤 목소리 이름: 이름을 말로 담으면 무대에서 누를 때마다 그 목소리로 불러 줘요", "📅 그림 앨범: 만든 친구들이 날짜별로 모여요", "📖 연극 그림책: 대사 한 줄이 한 쪽! 그림책(PDF)으로 저장·카톡 보내기", "🔒 놀이 시간(부모님): 정한 시간이 되면 친구들이 인사하고 커튼을 닫아요", "보안: 앱이 쓰지 않는 바깥 글꼴·그림 주소를 막고, 인터넷은 업데이트 확인 주소만 쓰게 했어요"]}, {"v": "v3.8", "d": "2026.11.05", "items": ["보안 강화: 앱 화면이 허락된 곳 말고는 스크립트를 불러오지 못하게 막고, 폰의 다른 파일을 읽지 못하게 하고, 업데이트 파일은 이 앱 저장소 주소에서만 받아요"]}, {"v": "v3.7", "d": "2026.11.05", "items": ["📷 그림 사진: 사진 찍기와 앨범 고르기를 따로 눌러요 (앱에서 카메라가 안 열리던 문제 고침)", "사진에서 원하는 곳만 손가락으로 둘러 고르면, 사진 모습 그대로 그리기 화면에 들어가요. 그 위에 그리고 색칠한 뒤 살아나라!", "말로 알려 주기를 한국어·영어 중에 골라요 (오른쪽 위 🗣️ 버튼: 한 → EN → 끄기)", "종이 색칠 놀이를 뺐어요"]}, {"v": "v3.6", "d": "2026.11.05", "items": ["공룡 밑그림 12종을 도감처럼 고급스럽게 새로 그렸어요 (팔다리·꼬리 움직임도 새 그림에 맞춤)", "사진으로 밑그림: 사진을 찍고 색칠하고 싶은 것만 손가락으로 빙 두르면 배경을 빼고 색칠 밑그림으로 바꿔요 (선 적게·보통·많이)", "만든 사진 밑그림은 밑그림 고르기 → 📸 내 사진에 모여요"]}, {"v": "v3.5", "d": "2026.11.05", "items": ["아이폰·아이패드에서도 써요 (사파리에서 열고 홈 화면에 추가)", "스케치북에 그린 그림 사진에서 책상·그림자·누런 종이·스프링을 빼고 그림만 오려 친구로", "띠링·쿵 같은 효과음을 뺐어요 (말소리·목소리·배경 음악은 그대로)", "내 기록 백업: 왼쪽 아래 버전 → 친구·그림·대본을 파일로 저장했다가 새 폰(아이폰도)에서 불러오기"]}, {"v": "v3.4", "d": "2026.11.01", "items": ["그리기 탭에서도 '📷 그림 사진'으로 종이에 그린 그림을 찍어 친구 만들기", "작은 폰에서 그리기 탭 위쪽 버튼 글자가 두 줄로 깨지지 않게"]}, {"v": "v3.3", "d": "2026.11.01", "items": ["공룡 3·6·9·12마리를 모으면 스티커를 받고, 도감을 다 채우면 축하 화면이 떠요", "친구들 탭 맨 위에 '새 친구 만들기' 버튼", "휴대폰 뒤로 가기 버튼으로 열린 창부터 닫아요 (예전에는 바로 앱이 꺼졌어요)"]}, {"v": "v3.2", "d": "2026.11.01", "items": ["작은 폰에서 친구들 탭이 옆으로 밀리던 문제를 고쳤어요", "작은 폰에서 무대 버튼이 화면 밖으로 나가지 않게 했어요", "친구가 없을 때 꾸미기 버튼을 누르면 친구부터 만들라고 알려 줘요"]}, {"v": "v3.1", "d": "2026.11.01", "items": ["처음 열면 빈 무대에서 시작해요 (예시 친구를 미리 넣지 않아요)", "보안: 앱 서명 키를 새로 바꿨어요. 이번 한 번만 지우고 새로 설치해 주세요", "왼쪽 아래 버전을 누르면 앱 정보·업데이트 내용을 볼 수 있고, 새 버전이 있으면 노란색으로 알려 줘요"]}, {"v": "v3.0", "d": "2026.10.30", "items": ["공룡이 공룡처럼 걷고 울고 꼬리를 흔들어요, 공룡 도감 12칸", "누르는 것마다 이름을 읽어 줘요", "팔다리 만들기, 종이 색칠, 장면이 있는 연극과 영상 저장", "앱을 껐다 켜도 무대·대본·그림이 그대로"]}, {"v": "v2.2", "d": "2026.10.29", "items": ["앱 받기·사용 설명 페이지", "화면을 길게 눌러도 글자가 선택되지 않아요", "펜 굵기 미리보기 모양 수정"]}, {"v": "v2.1", "d": "2026.10.29", "items": ["무대 버튼을 아이콘으로 작게 정리", "친구 꾸미기는 친구들 탭, 배경·음악은 연극 탭으로"]}, {"v": "v1.8", "d": "2026.10.28", "items": ["새 버전이 나오면 앱을 켤 때 알려 줘요", "업데이트해도 만든 친구들은 그대로"]}], "privacy": "그린 그림, 가져온 사진, 친구, 대본, 녹음한 목소리, 그림 앨범은 이 폰에만 저장돼요. 저장하거나 보내려고 잠깐 만든 파일은 다음에 보낼 때나 앱을 열 때 지워요. 폰 자동 백업에도 실리지 않아요. 인터넷은 새 버전을 확인하고 받을 때만 써요.", "backup": {"keys": ["living-drawing-box-v1", "doodle-*"], "idb": [{"db": "doodle-data", "store": "kv"}, {"db": "doodle-album", "store": "items"}]}};
 window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());window.APP_INFO.updBridge='DoodleUpd';window.APP_INFO.web=!window.APP_INFO.online&&/github\.io$/.test(location.hostname);if(window.APP_INFO.online)window.APP_INFO.backup.save=function(n,t){var P=Capacitor.Plugins;if(!P.Filesystem||!P.Share)return false;return Promise.resolve(window.doodleCleanCache&&window.doodleCleanCache()).then(function(){return P.Filesystem.writeFile({path:n,data:t,directory:'CACHE',encoding:'utf8'})}).then(function(w){return P.Share.share({title:n,files:[w.uri],dialogTitle:'백업 파일 저장하기'})}).then(function(){return true},function(e){if(/cancel/i.test(String(e&&e.message||e)))return false;throw e})};
 </script>
 <script>
