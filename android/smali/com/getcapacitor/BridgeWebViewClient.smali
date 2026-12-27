@@ -300,6 +300,19 @@
     move v1, v2
 
     :cond_3
+    if-nez v1, :cond_4
+
+    iget-object v0, p0, Lcom/getcapacitor/BridgeWebViewClient;->bridge:Lcom/getcapacitor/Bridge;
+
+    invoke-virtual {v0}, Lcom/getcapacitor/Bridge;->getActivity()Landroidx/appcompat/app/d;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/app/Activity;->recreate()V
+
+    const/4 v1, 0x1
+
+    :cond_4
     return v1
 .end method
 
