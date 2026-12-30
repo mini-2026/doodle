@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko" data-theme="light" data-nodraft-keys="대사를 적어요|name">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-AAgp/ZQbHAw3+prv4RC55GancUZE6odwGZopJR3bLiY=' 'sha256-DI3sI2L323PEHRbaBrrpKzbjILOX3onDcoW7c1gGIHs=' 'sha256-LcV9Yz2bf1XdR3hKd2oZH5eY4ttIvF7PoWzc5t+Z5iI=' 'sha256-Ma1NN86d6MZ0RoMKOxGfnFdjd3b3j2r+OC4kGXsC4h4=' 'sha256-h5xFyec4KFpN6kx9QNA3XV92BCl8nPi1fqiC92sr78g='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Be4fzohDyxU41lrnexVGL2GStc3jJL6eiqgxUVU7SqI=' 'sha256-JEE8xy3CxpYfvsqQ8uE6j50DIyNZkXu9aFPprqppkzQ=' 'sha256-LcV9Yz2bf1XdR3hKd2oZH5eY4ttIvF7PoWzc5t+Z5iI=' 'sha256-Ma1NN86d6MZ0RoMKOxGfnFdjd3b3j2r+OC4kGXsC4h4=' 'sha256-TgrkJvWf88nYrAXHmiRgjpUGo+6LiKEPxpMZG8zaJPs='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4FC3F7">
 <link rel="icon" href="icon-180.png">
@@ -172,13 +172,9 @@ body{padding-block:14px 120px}
 @media (prefers-reduced-motion:reduce){.party .cf,.party-stk,.party-in{animation:none}}
 .label{flex-wrap:wrap}
 .sbar{gap:clamp(6px,2.6vw,12px)}
-.dzoom{display:flex;flex-wrap:wrap;gap:6px}.dzoom .chip{white-space:nowrap}
-@media (max-width:360px){.dzoom .chip{padding-inline:10px;font-size:13px}}
 .sbar .ib{width:clamp(46px,14vw,56px);height:clamp(46px,14vw,56px)}
 /* 그리기 */
 .drawbox{display:flex;flex-direction:column;gap:10px}
-.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.dzoom{display:flex;gap:6px}
 .paperArea{position:relative;overflow:hidden;border-radius:18px;background:#C9D3DE;box-shadow:0 0 0 3px var(--ink);touch-action:none;aspect-ratio:10/9;max-width:100%}
 .paper{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;transform-origin:0 0}
 .paper canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -194,16 +190,16 @@ img.ei{display:inline-block!important;margin:0!important;border:0!important;widt
 .sw.custom input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .dot{display:inline-block;border-radius:50%;background:var(--ink);flex:0 0 auto}
 .ctl > span.dot{min-width:0}
-/* 크게 그리기 (가로 화면) */
-.drawbox.big{position:fixed;inset:0;z-index:40;background:var(--paper);display:grid;grid-template-columns:1fr minmax(220px,32%);gap:10px;
+/* 크게 그리기: 가로는 왼쪽 종이·오른쪽 도구, 세로는 위 종이·아래 도구 */
+.drawbox.big{position:fixed;inset:0;z-index:40;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,34%);gap:10px;
   padding:max(8px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
-.drawbox.big .dtop{grid-column:2;grid-row:1}
-.drawbox.big .paperArea{grid-column:1;grid-row:1/span 2;aspect-ratio:auto;height:100%;width:100%}
-.drawbox.big .dtools{grid-column:2;grid-row:2;overflow:auto;min-height:0}
-.drawbox.big #toast2{display:none}
-.drawbox.big .pen{min-width:50px}
-@media (orientation:portrait){.drawbox.big{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
-  .drawbox.big .dtop{grid-column:1;grid-row:1}.drawbox.big .paperArea{grid-column:1;grid-row:2}.drawbox.big .dtools{grid-column:1;grid-row:3;max-height:38vh}}
+.drawbox.big .dtiles{display:none}
+.drawbox.big .paperArea{aspect-ratio:auto;height:100%;width:100%}
+.drawbox.big .dtools{min-height:0;height:100%}
+.drawbox.big .slide{flex-wrap:wrap;overflow:auto;-webkit-mask-image:none;mask-image:none;flex:0 1 auto;min-height:62px}
+.drawbox.big .dact{position:relative;bottom:auto;margin-top:auto}
+@media (orientation:landscape){.drawbox.big .dact{flex-wrap:wrap}.drawbox.big #wake{flex:1 0 100%}.drawbox.big .slide{flex-wrap:nowrap;flex:0 0 auto}}
+@media (orientation:portrait){.drawbox.big{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.drawbox.big .dtools{height:auto}.drawbox.big .slide{flex-wrap:nowrap}}
 /* 밑그림 고르기 */
 .sketchcard{background:var(--card);color:var(--ink);border-radius:20px;padding:16px;border:3px solid var(--ink);max-width:560px!important;max-height:86vh;align-items:stretch!important}
 .sketchcard h2{font-family:var(--display);font-size:28px;margin:0}
@@ -286,7 +282,7 @@ body,button,p,.note,.label,.chip,.btn,.empty,.stoast,.sub{word-break:keep-all;ov
 /* 저장 실패·알림 띠 */
 .warnbar{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;background:#7A1F12;color:#fff;border-radius:14px;padding:12px 44px 12px 14px;font-size:14px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .warnbar button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
-.flash{position:fixed;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;max-width:88%;background:rgba(20,26,44,.9);color:#fff;font-size:14px;line-height:1.4;padding:8px 14px;border-radius:14px;text-align:center;pointer-events:none}
+.flash{position:fixed;left:50%;translate:-50% 0;margin:0;top:calc(10px + env(safe-area-inset-top,0px));width:max-content;z-index:45;max-width:88%;background:rgba(20,26,44,.9);color:#fff;font-size:14px;line-height:1.4;padding:8px 14px;border-radius:14px;text-align:center;pointer-events:none}
 /* 글자 크기 (부모님 → 글자 크기) */
 .fsrow{display:flex;gap:6px;flex-wrap:wrap}
 :root[data-fs="1"] body{font-size:17px}
@@ -320,9 +316,9 @@ body,button,p,.note,.label,.chip,.btn,.empty,.stoast,.sub{word-break:keep-all;ov
 /* 버전 글씨: 누르는 곳 46px, '아주 크게'에서도 글을 가리지 않게 아래 여백 */
 .ver{min-width:48px!important;min-height:48px!important}
 /* v4.6 아이 손가락 크기: 누르는 곳 48px(색 동그라미 44px) */
-.chip,.chip.sm,.btn{min-height:48px}.hbtn{height:48px}.mic,.x{min-width:44px;min-height:44px}.ln .x,.ln .mic{width:44px;height:44px}
-.sw,.sw.custom{width:44px;height:44px;min-width:44px}
-.dzoom .chip{min-width:48px}.sbar .ib{width:clamp(48px,14vw,56px);height:clamp(48px,14vw,56px)}
+.chip,.chip.sm,.btn{min-height:48px}.hbtn{height:48px}.mic,.x{min-width:48px;min-height:48px}.bx .x,.mysk .x{min-width:44px;min-height:44px}
+.sw,.sw.custom{width:48px;height:48px;min-width:48px}
+.sbar .ib{width:clamp(48px,14vw,56px);height:clamp(48px,14vw,56px)}
 .ctl input[type=range]{height:48px;margin:0}.ctl > span{white-space:nowrap}
 .x.ask,.chip.ask{width:auto;padding:0 10px;border-radius:14px;background:var(--pop);color:var(--pop-ink);font-size:14px;white-space:nowrap}
 #albShare{width:100%;margin-top:8px}
@@ -331,7 +327,6 @@ body,button,p,.note,.label,.chip,.btn,.empty,.stoast,.sub{word-break:keep-all;ov
 .tabbar button{font-size:14px}.ibw > span{font-size:14px}.stoast{font-size:14px}
 /* 아이용 큰 글씨: 안내·이름표 14px 이상, 좁은 화면에서도 그리기 위 버튼 글씨를 줄이지 않음(줄바꿈으로 해결) */
 .note,.toast,.empty,.ctl > span{font-size:14px}.pen,.dexc,.stk,.skgrid button,.qcard{font-size:14px}.stk small{font-size:13px}
-@media (max-width:360px){.dzoom .chip{font-size:17px}}
 .stk{color:#5E6779}
 header p{font-size:14px}
 .shot .gateq{font-size:40px}
@@ -343,11 +338,73 @@ header p{font-size:14px}
 .ver.up{color:#A86400!important;-webkit-text-stroke:.5px #A86400;font-weight:900!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ver{color:#fff!important}:root:not([data-theme="light"]) .ver.up{color:#FFD34D!important;-webkit-text-stroke:.5px #FFD34D}}
 :root[data-theme="dark"] .ver{color:#fff!important}:root[data-theme="dark"] .ver.up{color:#FFD34D!important;-webkit-text-stroke:.5px #FFD34D}
-.ver::after{content:"";position:absolute;inset:-11px -8px}
+.ver::after{content:"";position:absolute;inset:-11px -4px}
 .ver::before{display:none!important}
-.ver{position:fixed!important;left:calc(8px + env(safe-area-inset-left,0px))!important;right:auto!important;top:auto!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;z-index:21!important;margin:0!important}
+.ver{position:fixed!important;left:calc(8px + env(safe-area-inset-left,0px))!important;right:auto!important;top:auto!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;z-index:16!important;margin:0!important}
 :root[data-fs="1"] .ver{bottom:calc(83px + env(safe-area-inset-bottom,0px))!important}
 :root[data-fs="2"] .ver{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+
+/* v5.0.15 — 버전 글자 자리: 탭 줄 위에 띠를 비워 내용과 겹치지 않게 */
+:root{--tabh:74px;--vers:46px}
+:root[data-fs="1"]{--tabh:75px}:root[data-fs="2"]{--tabh:78px}
+.tabbar::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% + 2px);height:var(--vers);background:var(--paper)}
+body{padding-bottom:calc(var(--tabh) + var(--vers) + 12px + env(safe-area-inset-bottom,0px))!important}
+.stoast{border-radius:18px;width:max-content;z-index:2}
+/* 그리기: 종이·펜·색·살아나라가 스크롤 없이 */
+.drawbox{gap:8px}.dtools{gap:8px;min-width:0}
+.dtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 0;border:2px solid var(--ink);border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;line-height:1.15;cursor:pointer;white-space:nowrap}
+.dtile img.ei,.dtile b{width:26px;height:26px;font-size:24px;line-height:26px;text-align:center}
+.dtile:active,.dbtn:active,.say:active{opacity:.7}
+.slide{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px;margin:-2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.slide::-webkit-scrollbar{display:none}.slide>*{flex:0 0 auto}.slide::after{content:"";flex:0 0 20px;height:1px}
+#colors{padding-block:5px;margin-block:-5px}
+.dact{position:sticky;bottom:calc(var(--tabh) + var(--vers) + 2px + env(safe-area-inset-bottom,0px));z-index:12;display:flex;gap:8px;align-items:stretch;background:var(--paper);padding:2px 3px 4px 0}
+.dact .btn{flex:1;min-width:0;padding-inline:4px;white-space:nowrap}
+.dbtn{flex:0 0 48px;height:50px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+#moreBtn{align-content:center;gap:1px;grid-template-rows:22px auto}#moreBtn small{font-size:12px;line-height:1.1}
+.dbtn[aria-expanded="true"]{background:var(--sun);color:#1E2944}
+.dmore{position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;z-index:3;box-shadow:0 6px 18px rgba(20,26,44,.2)}
+.dmore .chip{min-width:48px}
+/* 연극: 얼굴을 누르고 말하기 · 대사는 두 줄로 */
+.sayrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.say{position:relative;flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.say img{width:56px;height:56px;object-fit:contain}.say span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.say i{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-style:normal;font-size:14px;color:#1E2944}
+.say.on{background:#E5484D;color:#fff;border-color:#E5484D}
+.ln.talk{grid-template-columns:44px minmax(0,1fr) auto auto;border-color:var(--line);padding:6px}
+.ln.talk.on{border-color:var(--pop)}
+.ln.talk select{max-width:none;width:100%;min-height:48px}
+.lnpic{width:44px;height:44px;object-fit:contain;display:grid;place-items:center;font-size:24px}
+.lntext{grid-column:1/-1;display:flex;gap:8px}.lntext input{flex:1;min-height:48px}.lntext .chip{flex:0 0 auto}
+.ln.away{opacity:.62}
+.shot>div:focus{outline:none}
+/* 가로로 든 폰: 탭 줄은 얇게, 무대·그리기는 옆으로 나눠서 */
+@media (orientation:landscape) and (max-height:520px){
+  :root,:root[data-fs="1"],:root[data-fs="2"]{--tabh:54px;--vers:28px}
+  body{padding-top:8px}
+  .tabbar{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom,0px))}
+  .tabbar button{flex-direction:row;justify-content:center;gap:6px;height:48px;padding:0}
+  .ver,:root[data-fs="1"] .ver,:root[data-fs="2"] .ver{bottom:calc(var(--tabh) + 1px + env(safe-area-inset-bottom,0px))!important}
+  .ver::after{inset:-4px -8px}
+  body[data-tab="stage"] header,body[data-tab="draw"] header{display:none}
+  body[data-tab="stage"] .wrap,body[data-tab="draw"] .wrap{max-width:none}
+  #tab-stage:not([hidden]){flex-direction:row;align-items:center;min-height:0;justify-content:center}
+  #tab-stage .frame{flex:0 0 auto;width:min(62vw,calc((100dvh - var(--tabh) - var(--vers) - 26px)*1.29))}
+  #tab-stage .sbar{display:grid;grid-template-columns:repeat(3,auto);gap:10px 14px}
+  #tab-stage .needf{flex:0 1 300px;align-self:center}#tab-stage:has(.needf:not([hidden])) .sbar{display:none}
+  .drawbox:not(.big){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 12px;height:calc(100dvh - var(--tabh) - var(--vers) - 22px - env(safe-area-inset-bottom,0px))}
+  .drawbox:not(.big) .paperArea{grid-row:1/3;grid-column:1;height:100%;aspect-ratio:10/9;max-width:52vw}
+  .drawbox:not(.big) .dtiles{grid-column:2;grid-row:1}
+  .drawbox:not(.big) .dtile{min-height:48px;padding:2px 0}.drawbox:not(.big) .dtile img.ei,.drawbox:not(.big) .dtile b{width:20px;height:20px;line-height:20px;font-size:18px}
+  .drawbox:not(.big) .dtools{grid-column:2;grid-row:2;min-height:0}
+  .drawbox:not(.big) .dact{position:relative;bottom:auto;margin-top:auto}
+  #fosBox .sketchcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;max-width:660px!important;max-height:94vh;align-content:center}
+  #fosBox .dig{grid-column:1;grid-row:1/6;width:auto;height:min(76vh,320px);max-height:none}
+  #fosBox .sketchcard>:not(.dig){grid-column:2}#fosBox .row{gap:8px}
+}
+@media (orientation:portrait) and (max-height:700px){.drawbox:not(.big) .paperArea{aspect-ratio:auto;height:max(170px,calc(100dvh - var(--tabh) - var(--vers) - 326px))}}
+@media (max-width:340px){.drawbox.big .dact{flex-wrap:wrap}.drawbox.big #wake{flex:1 0 100%}.dtile{font-size:13px}.wrap .btn{font-size:19px}.dact{gap:6px}}
 </style>
 
 <div class="wrap" id="app">
@@ -360,7 +417,7 @@ header p{font-size:14px}
   <!-- 탭 1: 무대 (무대만) -->
   <section id="tab-stage" class="wrap tab stageTab">
     <div class="frame">
-      <canvas id="stage" width="1600" height="1240" aria-label="그림이 움직이는 무대. 친구를 누르면 점프, 빈 곳을 누르면 걸어가요"></canvas>
+      <canvas id="stage" width="1600" height="1240" aria-label="그림이 움직이는 무대. 친구를 누르면 점프, 끌면 움직이고, 빈 곳을 누르면 걸어가요"></canvas>
       <div class="sub" id="sub" hidden></div>
       <div class="recdot" id="recdot" hidden>● 녹화 중 0:00</div>
       <p class="stoast" id="toast" aria-live="polite"></p>
@@ -382,14 +439,12 @@ header p{font-size:14px}
   <!-- 탭 2: 그리기 -->
   <section id="tab-draw" class="wrap tab" hidden>
     <div class="drawbox" id="drawbox">
-      <div class="dtop">
-        <div class="dzoom"><button class="chip sm" id="sketchBtn">밑그림 고르기</button><button class="chip sm" id="drawPhoto"><img class="ei" src="ic/camera.webp" alt=""> 그림 사진</button><button class="chip sm" id="traceBtn"><img class="ei" src="ic/trace.webp" alt=""> 따라 그리기</button><button class="chip sm" id="eggBtn"><img class="ei" src="ic/egg.webp" alt=""> 알 부화</button></div>
-        <div class="dzoom">
-          <button class="chip sm" id="zoomOut" aria-label="축소">−</button>
-          <button class="chip sm" id="zoomReset">맞춤</button>
-          <button class="chip sm" id="zoomIn" aria-label="확대">+</button>
-          <button class="chip sm" id="bigDraw" aria-pressed="false">⤢ 크게</button>
-        </div>
+      <div class="dtiles">
+        <button class="dtile" id="sketchBtn" aria-label="밑그림 고르기"><img class="ei" src="ic/draw.webp" alt="">밑그림</button>
+        <button class="dtile" id="drawPhoto" aria-label="그림 사진 가져오기"><img class="ei" src="ic/camera.webp" alt="">사진</button>
+        <button class="dtile" id="traceBtn" aria-label="따라 그리기"><img class="ei" src="ic/trace.webp" alt="">따라</button>
+        <button class="dtile" id="eggBtn" aria-label="알 부화"><img class="ei" src="ic/egg.webp" alt="">알 부화</button>
+        <button class="dtile" id="bigDraw" aria-pressed="false" aria-label="크게 그리기"><b aria-hidden="true">⤢</b>크게</button>
       </div>
       <div class="paperArea" id="paperArea">
         <div class="paper" id="paper">
@@ -397,22 +452,22 @@ header p{font-size:14px}
           <canvas id="live" width="1000" height="900"></canvas>
           <canvas id="lineart" width="1000" height="900"></canvas>
         </div>
+        <p class="stoast" id="toast2" aria-live="polite"></p>
       </div>
-      <div class="tracebar" id="traceBar" hidden><b id="traceStep"></b><button class="chip sm" id="traceSkip">다음 ▶</button><button class="chip sm" id="traceQuit">그만</button></div>
-      <p class="toast" id="toast2">밑그림을 골라 색칠하거나 자유롭게 그려 봐요. 「밑그림 고르기」에서 사진으로 내 밑그림도 만들 수 있어요.</p>
       <div class="dtools">
-        <div class="tools" id="pens" role="toolbar" aria-label="펜 도구"></div>
-        <div class="ctl"><span>굵기</span><input type="range" id="penSize" min="2" max="70" value="16" aria-label="펜 굵기"><span id="penSizeV">16</span>
-          <span class="dot" id="penDot"></span></div>
-        <div class="tools" id="colors"></div>
-        <div class="tools">
-          <button class="chip sm" id="undo">↶ 되돌리기</button>
-          <button class="chip sm" id="redo">↷ 다시</button>
-          <button class="chip sm" id="clear">색칠 지우기</button>
-          <button class="chip sm" id="clearAll">다 지우기</button>
-        </div>
-        <div class="row">
-          <button class="btn" id="exitBig" hidden>작게 보기</button>
+        <div class="tracebar" id="traceBar" hidden><b id="traceStep"></b><button class="chip sm" id="traceSkip">다음 ▶</button><button class="chip sm" id="traceQuit">그만</button></div>
+        <div class="tools slide" id="pens" role="toolbar" aria-label="펜 도구"></div>
+        <div class="tools slide" id="colors" role="toolbar" aria-label="색"></div>
+        <div class="dact">
+          <div class="dmore" id="moreTools" hidden>
+            <div class="ctl"><span>굵기</span><input type="range" id="penSize" min="2" max="70" value="16" aria-label="펜 굵기"><span id="penSizeV">16</span></div>
+            <div class="wrapbtns"><button class="chip sm" id="zoomOut" aria-label="축소">−</button><button class="chip sm" id="zoomReset">맞춤</button><button class="chip sm" id="zoomIn" aria-label="확대">+</button>
+              <button class="chip sm" id="clear">색칠 지우기</button><button class="chip sm" id="clearAll">다 지우기</button></div>
+          </div>
+          <button class="dbtn" id="exitBig" aria-label="작게 보기" hidden>⤡</button>
+          <button class="dbtn" id="moreBtn" aria-expanded="false" aria-controls="moreTools" aria-label="굵기·확대·지우기"><span class="dot" id="penDot"></span><small>굵기</small></button>
+          <button class="dbtn" id="undo" aria-label="되돌리기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h9a6 6 0 0 1 0 12h-3"/></svg></button>
+          <button class="dbtn" id="redo" aria-label="다시 하기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M8 5 4 9l4 4M4 9h9a6 6 0 0 1 0 12h-3"/></svg></button>
           <button class="btn main" id="wake">살아나라!</button>
         </div>
       </div>
@@ -422,12 +477,13 @@ header p{font-size:14px}
   <!-- 탭 3: 연극 -->
   <section id="tab-play" class="wrap tab" hidden>
     <div class="needf" id="needPlay" hidden>
-      <p><b>먼저 친구를 만들어 주세요.</b><br>친구가 있어야 대사를 넣을 수 있어요.</p>
+      <p><b>먼저 친구를 만들어 주세요.</b><br><span id="needPlayMsg">친구가 있어야 대사를 넣을 수 있어요.</span></p>
       <button class="btn main" data-make><img class="ei" src="ic/pencil.webp" alt=""> 친구 만들러 가기</button>
     </div>
     <div class="group" id="scriptGroup">
       <div class="label">연극 대본</div>
-      <p class="note">누가 무슨 말을 할지 순서대로 적어요. 🎤를 누르면 내 목소리로 녹음할 수 있어요.</p>
+      <p class="note">친구를 누르고 말하면 대사가 돼요. 글로 적어도 좋아요.</p>
+      <div class="sayrow" id="sayRow"></div>
       <div class="panel">
         <div class="lines" id="lines"></div>
         <div class="ctl"><button class="chip" id="addLine">+ 대사 추가</button><button class="chip" id="addScene">🎬 + 장면 추가</button></div>
@@ -453,7 +509,7 @@ header p{font-size:14px}
         <button class="btn main" id="goDraw">직접 그리기</button>
         <button class="btn" id="photoBtn" type="button"><img class="ei" src="ic/camera.webp" alt=""> 그림 사진</button>
       </div>
-      <p class="note">사진을 찍거나 앨범에서 고른 뒤, 원하는 곳을 손가락으로 빙 둘러 고르면 그리기 화면으로 가져와요. 종이에 그린 그림은 종이를 지우고 그림만 가져와요.</p>
+      <p class="note">사진을 찍거나 사진첩에서 고른 뒤, 원하는 곳을 손가락으로 빙 둘러 고르면 그리기 화면으로 가져와요. 종이에 그린 그림은 종이를 지우고 그림만 가져와요.</p>
     </div>
     <div class="group">
       <div class="label"><span><img class="ei" src="ic/rex.webp" alt=""> 공룡 놀이</span></div>
@@ -470,7 +526,7 @@ header p{font-size:14px}
     </div>
     <div class="group">
       <div class="label"><span><img class="ei" src="ic/dex.webp" alt=""> 공룡 도감</span> <span class="note" id="dexCount"></span></div>
-      <p class="note">공룡 밑그림을 색칠해서 살리면 칸이 채워져요. 빈 칸을 누르면 바로 색칠하러 가요.</p>
+      <p class="note">공룡을 색칠하거나 화석·알에서 깨우면 칸이 채워져요. 빈 칸을 누르면 바로 색칠하러 가요.</p>
       <div class="dex" id="dex"></div>
       <button class="btn" id="dexMore" type="button" aria-expanded="false">모두 보기</button>
     </div>
@@ -482,8 +538,9 @@ header p{font-size:14px}
         <button class="btn main" data-make><img class="ei" src="ic/pencil.webp" alt=""> 친구 만들러 가기</button>
       </div>
       <div class="panel" id="decoPanel">
-        <div class="ctl"><span>이름</span><input type="text" id="name" maxlength="8" placeholder="뭉치" data-nodraft><button class="mic" id="nameMic" aria-label="목소리로 이름 담기" aria-pressed="false">🎤</button></div>
+        <div class="ctl"><span>이름</span><input type="text" id="name" maxlength="8" placeholder="뭉치" aria-label="이름" data-nodraft><button class="mic" id="nameMic" aria-label="목소리로 이름 담기" aria-pressed="false">🎤</button></div>
         <p class="note" id="nameMsg" aria-live="polite">🎤를 누르고 이름을 말하면, 무대에서 친구를 누를 때마다 그 목소리로 불러 줘요.</p>
+        <button class="chip sm" id="nameMicDel" hidden>이름 목소리 지우기</button>
         <div class="ctl"><span>크기</span><input type="range" id="size" min="40" max="140" value="100" aria-label="크기"><span id="sizeV">100%</span></div>
         <div class="chips" id="motions"></div>
         <div class="ctl"><span>소품</span><div class="chips" id="props"></div></div>
@@ -545,8 +602,8 @@ header p{font-size:14px}
 </div></div>
 
 <div class="shot" id="cutBox" hidden><div class="sketchcard" role="dialog" aria-labelledby="cutTitle">
-  <h2 id="cutTitle">사진으로 그리기</h2>
-  <div class="row" id="cutPick"><label class="btn main"><img class="ei" src="ic/camera.webp" alt=""> 사진 찍기<input type="file" id="camIn" accept="image/*" capture="environment"></label><label class="btn">🖼️ 앨범<input type="file" id="albumIn" accept="image/*"></label></div>
+  <h2 id="cutTitle">그림 사진</h2>
+  <div class="row" id="cutPick"><label class="btn main"><img class="ei" src="ic/camera.webp" alt=""> 사진 찍기<input type="file" id="camIn" accept="image/*" capture="environment"></label><label class="btn">🖼️ 사진첩<input type="file" id="albumIn" accept="image/*"></label></div>
   <p class="note" id="cutMsg" aria-live="polite"></p>
   <canvas id="cutCv" width="500" height="450" aria-label="사진에서 고르기" hidden></canvas>
   <div class="row" id="cutBtns" hidden><button class="btn" id="cutAll" type="button">사진 전체</button><button class="btn" id="cutAgain" type="button" hidden>다시 고르기</button><button class="btn" id="cutPaper" type="button" aria-pressed="true" hidden>✨ 종이 지우기</button><button class="btn main" id="cutUse" type="button" hidden>이걸로 그리기</button></div>
@@ -1051,13 +1108,15 @@ function drawScene(t){
 }
 
 /* ================= 친구 ================= */
+// 친구 고유 번호: 상자·앨범에서 다시 불러도 같아서, 그 친구의 대사가 그대로 이어져요 (같은 친구가 이미 무대에 있으면 새 번호)
+function newPid(want){return want&&!chars.some(c=>c.pid===want)?want:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function addChar(sprite,motion,name,o){o=o||{};
   if(chars.length>=5){chars.shift();if(!o.silent)toast.textContent='무대가 꽉 차서 가장 먼저 온 친구가 상자로 돌아갔어요.'}
   const used=chars.map(c=>c.x);let x=VW/2;
   for(const cand of [400,200,600,110,690,300,500]){if(used.every(u=>Math.abs(u-cand)>120)){x=cand;break}}
   const c={id:++uid,sprite,x,dir:Math.random()<.5?1:-1,target:null,motion:motion||'dance',scale:chars.length?0.78:1,
     say:'',sayUntil:0,prop:o.prop||'none',temp:null,nextAuto:null,name:name||NAMES[(uid-1)%NAMES.length],phase:Math.random()*10,boost:-9,box:null,thumb:sprite.toDataURL('image/png'),
-    kind:o.kind||null,parts:o.parts||null,voice:o.voice||null,vbuf:null,boxId:o.boxId||null};
+    kind:o.kind||null,parts:o.parts||null,voice:o.voice||null,vbuf:null,boxId:o.boxId||null,pid:newPid(o.pid||(o.boxId?'b'+o.boxId:''))};
   if(o.scale)c.scale=o.scale;buildRig(c);decodeVoice(c);
   chars.push(c);select(c);if(o.silent)return c;sfx.pop();
   for(let i=0;i<10;i++)particles.push({x:c.x,y:GROUND-80,vx:(Math.random()-.5)*300,vy:-Math.random()*300-60,life:1,c:['#FFC83D','#FF6B4A','#4CB3E8'][i%3]});
@@ -1067,22 +1126,24 @@ function select(c){sel=c;renderFriends();syncControls()}
 
 function drawChar(c,t,dt){
   if(c.tempUntil&&rt()>c.tempUntil){c.temp=null;c.tempUntil=0}
-  const S=c.sprite,sp=c.rig?c.rig.body:S,base=Math.min((VH*0.55)/S.height,(VW*0.4)/S.width)*c.scale;
+  const S=c.sprite,sp=c.rig?c.rig.body:S;let base=Math.min((VH*0.55)/S.height,(VW*0.4)/S.width)*c.scale;
+  {const w0=S.width*base,h0=S.height*base,ph0=c.prop!=='none'?Math.min(w0*0.5,150)*(c.prop==='party'?0.95:0.5):0,room=GROUND-14;if(h0+ph0>room)base*=room/(h0+ph0)}
   const w=S.width*base,h=S.height*base,tt=t+c.phase;
   const walking=c.target!=null;
-  let m=c.temp||c.motion;
+  let m=c.rest?'sleep':c.temp||c.autoM||c.motion;
   if(walking&&m!=='stomp')m=(c.kind&&c.kind!=='ptera'&&c.kind!=='mosa')?'stomp':'walk';
   const p=MOTIONS[m].f(tt,w),isWalk=m==='walk'||m==='stomp';
   const lo=w/2+6,hi=VW-w/2-6;
   if(walking){const dx=c.target-c.x;if(Math.abs(dx)<4){c.target=null}else{c.dir=Math.sign(dx);c.x+=c.dir*Math.min(Math.abs(dx),(m==='stomp'?80:120)*dt)}}
-  else if(isWalk){c.x+=c.dir*(m==='stomp'?45:65)*dt;if(c.x>hi){c.x=hi;c.dir=-1}if(c.x<lo){c.x=lo;c.dir=1}}
+  else if(isWalk&&!c.drag){c.x+=c.dir*(m==='stomp'?45:65)*dt;if(c.x>hi){c.x=hi;c.dir=-1}if(c.x<lo){c.x=lo;c.dir=1}}
   c.x=Math.max(lo,Math.min(hi,c.x));
   const vis=stageVisible()||!!recorder;
   if(p.stomp){const st=Math.floor(tt*3.5/Math.PI);if(st!==c.lastStep){c.lastStep=st;if(vis){sfx.thump();shakeT=Math.max(shakeT,0.16);dust(c.x)}}}
   if(p.roar){const cy=Math.floor(tt/2.6);if(cy!==c.lastRoar){c.lastRoar=cy;if(vis&&!playing){if(!(c.say&&rt()<c.sayUntil)){c.say=c.kind==='ptera'?'끼아악!':'크앙!';c.sayUntil=rt()+1.4}}}}
   const bt=t-c.boost;let by=0,spin=0;
   if(bt>=0&&bt<0.7){const u=bt/0.7;by=-4*u*(1-u)*130;spin=u*Math.PI*2*c.dir}
-  const lift=p.y+by,sh=Math.max(0.3,1+lift/220);
+  if(!c.drag&&c.up>0)c.up=Math.max(0,c.up-1100*dt);
+  const lift=(c.drag||c.up>0?0:p.y+by)-(c.up||0),sh=Math.max(0.3,1+lift/220);
   ctx.fillStyle='rgba(20,30,50,.18)';ctx.beginPath();ctx.ellipse(c.x,GROUND+4,w*0.36*sh,10*sh,0,0,7);ctx.fill();
   ctx.save();
   ctx.translate(c.x,GROUND+lift);ctx.translate(0,-h/2);ctx.rotate(p.rot+spin);ctx.translate(0,h/2);
@@ -1161,15 +1222,21 @@ function loop(){
   requestAnimationFrame(loop);
 }
 
+// 톡 누르면 점프·이름, 끌면 따라 움직여요 (연극·녹화 중에도 돼서 손으로 연기할 수 있어요)
+const drags=new Map(),stagePt=e=>{const r=stage.getBoundingClientRect();return[(e.clientX-r.left)*VW/r.width,(e.clientY-r.top)*VH/r.height]};
 stage.addEventListener('pointerdown',e=>{
-  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)*VW/r.width,y=(e.clientY-r.top)*VH/r.height;
-  const hit=[...chars].reverse().find(c=>c.box&&x>=c.box.x0&&x<=c.box.x1&&y>=c.box.y0-10&&y<=c.box.y1+10);
-  if(hit)playName(hit);
-  if(hit&&hit.kind){if(hit!==sel)select(hit);hit.temp='roar';hit.tempUntil=rt()+2.5;hit.phase=-clock();hit.lastRoar=null;hit.target=null;return}
-  if(hit){if(hit!==sel)select(hit);hit.boost=clock();sfx.jump();
-    for(let i=0;i<14;i++)particles.push({x:hit.x,y:hit.box.y0+40,vx:(Math.random()-.5)*420,vy:-Math.random()*360-80,life:1,c:['#FFC83D','#FF6B4A','#4CB3E8','#2FAE6B','#FF7DA0'][i%5]})}
-  else if(sel){sel.target=x;for(let i=0;i<5;i++)particles.push({x,y:GROUND+6,vx:(Math.random()-.5)*120,vy:-Math.random()*120,life:.5,c:'#FFFFFF'})}
+  const [x,y]=stagePt(e),hit=[...chars].reverse().find(c=>c.box&&x>=c.box.x0&&x<=c.box.x1&&y>=c.box.y0-10&&y<=c.box.y1+10);
+  if(hit&&!hit.drag){try{stage.setPointerCapture(e.pointerId)}catch(_){}drags.set(e.pointerId,{c:hit,x,y,cx:hit.x,up:hit.up||0,moved:false});if(hit!==sel)select(hit)}
+  else if(!hit&&sel){sel.target=x;for(let i=0;i<5;i++)particles.push({x,y:GROUND+6,vx:(Math.random()-.5)*120,vy:-Math.random()*120,life:.5,c:'#FFFFFF'})}
 });
+stage.addEventListener('pointermove',e=>{const d=drags.get(e.pointerId);if(!d)return;const [x,y]=stagePt(e),c=d.c;
+  if(!d.moved){if(Math.hypot(x-d.x,y-d.y)<14)return;d.moved=true;c.drag=true;c.target=null}
+  const nx=d.cx+x-d.x;if(Math.abs(nx-c.x)>1)c.dir=nx>c.x?1:-1;c.x=nx;c.up=Math.max(0,Math.min(GROUND-90,d.up+d.y-y))});
+function endDrag(e,tap){const d=drags.get(e.pointerId);if(!d)return;drags.delete(e.pointerId);d.c.drag=false;if(d.moved||!tap)return;
+  const hit=d.c;playName(hit);
+  if(hit.kind){hit.temp='roar';hit.tempUntil=rt()+2.5;hit.phase=-clock();hit.lastRoar=null;hit.target=null;return}
+  hit.boost=clock();if(hit.box)for(let i=0;i<14;i++)particles.push({x:hit.x,y:hit.box.y0+40,vx:(Math.random()-.5)*420,vy:-Math.random()*360-80,life:1,c:['#FFC83D','#FF6B4A','#4CB3E8','#2FAE6B','#FF7DA0'][i%5]})}
+stage.addEventListener('pointerup',e=>endDrag(e,true));['pointercancel','lostpointercapture'].forEach(v=>stage.addEventListener(v,e=>endDrag(e,false)));
 
 /* ================= 친구 꾸미기 ================= */
 function renderFriends(){
@@ -1181,7 +1248,7 @@ function renderFriends(){
 /* 친구가 없을 때 꾸미기 버튼을 누르면 조용히 무시하지 말고 친구부터 만들라고 알려 준다 */
 function needFriend(){const none=!chars.length;syncEmpty();if(none){announce('먼저 친구를 만들어 주세요','Make a friend first');flashMsg('먼저 친구를 만들어 주세요')}return none}
 /* 친구가 없으면 대본·꾸미기 대신 '친구 만들러 가기' 하나만 보여 줌 */
-function syncEmpty(){const none=!chars.length;
+function syncEmpty(){const none=!chars.length;{const m=$('needPlayMsg'),n=script.filter(hasTalk).length;if(m)m.textContent=none&&n?'적어 둔 대사 '+n+'개는 그대로 있어요. 친구 상자에서 친구를 부르면 이어서 할 수 있어요.':'친구가 있어야 대사를 넣을 수 있어요.'}
   [['noFriend',none],['decoPanel',!none],['friends',!none],['needPlay',none],['scriptGroup',!none],['firstGo',none]].forEach(([id,show])=>{const e=$(id);if(e)e.hidden=!show});
   ['play','rec','auto','snap'].forEach(id=>{const b=$(id);if(!b)return;const off=none&&b.getAttribute('aria-pressed')!=='true';b.classList.toggle('dim',off);if(off)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled')})}
 /* 친구가 없으면 무대 버튼(연극·녹화·자동 놀이·사진) 대신 친구부터 만들라고 알려 줌 */
@@ -1195,15 +1262,15 @@ Object.entries(PROPS).forEach(([k,v])=>{const b=document.createElement('button')
   b.onclick=()=>{if(needFriend())return;if(sel){sel.prop=k;sfx.pop()}syncControls();announce(v,PROP_EN[k])};propsEl.appendChild(b)});
 const motionsEl=$('motions');
 Object.entries(MOTIONS).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.textContent=v.name;b.dataset.k=k;
-  b.onclick=()=>{if(needFriend())return;if(together)chars.forEach(c=>{c.motion=k;c.target=null});else if(sel){sel.motion=k;sel.target=null}syncControls();announce(v.name.replace('🦖 ',''),MOTION_EN[k])};motionsEl.appendChild(b)});
+  b.onclick=()=>{if(needFriend())return;if(together)chars.forEach(c=>{c.motion=k;c.autoM=null;c.target=null});else if(sel){sel.motion=k;sel.autoM=null;sel.target=null}syncControls();announce(v.name.replace('🦖 ',''),MOTION_EN[k])};motionsEl.appendChild(b)});
 function syncControls(){
   syncEmpty();
   [...motionsEl.children].forEach(b=>b.setAttribute('aria-pressed',String(!!sel&&sel.motion===b.dataset.k)));
   [...propsEl.children].forEach(b=>b.setAttribute('aria-pressed',String(!!sel&&sel.prop===b.dataset.k)));
   $('size').value=sel?Math.round(sel.scale*100):100;$('sizeV').textContent=$('size').value+'%';
-  $('name').value=sel?sel.name:'';{const m=$('nameMic');if(m)m.setAttribute('aria-pressed',String(!!(sel&&sel.voice)))}
+  $('name').value=sel?sel.name:'';{const m=$('nameMic');if(m)m.setAttribute('aria-pressed',String(!!(sel&&sel.voice)));$('nameMicDel').hidden=!(sel&&sel.voice)}
 }
-$('name').addEventListener('input',e=>{if(!sel)return;sel.name=e.target.value.trim()||'친구';renderLines()});
+$('name').addEventListener('input',e=>{if(!sel)return;sel.name=e.target.value.trim()||'친구';const i=chars.indexOf(sel),b=$('friends').children[i];if(b)b.setAttribute('aria-label',sel.name+' 고르기');renderLines()});
 $('together').onclick=e=>{together=!together;e.currentTarget.setAttribute('aria-pressed',together);
   if(together&&sel)chars.forEach(c=>{c.motion=sel.motion;c.phase=0});else chars.forEach(c=>c.phase=Math.random()*10);syncControls()};
 $('size').oninput=e=>{if(sel)sel.scale=e.target.value/100;$('sizeV').textContent=e.target.value+'%'};
@@ -1212,12 +1279,12 @@ $('remove').onclick=()=>{if(!sel)return;chars=chars.filter(c=>c!==sel);sel=chars
 const scenesEl=$('scenes');
 Object.entries(SCENES).forEach(([k,v])=>{const b=document.createElement('button');b.className='scn';b.dataset.k=k;b.setAttribute('aria-pressed',String(k===scene));
   const im=document.createElement('img');im.src='bg/t-'+k+'.jpg';im.alt='';im.width=200;im.height=155;b.append(im,v);
-  b.onclick=()=>{setScene(k);announce(v,SCENE_EN[k])};scenesEl.appendChild(b)});
+  b.onclick=()=>{homeScene=null;setScene(k);announce(v,SCENE_EN[k])};scenesEl.appendChild(b)});
 // 웹(아이폰 사파리 등)에서는 공유 창으로 '사진에 저장'·보내기
 async function webShare(blob,name,title){try{if(!navigator.canShare||!window.File)return false;const f=new File([blob],name,{type:blob.type});
   if(!navigator.canShare({files:[f]}))return false;await navigator.share({files:[f],title:title||'Doodle'});return true}catch(e){return !!(e&&e.name==='AbortError')}}
 const dataBlob=u=>{const [h,b]=u.split(','),bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:h.slice(5).split(';')[0]})};
-$('snap').onclick=async()=>{sfx.snap();const url=stage.toDataURL('image/png');
+$('snap').onclick=async()=>{announce('찰칵!','Click!');const url=stage.toDataURL('image/png');
   if(CAP&&CAP.Filesystem&&CAP.Share){
     try{const name='doodle-'+Date.now()+'.png';
       await cleanCache();const w=await CAP.Filesystem.writeFile({path:name,data:url.split(',')[1],directory:'CACHE'});
@@ -1248,29 +1315,32 @@ let autoOn=false;
 const AUTO_LINES=['안녕!','같이 놀자!','나 잡아봐라~','배고파…','신난다!','오늘 날씨 좋다','우와!','졸려…','점프!','어디 가?','나 멋지지?','하하하!','친구야 고마워','춤추자!'];
 const AUTO_M=['dance','jump','jelly','hello','spin','fly','sleep','scared','walk'];
 function autoTick(){
-  if(!autoOn||playing)return;const r=rt();let changed=false;
+  if(!autoOn||playing)return;const r=rt();
   for(const c of chars){
     if(c.nextAuto==null)c.nextAuto=r+Math.random()*1.5;
     if(r<c.nextAuto)continue;
     const roll=Math.random();
     const AM=c.kind==='ptera'?['flap','roar','fly']:c.kind==='mosa'?['tail','roar','jelly']:c.kind?['stomp','roar','tail','dance','jump']:AUTO_M;
-    if(roll<0.4){c.motion=pick(AM);c.target=null;changed=true}
+    if(roll<0.4){c.autoM=pick(AM);c.target=null}
     else if(roll<0.65){c.target=60+Math.random()*(VW-120)}
     else if(roll<0.8){c.boost=clock();sfx.jump()}
     if(Math.random()<0.45){c.say=c.kind?pick(['크앙!','쿵쿵!','나는 '+c.name+'!','배고파… 크앙','같이 놀자, 크앙!']):pick(AUTO_LINES);c.sayUntil=r+2.6;speakQuick(c.say,c)}
     c.nextAuto=r+2.5+Math.random()*3;
   }
-  if(changed)syncControls();
 }
 $('auto').onclick=e=>{autoOn=!autoOn;e.currentTarget.setAttribute('aria-pressed',autoOn);
-  if(soundOn)audio();chars.forEach(c=>c.nextAuto=null);
+  if(soundOn)audio();chars.forEach(c=>{c.nextAuto=null;c.autoM=null});announce(autoOn?'자동 놀이':'자동 놀이 끝',autoOn?'Auto play':'Auto play off');
   toast.textContent=autoOn?'친구들이 알아서 놀고 말해요. 다시 누르면 멈춰요.':'자동 놀이를 멈췄어요.'};
 
 /* ================= 연극 ================= */
 let script=[],playing=false,playIdx=-1,playToken=0;
+const lineChar=ln=>chars.find(c=>c.pid===ln.pid)||null;                    // 대사 주인 (무대에 없으면 null)
+const hasTalk=ln=>ln.type!=='scene'&&!!((ln.text||'').trim()||ln.voice||ln.buf);  // 글이나 목소리 중 하나만 있어도 대사
+function lineBuf(ln){if(ln.buf||!ln.voice)return Promise.resolve(ln.buf||null);const v=ln.voice;
+  return fetch(v).then(r=>r.arrayBuffer()).then(ab=>audio().decodeAudioData(ab)).then(b=>{if(ln.voice===v)ln.buf=b;return b}).catch(()=>null)}
 function renderLines(){
   const el=$('lines');el.innerHTML='';
-  if(!chars.length){const p=document.createElement('div');p.className='empty';p.textContent='무대에 친구가 있어야 대본을 만들 수 있어요.';el.appendChild(p);return}
+  if(!chars.length){const p=document.createElement('div');p.className='empty';p.textContent='무대에 친구가 있어야 대본을 만들 수 있어요.';el.appendChild(p);renderSay();return}
   let sn=script.length&&script[0].type==='scene'?0:1;
   script.forEach((ln,i)=>{
     if(ln.type==='scene'){sn++;const row=document.createElement('div');row.className='ln scene'+(i===playIdx?' on':'');
@@ -1280,62 +1350,85 @@ function renderLines(){
       s.onchange=()=>{ln.scene=s.value};
       const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label',sn+'장 지우기');x.onclick=()=>ask2(x,'지울까요?',()=>{script.splice(i,1);renderLines();toast.textContent='장면을 지웠어요.'});
       row.append(t,s,x);el.appendChild(row);return}
-    if(!chars.some(c=>c.id===ln.who))ln.who=chars[0].id;
-    const row=document.createElement('div');row.className='ln'+(i===playIdx?' on':'');
+    const who=lineChar(ln);if(who)ln.wn=who.name;
+    const row=document.createElement('div');row.className='ln talk'+(i===playIdx?' on':'')+(who?'':' away');
+    const pic=document.createElement(who?'img':'span');pic.className='lnpic';if(who){pic.src=who.thumb;pic.alt=''}else pic.textContent='💤';
     const s=document.createElement('select');s.setAttribute('aria-label',(i+1)+'번 대사를 말할 친구');
-    chars.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;if(c.id===ln.who)o.selected=true;s.appendChild(o)});
-    s.onchange=()=>ln.who=+s.value;
-    const t=document.createElement('input');t.type='text';t.maxLength=30;t.value=ln.text;t.placeholder='대사를 적어요';t.setAttribute('data-nodraft','');t.setAttribute('aria-label',(i+1)+'번 대사');
+    if(!who){const o=document.createElement('option');o.value='';o.textContent=(ln.wn||'친구')+' (무대에 없음)';o.selected=true;s.appendChild(o)}
+    chars.forEach(c=>{const o=document.createElement('option');o.value=c.pid;o.textContent=c.name;if(c===who)o.selected=true;s.appendChild(o)});
+    s.onchange=()=>{if(s.value){ln.pid=s.value;renderLines()}};
+    const t=document.createElement('input');t.type='text';t.maxLength=30;t.value=ln.text;t.placeholder=ln.voice||ln.buf?'목소리로 말해요 (글은 안 써도 돼요)':'대사를 적어요';t.setAttribute('data-nodraft','');t.setAttribute('aria-label',(i+1)+'번 대사');
     t.oninput=()=>ln.text=t.value;
     const mic=document.createElement('button');mic.className='mic'+(micLine===ln?' on':'');mic.textContent=micLine===ln?'■':'🎤';
-    mic.setAttribute('aria-pressed',String(!!ln.buf));mic.setAttribute('aria-label',micLine===ln?'녹음 멈추기':(ln.buf?(i+1)+'번 대사 다시 녹음':(i+1)+'번 대사 내 목소리로 녹음'));
+    const rec=!!(ln.buf||ln.voice);
+    mic.setAttribute('aria-pressed',String(rec));mic.setAttribute('aria-label',micLine===ln?'녹음 멈추기':(rec?(i+1)+'번 대사 다시 녹음':(i+1)+'번 대사 내 목소리로 녹음'));
     mic.onclick=()=>toggleMic(ln);
     const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label',(i+1)+'번 대사 지우기');
-    x.onclick=()=>ask2(x,'지울까요?',()=>{if(micLine===ln&&micRec)micRec.stop();script.splice(i,1);renderLines();toast.textContent='대사를 지웠어요.'});
-    row.append(s,t,mic,x);el.appendChild(row);
+    x.onclick=()=>ask2(x,'지울까요?',()=>{if(micLine===ln&&micRec)micRec.stop();const at=script.indexOf(ln);if(at>=0)script.splice(at,1);renderLines();toast.textContent='대사를 지웠어요.'});
+    const two=document.createElement('div');two.className='lntext';two.appendChild(t);
+    if(rec&&micLine!==ln){const d=document.createElement('button');d.className='chip sm';d.textContent='녹음 지우기';d.setAttribute('aria-label',(i+1)+'번 대사 녹음 지우기');
+      d.onclick=()=>ask2(d,'지울까요?',()=>{ln.voice=null;ln.buf=null;renderLines();saveStage(true);toast.textContent='녹음을 지웠어요.'});two.appendChild(d)}
+    row.append(pic,s,mic,x,two);el.appendChild(row);
   });
+  renderSay();
 }
-let micRec=null,micLine=null;
+/* 말로 대사 넣기: 친구 얼굴을 누르고 말하면 대사 한 줄이 돼요 (글을 몰라도 연극을 만들 수 있게) */
+function renderSay(){const el=$('sayRow');if(!el)return;el.innerHTML='';
+  chars.forEach(c=>{const b=document.createElement('button'),on=!!(micRec&&micLine&&micLine.pid===c.pid&&micLine.fresh);b.type='button';b.className='say'+(on?' on':'');
+    b.setAttribute('aria-label',on?'녹음 멈추기':c.name+' 말하기: 누르고 말하면 대사가 돼요');
+    const im=document.createElement('img');im.src=c.thumb;im.alt='';const m=document.createElement('i');m.textContent=on?'■':'🎤';const n=document.createElement('span');n.textContent=on?'말해요!':c.name;
+    b.append(im,m,n);b.onclick=()=>{if(micRec){micRec.stop();return}if(micBusy)return;const ln={pid:c.pid,wn:c.name,text:'',fresh:true};script.push(ln);toggleMic(ln)};el.appendChild(b)})}
+let micRec=null,micLine=null,micBusy=false;
 async function toggleMic(ln){
   if(micRec){micRec.stop();return}
+  if(micBusy||nameRec)return;micBusy=true;
   if(playing)stopPlay();
+  const drop=()=>{if(ln.fresh&&!hasTalk(ln)){const i=script.indexOf(ln);if(i>=0)script.splice(i,1)}delete ln.fresh};
+  let stream=null;
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
     const mr=new MediaRecorder(stream),ch=[];
     mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
     mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());micRec=null;micLine=null;
-      try{const bl=new Blob(ch,{type:mr.mimeType}),ab=await bl.arrayBuffer();ln.buf=await audio().decodeAudioData(ab);
-        if(bl.size<400000){const fr=new FileReader();fr.onload=()=>{ln.voice=String(fr.result)};fr.readAsDataURL(bl)}
+      try{const bl=new Blob(ch,{type:mr.mimeType});if(!bl.size||bl.size>900000)throw 0;
+        const buf=await audio().decodeAudioData(await bl.arrayBuffer());
+        const voice=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsDataURL(bl)});
+        ln.buf=buf;ln.voice=voice;
         toast.textContent='내 목소리를 담았어요! ▶ 연극을 누르면 이 목소리로 말해요.'}
       catch(e){toast.textContent='녹음을 저장하지 못했어요. 다시 해 볼까요?'}
-      renderLines()};
+      drop();renderLines();saveStage(true)};
     micRec=mr;micLine=ln;mr.start();renderLines();
-    toast.textContent='녹음 중… 다 말하면 ■ 버튼을 눌러요. (최대 10초)';
+    toast.textContent='🔴 녹음 중… 다 말하면 ■ 버튼을 눌러요. (최대 10초)';
     setTimeout(()=>{if(micRec===mr)mr.stop()},10000);
-  }catch(e){toast.textContent=micErr(e)}
+  }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());micRec=null;micLine=null;drop();renderLines();toast.textContent=micErr(e)}
+  finally{micBusy=false}
 }
 $('addLine').onclick=()=>{if(!chars.length){syncEmpty();const n=$('needPlay');n.classList.remove('blink');void n.offsetWidth;n.classList.add('blink');n.scrollIntoView({block:'center',behavior:'smooth'});flashMsg('먼저 친구를 만들어 주세요');announce('먼저 친구를 만들어 주세요','Make a friend first');return}
-  const lastWho=script.length?script[script.length-1].who:null;
-  script.push({who:(chars.find(c=>c.id!==lastWho)||chars[0]).id,text:''});renderLines();
+  const talks=script.filter(l=>l.type!=='scene'),last=talks.length?talks[talks.length-1].pid:null,who=chars.find(c=>c.pid!==last)||chars[0];
+  script.push({pid:who.pid,wn:who.name,text:''});renderLines();
   const ins=$('lines').querySelectorAll('input');if(ins.length)ins[ins.length-1].focus()};
 function markLine(){[...$('lines').children].forEach((r,i)=>r.classList&&r.classList.toggle('on',i===playIdx))}
 function setSub(c){const sub=$('sub');if(!c){sub.hidden=true;return}
   sub.hidden=false;sub.innerHTML='';const nm=document.createElement('b');nm.textContent=c.name+': ';
-  const k=script.slice(0,playIdx+1).filter(l=>l.type!=='scene').length;sub.append(nm,document.createTextNode(c.say+'  ('+k+'/'+script.filter(l=>l.type!=='scene').length+')'))}
+  const ok=l=>hasTalk(l)&&lineChar(l),k=script.slice(0,playIdx+1).filter(ok).length;sub.append(nm,document.createTextNode(c.say+'  ('+k+'/'+script.filter(ok).length+')'))}
 let sceneNo=0;
 function playNext(tok){
   if(tok!==playToken)return;
-  if(playIdx>=0){const prev=chars.find(x=>x.id===(script[playIdx]||{}).who);if(prev){prev.temp=null;prev.sayUntil=rt()+1.2}}
+  if(playIdx>=0){const prev=script[playIdx]?lineChar(script[playIdx]):null;if(prev){prev.temp=null;prev.sayUntil=rt()+1.2}}
   playIdx++;markLine();
   if(playIdx>=script.length){const vm=videoMode;stopPlay(true);toast.textContent='연극 끝! 짝짝짝';sfx.pop();if(vm)setTimeout(stopRec,1200);return}
   const ln=script[playIdx];
   if(ln.type==='scene'){sceneNo++;setSub(null);curtainTransition(ln.scene,sceneNo+'장',()=>setTimeout(()=>playNext(tok),150));return}
-  const c=chars.find(x=>x.id===ln.who);
-  if(!c||!ln.text.trim()){playNext(tok);return}
-  c.say=ln.text.trim();c.sayUntil=Infinity;c.temp='hello';c.boost=clock();c.target=null;setSub(c);
-  speak(c.say,c,()=>{if(tok===playToken)setTimeout(()=>playNext(tok),300)},ln);
+  const c=lineChar(ln);
+  if(!c||!hasTalk(ln)){playNext(tok);return}
+  const words=(ln.text||'').trim();c.say=words||'🎤';c.sayUntil=Infinity;c.temp='hello';c.boost=clock();c.target=null;setSub(c);
+  const next=()=>{if(tok===playToken)setTimeout(()=>playNext(tok),300)};
+  lineBuf(ln).then(b=>{if(tok!==playToken)return;if(!words&&(!b||!soundOn)){setTimeout(next,1800);return}speak(words||'음음',c,next,ln)});
 }
-function stopPlay(ended){playToken++;playing=false;playIdx=-1;markLine();stopTTS();setSub(null);if(!ended&&videoMode){videoMode=false;stopRec()}
+// 연극 중에 바뀐 배경은 끝나면 처음 배경으로 돌려놔요
+let homeScene=null;
+function backHome(){if(homeScene==null)return;const k=homeScene;homeScene=null;if(k!==scene)setScene(k)}
+function stopPlay(ended){if(playing){if(ended)setTimeout(()=>{if(!playing)backHome()},1800);else{curtainFx=null;setTimeout(()=>{if(!playing)backHome()},0)}}playToken++;playing=false;playIdx=-1;markLine();stopTTS();setSub(null);if(!ended&&videoMode){videoMode=false;stopRec()}
   chars.forEach(c=>{c.temp=null;if(c.sayUntil===Infinity)c.sayUntil=rt()+1.2});
   $('play').textContent='▶';$('play').setAttribute('aria-pressed','false')}
 /* ================= 친구 상자 (이 폰에만 보관) ================= */
@@ -1361,9 +1454,10 @@ async function kvInit(){const db=await kvDB();
   for(const k of KV_KEYS){let v=null;try{v=localStorage.getItem(k)}catch(e){}
     if(v!=null&&await kvPut(k,v)){try{localStorage.removeItem(k)}catch(e){}}}}
 const kvReady=kvInit();
+window.doodleHasData=()=>loadBox().length>0;   // 백업 알림: 만든 친구가 있을 때만
 function loadBox(){try{const l=JSON.parse(kvMem[KEY]||'[]');return Array.isArray(l)?l.filter(x=>x&&typeof x==='object'&&typeof x.img==='string'):[]}catch(e){return[]}}
 function saveBox(list){kvPut(KEY,JSON.stringify(list));return true}
-function storeFriend(c){const list=loadBox(),it={id:Date.now(),img:c.thumb,kind:c.kind||null,parts:c.parts||null,name:c.name,voice:c.voice||null};c.boxId=it.id;list.unshift(it);
+function storeFriend(c){const list=loadBox(),it={id:Date.now(),img:c.thumb,kind:c.kind||null,parts:c.parts||null,name:c.name,voice:c.voice||null};c.boxId=it.id;{const p='b'+it.id;script.forEach(l=>{if(l.pid===c.pid)l.pid=p});c.pid=p;renderLines()}list.unshift(it);
   if(list.length>12)flashMsg('상자에는 최근 12개만 있어요. 전부는 그림 앨범에 있어요.');
   while(list.length>12)list.pop();saveBox(list);renderBox();albumAdd(it)}
 function renderBox(){
@@ -1405,7 +1499,7 @@ const LINEART=(function(){
 })();
 
 /* ================= 탭 ================= */
-const TAB_NAMES={stage:'무대',draw:'그리기',play:'연극',friends:'친구들'};
+const TAB_NAMES={stage:'무대',draw:'그리기',play:'연극',friends:'친구들'};document.body.dataset.tab='stage';let tabLock=0;
 // 화면 켜 두기: 필요한 화면에서만 켜 두고, 10분 동안 안 만지면 원래대로 꺼지게 한다 (배터리)
 const keepScreen=(()=>{let want=false,act=false,lock=null,t=0;
  const nat=on=>{try{const b=window.DoodleUpd;if(b&&b.keepOn){b.keepOn(on);return true}}catch(e){/* 무시 */}return false};
@@ -1420,12 +1514,12 @@ function showTab(t){
   Object.keys(TAB_NAMES).forEach(k=>{$('tab-'+k).hidden=k!==t});
   keepScreen(t!=='friends');
   [...$('tabbar').children].forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  $('tabTitle').textContent=TAB_NAMES[t];
-  if(t==='draw')fitPaper();
+  $('tabTitle').textContent=TAB_NAMES[t];document.body.dataset.tab=t;$('moreTools').hidden=true;$('moreBtn').setAttribute('aria-expanded','false');
+  if(t==='draw'){fitPaper();if(!sketchKey&&!TR.on&&inkBlank())toast2('마음대로 그리거나 밑그림을 골라요.')}
   scrollTo(0,0);
 }
 keepScreen(true); // 처음 화면은 무대
-[...$('tabbar').children].forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);announce(TAB_NAMES[b.dataset.tab],TAB_EN[b.dataset.tab])});
+[...$('tabbar').children].forEach(b=>b.onclick=()=>{if(performance.now()<tabLock)return;showTab(b.dataset.tab);announce(TAB_NAMES[b.dataset.tab],TAB_EN[b.dataset.tab])});
 
 /* ================= 그리기 ================= */
 const pad=$('pad'),px=pad.getContext('2d',{willReadFrequently:true});
@@ -1435,10 +1529,10 @@ const PW=pad.width,PH=pad.height;
 let sketchKey=null;
 
 const PENS=[
-  {k:'pencil',n:'연필'},{k:'crayon',n:'크레용'},{k:'marker',n:'마커'},{k:'brush',n:'붓'},
-  {k:'spray',n:'스프레이'},{k:'rainbow',n:'무지개'},{k:'glitter',n:'반짝이'},{k:'neon',n:'형광'},
-  {k:'fill',n:'색칠통'},{k:'eraser',n:'지우개'}];
+  {k:'crayon',n:'크레용'},{k:'fill',n:'색칠통'},{k:'eraser',n:'지우개'},{k:'pencil',n:'연필'},{k:'marker',n:'마커'},
+  {k:'brush',n:'붓'},{k:'spray',n:'스프레이'},{k:'rainbow',n:'무지개'},{k:'glitter',n:'반짝이'},{k:'neon',n:'형광'}];   // 자주 쓰는 것이 먼저 보이게
 const COLORS=['#222222','#7A7A7A','#FFFFFF','#FF4D4D','#FF8A3D','#FFD23F','#B5E550','#2FAE6B','#4FC3F7','#3A6FDE','#9B5DE5','#FF7DC2','#F7C6A3','#8B5A2B'];
+const COLOR_N=[['검정','Black'],['회색','Gray'],['하양','White'],['빨강','Red'],['주황','Orange'],['노랑','Yellow'],['연두','Light green'],['초록','Green'],['하늘색','Sky blue'],['파랑','Blue'],['보라','Purple'],['분홍','Pink'],['살구색','Peach'],['갈색','Brown']];
 let pen='crayon',color='#FF4D4D',size=16,stroke=null,hue=0;
 
 const pensEl=$('pens');
@@ -1448,40 +1542,42 @@ PENS.forEach(p=>{const b=document.createElement('button');b.className='pen';b.da
 const colorsEl=$('colors');
 function pickColor(c,btn){color=c;[...colorsEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
   if(pen==='eraser'){pen='crayon';[...pensEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='crayon')))}updDot()}
-COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.setAttribute('aria-label','색 '+(i+1));
-  b.setAttribute('aria-pressed',String(c===color));b.onclick=()=>pickColor(c,b);colorsEl.appendChild(b)});
+COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.setAttribute('aria-label',COLOR_N[i][0]);
+  b.setAttribute('aria-pressed',String(c===color));b.onclick=()=>{pickColor(c,b);announce(COLOR_N[i][0],COLOR_N[i][1])};colorsEl.appendChild(b)});
 {const b=document.createElement('label');b.className='sw custom';b.title='다른 색 고르기';const inp=document.createElement('input');inp.type='color';inp.value='#00BFA6';inp.id='customColor';inp.setAttribute('aria-label','다른 색 고르기');
   inp.oninput=()=>pickColor(inp.value,b);b.appendChild(inp);colorsEl.appendChild(b)}
-function updDot(){const d=$('penDot'),s=Math.max(6,Math.min(40,size));d.style.width=d.style.height=s+'px';
+function updDot(){const d=$('penDot'),s=Math.max(6,Math.min(21,size*.6));d.style.width=d.style.height=s+'px';
   d.style.background=pen==='eraser'?'repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/10px 10px':pen==='rainbow'?'conic-gradient(red,yellow,lime,cyan,blue,magenta,red)':color;
   d.style.border='2px solid var(--ink)';$('penSizeV').textContent=size}
+$('moreBtn').onclick=()=>{const m=$('moreTools');m.hidden=!m.hidden;$('moreBtn').setAttribute('aria-expanded',String(!m.hidden))};
 $('penSize').oninput=e=>{size=+e.target.value;updDot()};updDot();
 
 /* --- 되돌리기 · 장면 · 영상 · 저장 --- */
 /* ================= v3: 자동 저장 ================= */
 const SKEY='doodle-stage-v1',DKEY='doodle-draw-v1';
 let lastSig='',drawDirty=false,drawDirtyAt=0,restoring=false;
-function stageSig(){return JSON.stringify([scene,chars.map(c=>[c.id,c.name,c.motion,c.prop,c.scale,c.kind,(c.parts||[]).length,!!c.voice]),chars.indexOf(sel),
-  script.map(l=>l.type==='scene'?['s',l.scene]:[l.who,l.text,!!l.voice])])}
+function stageSig(){return JSON.stringify([homeScene||scene,chars.map(c=>[c.id,c.name,c.motion,c.prop,c.scale,c.kind,(c.parts||[]).length,(c.voice||'').length,c.pid]),chars.indexOf(sel),
+  script.map(l=>l.type==='scene'?['s',l.scene]:[l.pid,l.wn,l.text,(l.voice||'').length])])}
 function saveStage(force){if(restoring)return;const sig=stageSig();if(!force&&sig===lastSig)return;lastSig=sig;
-  const st={v:1,scene,sel:chars.indexOf(sel),chars:chars.map(c=>({img:c.thumb,name:c.name,motion:c.motion,prop:c.prop,scale:c.scale,kind:c.kind||null,parts:c.parts||null,voice:c.voice||null,boxId:c.boxId||null})),
-    script:script.map(l=>l.type==='scene'?{type:'scene',scene:l.scene}:{who:chars.findIndex(c=>c.id===l.who),text:l.text,voice:l.voice||null})};
+  const st={v:1,scene:homeScene||scene,sel:chars.indexOf(sel),chars:chars.map(c=>({img:c.thumb,name:c.name,motion:c.motion,prop:c.prop,scale:c.scale,kind:c.kind||null,parts:c.parts||null,voice:c.voice||null,boxId:c.boxId||null,pid:c.pid})),
+    script:script.map(l=>l.type==='scene'?{type:'scene',scene:l.scene}:{who:chars.findIndex(c=>c.pid===l.pid),pid:l.pid||null,wn:l.wn||'',text:l.text,voice:l.voice||null})};
   kvPut(SKEY,JSON.stringify(st))}
 function saveDraw(){if(!drawDirty)return;drawDirty=false;
   let blank=true;const d=px.getImageData(0,0,PW,PH).data;for(let i=3;i<d.length;i+=64)if(d[i]){blank=false;break}
   kvPut(DKEY,JSON.stringify({sketch:sketchKey,sv:3,img:blank?null:pad.toDataURL('image/png')}))}
 setInterval(()=>{saveStage();if(drawDirty&&Date.now()-drawDirtyAt>1500)saveDraw()},1500);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){saveStage(true);saveDraw()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){finishHatch();saveStage(true);saveDraw()}});
 async function restoreStage(){let st=null;try{st=JSON.parse(kvMem[SKEY]||'null')}catch(e){}
-  if(!st||typeof st!=='object'||!Array.isArray(st.chars))return false;st.chars=st.chars.filter(ch=>ch&&typeof ch==='object'&&typeof ch.img==='string');if(!st.chars.length)return false;restoring=true;try{return await restoreStage2(st)}catch(e){return false}finally{restoring=false}}
-async function restoreStage2(st){const ids=[];
-  for(const ch of st.chars){const cv=await imgCanvas(ch.img);if(!cv)continue;
-    const c=addChar(cv,ch.motion||'dance',ch.name,{kind:ch.kind,parts:ch.parts,prop:ch.prop,scale:ch.scale,voice:ch.voice,boxId:ch.boxId,silent:true});ids.push(c.id)}
-  if(!ids.length){restoring=false;return false}
+  if(!st||typeof st!=='object'||!Array.isArray(st.chars))return false;st.chars=st.chars.filter(ch=>ch&&typeof ch==='object'&&typeof ch.img==='string');restoring=true;try{return await restoreStage2(st)}catch(e){return false}finally{restoring=false}}
+async function restoreStage2(st){const pids=[];
+  for(const ch of st.chars){const cv=await imgCanvas(ch.img);if(!cv){pids.push(null);continue}
+    const c=addChar(cv,MOTIONS[ch.motion]?ch.motion:'dance',ch.name,{kind:ch.kind,parts:ch.parts,prop:ch.prop,scale:ch.scale,voice:ch.voice,boxId:ch.boxId,pid:typeof ch.pid==='string'?ch.pid:'',silent:true});pids.push(c.pid)}
+  // 무대가 비어 있어도 대본과 배경은 되살려요
   setScene(SCENES[st.scene]?st.scene:'theater');
-  script=(Array.isArray(st.script)?st.script:[]).filter(l=>l&&typeof l==='object').map(l=>{if(l.type==='scene')return{type:'scene',scene:l.scene};const ln={who:ids[l.who]!=null?ids[l.who]:ids[0],text:l.text||''};
-    if(l.voice){ln.voice=l.voice;fetch(l.voice).then(r=>r.arrayBuffer()).then(ab=>audio().decodeAudioData(ab)).then(b=>{ln.buf=b;renderLines()}).catch(()=>{})}return ln});
-  select(chars[st.sel]||chars[0]);restoring=false;lastSig=stageSig();return true}
+  script=(Array.isArray(st.script)?st.script:[]).filter(l=>l&&typeof l==='object').map(l=>{if(l.type==='scene')return{type:'scene',scene:SCENES[l.scene]?l.scene:'field'};
+    const ln={pid:typeof l.pid==='string'?l.pid:(pids[l.who]||null),wn:typeof l.wn==='string'?l.wn.slice(0,20):'',text:typeof l.text==='string'?l.text:''};
+    if(typeof l.voice==='string'&&/^data:audio\//.test(l.voice)){ln.voice=l.voice;lineBuf(ln)}return ln});
+  if(chars.length)select(chars[st.sel]||chars[0]);else renderFriends();restoring=false;lastSig=stageSig();return chars.length>0}
 async function restoreDraw(){let d=null;try{d=JSON.parse(kvMem[DKEY]||'null')}catch(e){}if(!d)return;
   // 예전 그림체 밑그림(v5.0.1까지)은 지웠어요. 새 선과 어긋나지 않게 칠한 것만 불러와요
   if(d.sketch&&(d.sv===3||d.sketch==='hatch'))setSketch(d.sketch);if(d.img){const cv=await imgCanvas(d.img);if(cv)px.drawImage(cv,0,0)}}
@@ -1489,25 +1585,32 @@ async function restoreDraw(){let d=null;try{d=JSON.parse(kvMem[DKEY]||'null')}ca
 /* ================= v3: 되돌리기 (바뀐 부분만 보관) ================= */
 let undoStack=[],redoStack=[],pendingSnap=null,undoBytes=0,snapSk=null;const UNDO_MAX=16e6;
 function snap(){pendingSnap=px.getImageData(0,0,PW,PH);snapSk=sketchKey}
-function crop(img,x0,y0,w,h){const out=new ImageData(w,h);for(let y=0;y<h;y++){const s=((y0+y)*PW+x0)*4;out.data.set(img.data.subarray(s,s+w*4),y*w*4)}return out}
+// 같은 색이 이어지는 부분은 '개수+색'으로 줄여서 보관해요 (넓은 칸을 칠해도 되돌리기가 많이 남게)
+function crop(img,x0,y0,w,h){const src=new Uint32Array(img.data.buffer),raw=new Uint32Array(w*h);for(let y=0;y<h;y++)raw.set(src.subarray((y0+y)*PW+x0,(y0+y)*PW+x0+w),y*w);
+  const out=[];for(let i=0;i<raw.length;){let j=i+1;while(j<raw.length&&raw[j]===raw[i])j++;out.push(j-i,raw[i]);i=j;if(out.length>=raw.length)return{w,h,raw}}
+  return{w,h,rle:Uint32Array.from(out)}}
+const cropBytes=c=>(c.raw||c.rle).length*4;
+function uncrop(c){const o=new ImageData(c.w,c.h),a=new Uint32Array(o.data.buffer);if(c.raw)a.set(c.raw);else for(let i=0,p=0;i<c.rle.length;i+=2){a.fill(c.rle[i+1],p,p+c.rle[i]);p+=c.rle[i]}return o}
+const stepBytes=s=>cropBytes(s.before)+cropBytes(s.after);
 function commit(){if(!pendingSnap)return;const cur=px.getImageData(0,0,PW,PH),A=new Uint32Array(pendingSnap.data.buffer),B=new Uint32Array(cur.data.buffer);
   let x0=PW,y0=PH,x1=-1,y1=-1;
   for(let y=0;y<PH;y++){const r=y*PW;let a=-1,b=-1;for(let x=0;x<PW;x++)if(A[r+x]!==B[r+x]){a=x;break}if(a<0)continue;
     for(let x=PW-1;x>=a;x--)if(A[r+x]!==B[r+x]){b=x;break}if(a<x0)x0=a;if(b>x1)x1=b;if(y<y0)y0=y;y1=y}
   if(x1<0){if(snapSk===sketchKey){pendingSnap=null;return}x0=y0=x1=y1=0}
-  const w=x1-x0+1,h=y1-y0+1;undoStack.push({x:x0,y:y0,before:crop(pendingSnap,x0,y0,w,h),after:crop(cur,x0,y0,w,h),sk0:snapSk,sk1:sketchKey});undoBytes+=w*h*8;redoStack=[];
-  while(undoStack.length>30||undoBytes>UNDO_MAX){const s=undoStack.shift();undoBytes-=s.before.width*s.before.height*8}
+  const w=x1-x0+1,h=y1-y0+1;const step={x:x0,y:y0,before:crop(pendingSnap,x0,y0,w,h),after:crop(cur,x0,y0,w,h),sk0:snapSk,sk1:sketchKey};undoStack.push(step);undoBytes+=stepBytes(step);redoStack=[];
+  while(undoStack.length>30||(undoBytes>UNDO_MAX&&undoStack.length>1)){undoBytes-=stepBytes(undoStack.shift());if(TR.base>0)TR.base--}
   pendingSnap=null;drawDirty=true;drawDirtyAt=Date.now()}
-$('undo').onclick=()=>{if(stroke||!undoStack.length)return;const s=undoStack.pop();undoBytes-=s.before.width*s.before.height*8;px.putImageData(s.before,s.x,s.y);if(s.sk0!==undefined&&s.sk0!==sketchKey)setSketch(s.sk0);redoStack.push(s);drawDirty=true;drawDirtyAt=Date.now()};
-$('redo').onclick=()=>{if(stroke||!redoStack.length)return;const s=redoStack.pop();px.putImageData(s.after,s.x,s.y);if(s.sk1!==undefined&&s.sk1!==sketchKey)setSketch(s.sk1);undoStack.push(s);undoBytes+=s.before.width*s.before.height*8;drawDirty=true;drawDirtyAt=Date.now()};
+$('undo').onclick=()=>{if(stroke||!undoStack.length||(TR.on&&undoStack.length<=TR.base))return;const s=undoStack.pop();undoBytes-=stepBytes(s);px.putImageData(uncrop(s.before),s.x,s.y);announce('되돌리기','Undo');if(s.sk0!==undefined&&s.sk0!==sketchKey)setSketch(s.sk0);redoStack.push(s);drawDirty=true;drawDirtyAt=Date.now()};
+$('redo').onclick=()=>{if(stroke||!redoStack.length)return;const s=redoStack.pop();px.putImageData(uncrop(s.after),s.x,s.y);announce('다시 하기','Redo');if(s.sk1!==undefined&&s.sk1!==sketchKey)setSketch(s.sk1);undoStack.push(s);undoBytes+=stepBytes(s);drawDirty=true;drawDirtyAt=Date.now()};
 $('clear').onclick=()=>{snap();px.clearRect(0,0,PW,PH);commit();toast2('색칠한 것만 지웠어요. 밑그림은 그대로예요.')};
-$('clearAll').onclick=()=>{if(!ask2($('clearAll'),'정말 다 지울까요?',()=>{traceKind=null;snap();px.clearRect(0,0,PW,PH);setSketch(null);commit();drawDirty=true;toast2('모두 지웠어요. 「되돌리기」로 다시 살릴 수 있어요.')}))toast2('한 번 더 누르면 밑그림까지 모두 지워요.')};
+$('clearAll').onclick=()=>{if(!ask2($('clearAll'),'정말 다 지울까요?',()=>{traceKind=null;snap();px.clearRect(0,0,PW,PH);if(!TR.on)setSketch(null);commit();drawDirty=true;drawDirtyAt=Date.now();if(TR.on)traceDraw(false);toast2('모두 지웠어요. 「되돌리기」로 다시 살릴 수 있어요.')}))toast2('한 번 더 누르면 밑그림까지 모두 지워요.')};
 
 /* ================= v3: 장면 · 영상 ================= */
 function setScene(k){scene=k;[...scenesEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k)))}
 $('addScene').onclick=()=>{const used=script.filter(l=>l.type==='scene').map(l=>l.scene),next=Object.keys(SCENES).find(k=>k!==scene&&!used.includes(k))||'field';
   script.push({type:'scene',scene:next});renderLines();announce('장면을 추가했어요','New scene added')};
-function lineCount(){return script.filter(l=>l.type!=='scene'&&l.text.trim()).length}
+function lineCount(){return script.filter(l=>hasTalk(l)&&lineChar(l)).length}
+const noLine=()=>script.some(hasTalk)?'대사를 말할 친구가 무대에 없어요. 친구 상자에서 불러 주세요.':'연극 탭에서 친구를 누르고 말하거나 대사를 적어 주세요.';
 let videoMode=false;
 function startRec(maxSec){
   if(recorder)return true;
@@ -1519,23 +1622,24 @@ function startRec(maxSec){
   recorder.onstop=()=>{clearInterval(recTimer);const type=(recorder&&recorder.mimeType)||mime||'video/webm';recorder=null;setRec(false);videoMode=false;
     vs.getTracks().forEach(t=>t.stop());saveVideo(new Blob(recChunks,{type}),type)};
   recorder.start(500);recStart=rt();setRec(true);
-  recTimer=setInterval(()=>{const s=Math.floor(rt()-recStart);$('recdot').textContent='● 녹화 중 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=maxSec&&recorder)recorder.stop()},250);
+  recTimer=setInterval(()=>{const s=Math.floor(rt()-recStart);$('recdot').textContent='● 녹화 중 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=maxSec&&recorder){if(videoMode)toast.textContent='영상은 4분까지만 담겨요. 앞부분 4분을 저장할게요.';recorder.stop()}},250);
   return true}
 function stopRec(){if(recorder)recorder.stop()}
 $('rec').onclick=()=>{if(recorder){stopRec();return}if(startRec(30)){sfx.snap();toast.textContent='녹화 중이에요! 연극이나 자동 놀이를 해 봐요. (최대 30초)'}};
 function startPlay(){
   if(stageNeed())return false;
-  if(!lineCount()){toast.textContent='연극 탭에서 대사를 먼저 적어 주세요.';return false}
+  if(!lineCount()){toast.textContent=noLine();return false}
   if(soundOn)audio();if(readOn&&NTTS)NTTS.stop().catch(()=>{});
+  backHome();homeScene=scene;chars.forEach(c=>{c.autoM=null});
   playing=true;$('play').textContent='■';$('play').setAttribute('aria-pressed','true');
   toast.textContent=soundOn?(NTTS||!ttsBroken?'연극 시작! 소리가 안 들리면 폰 무음 모드를 확인해 주세요.':(window.APP_INFO&&APP_INFO.web?'연극 시작! 이 브라우저에서는 대사를 읽어 주지 못해서 웅얼웅얼 소리와 자막으로 보여 줘요.':'연극 시작! 이 폰에는 읽어 주는 음성이 없어서 웅얼웅얼 소리와 자막으로 보여 줘요.')):'소리가 꺼져 있어서 자막으로만 보여 줘요.';
   chars.forEach(c=>{c.sayUntil=0;c.target=null});sceneNo=script.length&&script[0].type==='scene'?0:1;playIdx=-1;playNext(playToken);return true}
 $('play').onclick=()=>{if(playing){stopPlay();toast.textContent='연극을 멈췄어요.';return}startPlay()};
 $('play2').onclick=()=>{showTab('stage');if(!playing)startPlay()};
-$('playVideo').onclick=()=>{if(playing)stopPlay();if(!chars.length){showTab('stage');stageNeed();return}if(!lineCount()){toast.textContent='대사를 먼저 적어 주세요.';showTab('play');return}
+$('playVideo').onclick=()=>{if(playing)stopPlay();if(!chars.length){showTab('stage');stageNeed();return}if(!lineCount()){toast.textContent=noLine();return}
   showTab('stage');if(!startRec(240))return;videoMode=true;setTimeout(()=>{if(!startPlay()){videoMode=false;stopRec()}},500)};
 
-function toast2(t){$('toast2').textContent=t}
+function toast2(t){const e=$('toast2');e.textContent=t;clearTimeout(toast2.t);toast2.t=setTimeout(()=>{e.textContent=''},4000)}
 
 /* --- 색칠통 (밑그림 선을 경계로 채우기) --- */
 function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
@@ -1619,15 +1723,15 @@ function pt(e){const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*PW/
 area.addEventListener('pointerdown',e=>{
   area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pointers.size===2){ // 두 손가락: 그리던 선 취소하고 확대 모드
-    if(stroke){lx.clearRect(0,0,PW,PH);stroke=null;if(pendingSnap){px.putImageData(pendingSnap,0,0);pendingSnap=null}}
+    fillAt=null;if(stroke&&stroke.len>60)endStroke(); // 길게 그린 선은 남기고 확대로
+    else if(stroke){lx.clearRect(0,0,PW,PH);stroke=null;if(pendingSnap){px.putImageData(pendingSnap,0,0);pendingSnap=null}}
     const [p1,p2]=[...pointers.values()],r=area.getBoundingClientRect();
     pinch={d:Math.hypot(p1.x-p2.x,p1.y-p2.y),cx:(p1.x+p2.x)/2-r.left-paperEl.offsetLeft,cy:(p1.y+p2.y)/2-r.top-paperEl.offsetTop,s:view.s,vx:view.x,vy:view.y};return}
   if(pointers.size>2||pinch)return;
   const p=pt(e);
   if(p[0]<0||p[1]<0||p[0]>PW||p[1]>PH)return;
-  snap();
-  if(pen==='fill'){floodFill(p[0],p[1],color);commit();sfx.pop();return}
-  stroke={p:[p]};hue=Math.random()*360;live.style.opacity=PEN_ALPHA[pen]||1;seg(p,[p[0]+0.1,p[1]+0.1]);
+  if(pen==='fill'){fillAt={id:e.pointerId,p};return}   // 두 손가락 확대와 헷갈리지 않게 손을 뗄 때 칠해요
+  snap();stroke={p:[p],len:0};hue=Math.random()*360;live.style.opacity=PEN_ALPHA[pen]||1;seg(p,[p[0]+0.1,p[1]+0.1]);
 });
 area.addEventListener('pointermove',e=>{
   if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -1637,9 +1741,11 @@ area.addEventListener('pointermove',e=>{
     view.s=ns;view.x=cx-(pinch.cx-pinch.vx)*k;view.y=cy-(pinch.cy-pinch.vy)*k;if(ns===1&&k<=1){view.x=0;view.y=0}clampView();applyView();return}
   if(!stroke)return;
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-  for(const ev of evs){const p=pt(ev),a=stroke.p[stroke.p.length-1];seg(a,p);stroke.p.push(p)}
+  for(const ev of evs){const p=pt(ev),a=stroke.p[stroke.p.length-1];seg(a,p);stroke.len+=Math.hypot(p[0]-a[0],p[1]-a[1]);stroke.p.push(p)}
 });
-function upPointer(e){pointers.delete(e.pointerId);if(pointers.size<2&&pinch){if(pointers.size===0)pinch=null;return}if(pointers.size===0){pinch=null;endStroke()}}
+let fillAt=null;
+function upPointer(e){const had=pointers.delete(e.pointerId);if(fillAt&&fillAt.id===e.pointerId){const f=fillAt;fillAt=null;if(had&&e.type==='pointerup'&&!pinch){snap();floodFill(f.p[0],f.p[1],color);commit()}}
+  if(pointers.size<2&&pinch){if(pointers.size===0)pinch=null;return}if(pointers.size===0){pinch=null;endStroke()}}
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>area.addEventListener(ev,upPointer));
 
 /* --- 밑그림 --- */
@@ -1653,7 +1759,7 @@ function setSketch(key){sketchKey=key;lnx.clearRect(0,0,PW,PH);if(key==='hatch')
 let skCat=0;
 function loadSketch(k){if(TR.on)traceStop();traceKind=null;snap();px.clearRect(0,0,PW,PH);setSketch(k);commit();drawDirty=true;drawDirtyAt=Date.now();fitPaper();pen='fill';
   [...pensEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='fill')));updDot();
-  toast2(speakName(k)+' 밑그림이에요! 색칠통으로 톡톡 칠하거나 크레용으로 칠해 봐요.')}
+  toast2(josa(speakName(k),'을','를')+' 색칠해 봐요!')}
 function openSketch(){
   const cats=$('skCats');cats.innerHTML='';
   LINEART.LIST.forEach((g,i)=>{const b=document.createElement('button');b.className='chip sm';b.textContent=g.cat;b.setAttribute('aria-pressed',String(i===skCat));
@@ -1670,7 +1776,7 @@ try{localStorage.removeItem('doodle-mysketch')}catch(e){}   // v3.6 사진 밑�
 const CUT={img:null,sc:1,pts:[],out:null,raw:null,clean:null,paper:true};
 function cutOpen(){if(playing)stopPlay();CUT.img=null;CUT.out=null;CUT.pts=[];
   $('cutPick').hidden=false;$('cutCv').hidden=true;$('cutBtns').hidden=true;
-  $('cutMsg').textContent='사진을 찍거나 앨범에서 골라 주세요.';$('cutBox').hidden=false;announce('사진을 찍거나 골라 주세요','Take a photo, or pick one')}
+  $('cutMsg').textContent='사진을 찍거나 사진첩에서 골라 주세요.';$('cutBox').hidden=false;announce('사진을 찍거나 골라 주세요','Take a photo, or pick one')}
 function cutStep(sel){$('cutAll').hidden=sel;$('cutAgain').hidden=!sel;$('cutUse').hidden=!sel;$('cutPaper').hidden=!(sel&&CUT.clean);
   $('cutMsg').textContent=sel?(CUT.clean&&CUT.paper?'종이를 지우고 그림만 가져올게요. 맞으면 「이걸로 그리기」를 눌러요.':'이 부분을 가져올게요. 맞으면 「이걸로 그리기」를 눌러요.'):'그리고 싶은 곳을 손가락으로 빙 둘러 주세요. 사진을 다 쓰려면 「사진 전체」를 눌러요.'}
 function cutPaint(){const c=$('cutCv'),x=c.getContext('2d');
@@ -1706,7 +1812,14 @@ function cutPaper(src){const w=src.width,h=src.height,d=src.getContext('2d').get
     const n=Math.max(1,L.length>>2);let r=0,g=0,bb=0;for(let k=0;k<n;k++){const i=L[k];r+=d[i];g+=d[i+1];bb+=d[i+2]}
     const j=(gy*gw+gx)*3;bg[j]=r/n;bg[j+1]=g/n;bg[j+2]=bb/n;ok[gy*gw+gx]=1;tot++;
     const mx=Math.max(bg[j],bg[j+1],bg[j+2]),mn=Math.min(bg[j],bg[j+1],bg[j+2]);if(mx>120&&mx-mn<60)paperish++}
-  if(!tot||paperish<tot*0.6)return null;   // 종이 그림이 아닌 사진은 그대로
+  if(!tot||paperish<tot*0.45)return null;   // 종이 그림이 아닌 사진은 그대로
+  // 넓게 칠한 면은 종이색이 아니에요: 밝은 칸들의 가운데 색(종이)과 색감이 많이 다르거나, 둘레가 뚜렷이 밝은 칸은 빼고 이웃 종이색으로 채워요
+  {const lum=k=>bg[k*3]+bg[k*3+1]+bg[k*3+2],cells=[];for(let k=0;k<gw*gh;k++)if(ok[k])cells.push(k);
+    const top=cells.slice().sort((a,b)=>lum(b)-lum(a)).slice(0,Math.max(4,cells.length*0.5|0)),mid=c=>{const v=top.map(k=>bg[k*3+c]/(lum(k)||1)).sort((a,b)=>a-b);return v[v.length>>1]},P=[mid(0),mid(1),mid(2)];
+    const drop=[];for(const k of cells){const L=lum(k)||1,tint=Math.max(...P.map((p,c)=>Math.abs(bg[k*3+c]/L-p)));
+      let near=0;const gx=k%gw,gy=k/gw|0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const x=gx+dx,y=gy+dy;if(x>=0&&y>=0&&x<gw&&y<gh&&ok[y*gw+x])near=Math.max(near,lum(y*gw+x))}
+      if(tint>0.055||L<near*0.62)drop.push(k)}
+    if(drop.length<cells.length*0.85)drop.forEach(k=>{ok[k]=0})}
   for(let pass=0;pass<gw+gh;pass++){let miss=0;for(let k=0;k<gw*gh;k++){if(ok[k])continue;miss++;const gx=k%gw,gy=k/gw|0;
     for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=gx+dx,ny=gy+dy;if(nx<0||ny<0||nx>=gw||ny>=gh||ok[ny*gw+nx]!==1)continue;const a=k*3,b=(ny*gw+nx)*3;bg[a]=bg[b];bg[a+1]=bg[b+1];bg[a+2]=bg[b+2];ok[k]=2;break}}
     for(let k=0;k<gw*gh;k++)if(ok[k]===2)ok[k]=1;if(!miss)break}
@@ -1740,8 +1853,8 @@ $('cutUse').onclick=()=>{const o=CUT.out;if(!o)return;if(TR.on)traceStop();trace
   snap();px.clearRect(0,0,PW,PH);setSketch(null);
   const s=Math.min(880/o.width,790/o.height);px.drawImage(o,(PW-o.width*s)/2,(PH-o.height*s)/2,o.width*s,o.height*s);commit();
   drawDirty=true;drawDirtyAt=Date.now();$('cutBox').hidden=true;CUT.img=CUT.out=CUT.raw=CUT.clean=null;showTab('draw');fitPaper();
-  pen='crayon';[...pensEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='crayon')));updDot();
-  toast2('사진을 가져왔어요! 그 위에 그리거나 색칠하고 「살아나라!」를 눌러요. 전에 그린 그림은 「되돌리기」로 살릴 수 있어요.');
+  $('pens').scrollLeft=0;pen='crayon';[...pensEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='crayon')));updDot();
+  toast2('사진을 가져왔어요! 색칠하고 「살아나라!」를 눌러요.');
   announce('사진을 가져왔어요! 그리고 색칠해 봐요','Here is your photo! Draw and color on it')};
 $('drawPhoto').onclick=cutOpen;$('photoBtn').onclick=cutOpen;
 $('sketchBtn').onclick=()=>openSketch();
@@ -1769,7 +1882,8 @@ addEventListener('resize',()=>{if(!$('tab-draw').hidden)setTimeout(()=>{layoutPa
 /* --- 살아나라 --- */
 function composite(){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.drawImage(pad,0,0);x.drawImage(lineC,0,0);return c}
-function isBlank(){const d=px.getImageData(0,0,PW,PH).data;for(let i=3;i<d.length;i+=16)if(d[i]>0)return false;return !sketchKey}
+function inkBlank(){const d=px.getImageData(0,0,PW,PH).data;for(let i=3;i<d.length;i+=16)if(d[i]>0)return false;return true}
+function isBlank(){return !sketchKey&&inkBlank()}
 $('goDraw').onclick=()=>{if(playing)stopPlay();showTab('draw')};
 $('wake').onclick=async()=>{
   if(TR.on){traceStop();traceKind=null}
@@ -1778,8 +1892,9 @@ $('wake').onclick=async()=>{
   const s=makeSprite(composite());if(!s){toast2('그림이 너무 작거나 연해요. 진한 색으로 크게 그려 볼까요?');return}
   if($('drawbox').classList.contains('big'))await setBig(false);
   const kind=DINO_INFO[sketchKey]?sketchKey:(traceKind&&DINO_INFO[traceKind]?traceKind:null);traceKind=null;
-  const c=addChar(s,kind?defaultMotion(kind):null,kind?sketchName(kind):null,{kind,parts:mapParts(RIG[sketchKey],s)});storeFriend(c);showTab('stage');
-  toast.textContent=kind?josa(DINO_INFO[kind][0],'이','가')+' 살아났어요! 톡 누르면 펄쩍!':'살아났어요! 친구들 탭에서 이름·움직임·팔다리를 바꿀 수 있어요.';
+  tabLock=performance.now()+700;
+  const named=kind||(SKETCH_KEYS.has(sketchKey)?sketchKey:null),c=addChar(s,kind?defaultMotion(kind):null,named?sketchName(named):null,{kind,parts:mapParts(RIG[sketchKey],s)});storeFriend(c);showTab('stage');
+  toast.textContent=kind?josa(DINO_INFO[kind][0],'이','가')+' 살아났어요! 톡 누르면 펄쩍!':named?josa(sketchName(named),'이','가')+' 살아났어요! 친구들 탭에서 꾸밀 수 있어요.':'살아났어요! 친구들 탭에서 이름·움직임·팔다리를 바꿀 수 있어요.';
   announce('살아나라!','Come alive!');if(kind)dexAdd(kind,c);
 };
 
@@ -1808,7 +1923,7 @@ function openDexCard(k){dexOpen=k;$('dexImg').src=dex[k].img;$('dexName').textCo
   announce(DINO_INFO[k][0]+'! '+DINO_INFO[k][1],nameEn(k)+'! '+(FACT_EN[k]||''))}
 $('dexClose').onclick=()=>{$('dexBox').hidden=true};
 $('dexStage').onclick=async()=>{const k=dexOpen,d=dex[k];$('dexBox').hidden=true;const cv=await imgCanvas(d.img);
-  addChar(cv,defaultMotion(k),sketchName(k),{kind:k,parts:d.parts});showTab('stage');toast.textContent=DINO_INFO[k][0]+' 등장! 크앙!'};
+  addChar(cv,defaultMotion(k),sketchName(k),{kind:k,parts:d.parts,boxId:d.bid||null});showTab('stage');toast.textContent=DINO_INFO[k][0]+' 등장! 크앙!'};
 $('dexReplay').onclick=()=>{const k=dexOpen;$('dexBox').hidden=true;goColor(k)};
 /* 도감 스티커: 3·6·9마리, 다 모으면(12) 공룡 박사 + 축하 화면 */
 const EI=k=>'<img class="ei" src="ic/'+k+'.webp" alt="">';
@@ -1840,7 +1955,8 @@ window.onBackKey=()=>{
   if(cur&&cur!=='stage'){showTab('stage');return true}
   return false};
 if(CAP&&CAP.App&&CAP.App.addListener)CAP.App.addListener('backButton',()=>{let h=false;try{h=window.onBackKey&&window.onBackKey()}catch(e){}if(!h)CAP.App.exitApp()});
-function dexAdd(k,c){const before=dexGot();const isNew=!dex[k];dex[k]={img:c.thumb,parts:c.parts||null};saveDex();renderDex();renderStickers();
+function dexAdd(k,c,auto){const before=dexGot();const isNew=!dex[k];if(auto&&!isNew)return; // 알·화석은 아이가 칠한 도감 그림을 덮지 않아요
+  dex[k]={img:c.thumb,parts:c.parts||null,bid:c.boxId||null};saveDex();renderDex();renderStickers();
   if(isNew){const got=dexGot(),st=STICKERS.find(([n])=>before<Math.min(n,DINO_KEYS.length)&&got>=Math.min(n,DINO_KEYS.length));
     if(st)setTimeout(()=>celebrate(got>=DINO_KEYS.length,st),1600)}
   if(isNew){setTimeout(()=>{toast.textContent='🦖 새 공룡! 도감에 '+DINO_INFO[k][0]+' 칸이 채워졌어요';announce(josa(DINO_INFO[k][0],'을','를')+' 도감에 모았어요!',nameEn(k)+' is now in your dino book!')},900);
@@ -1897,10 +2013,17 @@ function colorDino(k,col){const W=PW,H=PH,c=document.createElement('canvas');c.w
     for(const q of mem){const i=q*4,f=(d[i]+d[i+1]+d[i+2])/765;d[i]=R*f;d[i+1]=G*f;d[i+2]=B*f}}
   g.putImageData(im,0,0);const o=document.createElement('canvas');o.width=W;o.height=H;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,W,H);ox.drawImage(c,0,0);return o}
 function spawnDino(k,col,o){o=o||{};const s=makeSprite(colorDino(k,col));if(!s)return null;
-  const c=addChar(s,defaultMotion(k),o.name||sketchName(k),{kind:k,parts:mapParts(RIG[k],s),scale:o.scale});storeFriend(c);dexAdd(k,c);return c}
+  const c=addChar(s,defaultMotion(k),o.name||sketchName(k),{kind:k,parts:mapParts(RIG[k],s),scale:o.scale});storeFriend(c);dexAdd(k,c,true);return c}
 function burst(x,y,n){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*520,vy:-Math.random()*380-60,life:1.2,c:['#FFC83D','#FF6B4A','#4CB3E8','#2FAE6B','#FF7DA0'][i%5]})}
 const overlays=[];   // 무대 위에 덧그리는 것 (알 부화 등)
-function closeAllBoxes(){['fosBox','quizBox','traceBox','albBox','bookBox','limBox','gateBox','sketchBox','dexBox','rigBox','cutBox'].forEach(id=>{const b=$(id);if(b)b.hidden=true})}
+function closeAllBoxes(){['fosBox','quizBox','traceBox','albBox','bookBox','limBox','gateBox','sketchBox','dexBox','rigBox','cutBox','shot','vidBox'].forEach(id=>{const b=$(id);if(b)b.hidden=true});try{$('vid').pause()}catch(e){}}
+/* 창이 열리면 초점을 창 안으로, 뒤쪽은 못 누르게. Esc로 닫기 */
+{const boxes=[...document.querySelectorAll('.shot')];let back=null;
+  const sync=()=>{const open=boxes.filter(b=>!b.hidden);['app','tabbar'].forEach(id=>{$(id).inert=open.length>0});
+    if(open.length){if(!open.some(b=>b.contains(document.activeElement))){if(!back)back=document.activeElement;const d=open[open.length-1].firstElementChild;d.tabIndex=-1;d.focus({preventScroll:true})}}
+    else if(back){const b=back;back=null;if(b.isConnected&&b!==document.body)try{b.focus({preventScroll:true})}catch(e){}}};
+  const ob=new MutationObserver(sync);boxes.forEach(b=>ob.observe(b,{attributes:true,attributeFilter:['hidden']}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&boxes.some(b=>!b.hidden)&&window.onBackKey)window.onBackKey()})}
 
 /* ================= 1. 화석 발굴 ================= */
 const FOS={k:null,mask:null,done:false,last:null,checkAt:0};
@@ -1962,8 +2085,10 @@ let hatch=null;
 async function hatchFromPad(){const s=makeSprite(composite());if(!s){toast2('알이 너무 작거나 연해요.');return}
   if($('drawbox').classList.contains('big'))await setBig(false);
   const fresh=HATCH_POOL.filter(k=>!dex[k]);const k=pick(fresh.length?fresh:HATCH_POOL);
-  hatch={s,t0:rt(),k,col:padColor(),x:VW/2,done:false};showTab('stage');
+  finishHatch();tabLock=performance.now()+700;hatch={s,t0:rt(),k,col:padColor(),x:VW/2,done:false};showTab('stage');
   toast.textContent='알이 흔들흔들… 누가 나올까?';announce('알이 흔들흔들! 누가 나올까?','The egg is wiggling! Who will come out?')}
+function finishHatch(){if(!hatch||hatch.done)return;hatch.done=true;const h=hatch,k=h.k,c=spawnDino(k,h.col,{name:'아기 '+sketchName(k),scale:0.6});burst(h.x,GROUND-120,26);
+  if(c){c.x=h.x;c.boost=clock();toast.textContent='🎉 아기 '+josa(DINO_INFO[k][0],'이','가')+' 태어났어요!';announce('아기 '+josa(DINO_INFO[k][0],'이','가')+' 태어났어요!','A baby '+nameEn(k)+' hatched!')}}
 overlays.push(()=>{if(!hatch)return;const e=rt()-hatch.t0,S=hatch.s,sc=Math.min((VH*0.42)/S.height,(VW*0.34)/S.width),w=S.width*sc,h=S.height*sc,x=hatch.x,y=GROUND,cut=0.45;
   if(e<2.2){const amp=Math.min(1,e/1.8)*0.16,rot=Math.sin(e*(9+e*7))*amp;
     ctx.fillStyle='rgba(20,30,50,.18)';ctx.beginPath();ctx.ellipse(x,y+4,w*0.38,10,0,0,7);ctx.fill();
@@ -1971,8 +2096,7 @@ overlays.push(()=>{if(!hatch)return;const e=rt()-hatch.t0,S=hatch.s,sc=Math.min(
     const n=Math.min(9,Math.floor(e/0.22));if(n>1){ctx.strokeStyle='#1E2944';ctx.lineWidth=4;ctx.lineJoin='round';ctx.beginPath();
       for(let i=0;i<n;i++){const px2=-w*0.42+i*w*0.105,py=-h*(1-cut)+(i%2?-12:12);i?ctx.lineTo(px2,py):ctx.moveTo(px2,py)}ctx.stroke()}
     ctx.restore();return}
-  if(!hatch.done){hatch.done=true;const k=hatch.k,c=spawnDino(k,hatch.col,{name:'아기 '+sketchName(k),scale:0.6});burst(x,y-h*0.5,26);
-    if(c){c.x=x;c.boost=clock();toast.textContent='🎉 아기 '+josa(DINO_INFO[k][0],'이','가')+' 태어났어요!';announce('아기 '+josa(DINO_INFO[k][0],'이','가')+' 태어났어요!','A baby '+nameEn(k)+' hatched!')}}
+  if(!hatch.done)finishHatch();
   const u=Math.min(1,(e-2.2)/1.1),fade=Math.max(0,1-(e-2.6)/1.2);
   ctx.save();ctx.globalAlpha=1-u;ctx.translate(x-u*120,y-h*(1-cut)-u*200);ctx.rotate(-u*1.8);ctx.drawImage(S,0,0,S.width,S.height*cut,-w/2,-h*cut,w,h*cut);ctx.restore();
   ctx.save();ctx.globalAlpha=fade;ctx.drawImage(S,0,S.height*cut,S.width,S.height*(1-cut),x-w/2,y-h*(1-cut),w,h*(1-cut));ctx.restore();
@@ -1980,7 +2104,7 @@ overlays.push(()=>{if(!hatch)return;const e=rt()-hatch.t0,S=hatch.s,sc=Math.min(
 
 /* ================= 3. 누구일까? (소리 듣고 공룡 맞히기) ================= */
 const QZ={n:0,score:0,ans:null,first:true,used:[],lock:false,total:5};
-function quizOpen(){closeAllBoxes();if(playing)stopPlay();Object.assign(QZ,{n:0,score:0,used:[],lock:false});$('quizBox').hidden=false;$('quizSay').hidden=false;quizNext()}
+function quizOpen(){closeAllBoxes();if(playing)stopPlay();clearTimeout(QZ.timer);if(!soundOn)flashMsg('소리가 꺼져 있어요. 「다시 듣기」를 누르면 켜져요.');Object.assign(QZ,{n:0,score:0,used:[],lock:false});$('quizBox').hidden=false;$('quizSay').hidden=false;quizNext()}
 function quizQ(){const k=QZ.ans,fact=QZ.n%2===0;
   return fact?[DINO_INFO[k][1]+' 나는 누구일까?',(FACT_EN[k]||'')+' Who am I?']:[josa(DINO_INFO[k][0],'은','는')+' 어디 있을까?','Where is the '+nameEn(k)+'?']}
 function quizAsk(){const [ko,en]=quizQ();$('quizText').textContent=useEn()?en:ko;sayNow(ko,en)}
@@ -1997,7 +2121,7 @@ function quizNext(){if(QZ.n>=QZ.total){quizEnd();return}
 function quizPick(b,k){if(QZ.lock)return;
   if(k===QZ.ans){QZ.lock=true;if(QZ.first)QZ.score++;b.classList.add('ok');$('quizGrid').classList.add('show');$('quizScore').textContent='⭐ '+QZ.score+' · '+QZ.n+'/'+QZ.total;
     $('quizText').textContent=(useEn()?'Ding dong! '+nameEn(k)+'!':'딩동댕! '+DINO_INFO[k][0]+'!');
-    sayNow('딩동댕! '+DINO_INFO[k][0]+'!','Ding dong! '+nameEn(k)+'!');setTimeout(quizNext,2200)}
+    sayNow('딩동댕! '+DINO_INFO[k][0]+'!','Ding dong! '+nameEn(k)+'!');QZ.timer=setTimeout(()=>{if(!$('quizBox').hidden)quizNext()},2200)}
   else{QZ.first=false;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sayNow('다시 골라 볼까?','Try again!')}}
 function quizEnd(){$('quizSay').hidden=true;const sc=QZ.score,T=QZ.total,grid=$('quizGrid');grid.className='qgrid';grid.innerHTML='';
   const d=document.createElement('div');d.className='qend';
@@ -2007,7 +2131,7 @@ function quizEnd(){$('quizSay').hidden=true;const sc=QZ.score,T=QZ.total,grid=$(
   d.append(st,p,again);grid.appendChild(d);$('quizText').textContent='';$('quizScore').textContent='⭐ '+sc+' / '+T;
   sayNow(p.textContent,sc===T?'You got them all! Dino expert!':'You got '+sc+' out of '+T+'!');
 }
-$('quizSay').onclick=quizAsk;$('quizClose').onclick=()=>{$('quizBox').hidden=true;QZ.lock=true};
+$('quizSay').onclick=()=>{if(!soundOn)$('sound').click();quizAsk()};$('quizClose').onclick=()=>{clearTimeout(QZ.timer);stopTTS();$('quizBox').hidden=true;QZ.lock=true};
 
 /* ================= 4. 따라 그리기 ================= */
 const GUIDES=[
@@ -2036,7 +2160,7 @@ const GUIDES=[
     ['다리 네 개를 그려요','Draw four legs','M340 640 L340 790 M440 640 L440 800 M650 640 L650 800 M760 640 L760 790'],
     ['꼬리 가시를 그려요','Draw the tail spikes','M845 610 C900 620 940 600 975 560 M905 612 L930 540 M945 585 L985 525']]},
 ];
-const TR={on:false,g:null,i:0,pts:null};let traceKind=null;
+const TR={on:false,g:null,i:0,pts:null,base:0};let traceKind=null;
 function guideThumb(g){const c=document.createElement('canvas');c.width=200;c.height=180;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,200,180);
   x.scale(.2,.2);x.lineWidth=14;x.lineCap=x.lineJoin='round';x.strokeStyle='#222';g.steps.forEach(s=>x.stroke(new Path2D(s[2])));return c}
 function traceOpen(){closeAllBoxes();const grid=$('trGrid');grid.innerHTML='';
@@ -2055,7 +2179,7 @@ function traceDraw(praise){const g=TR.g,cur=g.steps[TR.i];lnx.clearRect(0,0,PW,P
   toast2('초록 점에서 시작해서 주황 점선을 따라 그려요.');
   announce((praise?'잘했어요! ':'')+cur[0],(praise?'Great! ':'')+cur[1])}
 function traceStart(g){$('traceBox').hidden=true;if(playing)stopPlay();showTab('draw');snap();px.clearRect(0,0,PW,PH);setSketch(null);commit();
-  TR.on=true;TR.g=g;TR.i=0;traceKind=null;pen='crayon';size=14;$('penSize').value=14;
+  redoStack=[];TR.base=undoStack.length;TR.on=true;TR.g=g;TR.i=0;traceKind=null;pen='crayon';size=14;$('penSize').value=14;
   [...pensEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='crayon')));
   if(color==='#FFFFFF'){color='#222222';[...colorsEl.children].forEach(x=>x.setAttribute('aria-pressed',String(x.style&&x.style.background==='rgb(34, 34, 34)')))}
   updDot();$('traceBar').hidden=false;drawDirty=true;drawDirtyAt=Date.now();fitPaper();traceDraw(false)}
@@ -2064,7 +2188,7 @@ function traceCheck(){if(!TR.on||!TR.pts||!TR.pts.length||pen==='eraser')return;
   for(const [x,y] of TR.pts){let ok=false;for(let dy=-24;dy<=24&&!ok;dy+=12)for(let dx=-24;dx<=24;dx+=12){const xx=x+dx,yy=y+dy;
       if(xx<0||yy<0||xx>=PW||yy>=PH)continue;if(d[(yy*PW+xx)*4+3]>40){ok=true;break}}if(ok)hit++}
   if(hit/TR.pts.length>=0.7)traceNext()}
-function traceNext(){if(!TR.on)return;TR.i++;if(TR.i>=TR.g.steps.length){traceKind=TR.g.k;traceStop();
+function traceNext(){if(!TR.on)return;TR.i++;if(TR.i>=TR.g.steps.length){if(inkBlank()){TR.i=0;traceDraw(false);toast2('종이가 아직 비어 있어요. 점선을 따라 한번 그려 볼까요?');return}traceKind=TR.g.k;traceStop();
     toast2('완성! 🎉 색칠하고 「살아나라!」를 누르면 살아나요.');announce('완성! 색칠하고 살아나라를 눌러요!','Done! Color it and tap Come alive!');return}
   traceDraw(true)}
 area.addEventListener('pointerup',()=>{if(TR.on)setTimeout(traceCheck,40)});
@@ -2088,11 +2212,12 @@ $('nameMic').onclick=async()=>{if(nameRec){nameRec.stop();return}if(needFriend()
       try{const bl=new Blob(ch,{type:mr.mimeType});if(!bl.size||bl.size>250000)throw 0;
         c.vbuf=await audio().decodeAudioData(await bl.arrayBuffer());
         c.voice=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=rej;fr.readAsDataURL(bl)});
-        $('nameMic').setAttribute('aria-pressed','true');boxPatch(c);saveStage(true);playName(c);
+        syncControls();boxPatch(c);saveStage(true);playName(c);
         $('nameMsg').textContent='✅ '+c.name+' 이름을 내 목소리로 담았어요! 무대에서 누르면 불러 줘요.'}
       catch(e){$('nameMsg').textContent='녹음을 담지 못했어요. 다시 해 볼까요?'}};
     mr.start();$('nameMsg').textContent='🔴 지금 이름을 말해요! (3초)';setTimeout(()=>{if(nameRec===mr)mr.stop()},3000)}
   catch(e){$('nameMsg').textContent=micErr(e)}};
+$('nameMicDel').onclick=()=>{const b=$('nameMicDel');ask2(b,'정말 지울까요?',()=>{if(!sel)return;sel.voice=null;sel.vbuf=null;boxPatch(sel);saveStage(true);syncControls();$('nameMsg').textContent='이름 목소리를 지웠어요.'})};
 $('name').addEventListener('change',()=>{if(sel)boxPatch(sel)});
 
 /* ================= 6. 그림 앨범 (날짜별, 이 폰에만) ================= */
@@ -2112,8 +2237,10 @@ async function albSmall(){const db=await albDB();if(!db)return[];let keys=[];try
   try{let rows=[];try{rows=await reqP(sdb.transaction(ALS.store).objectStore(ALS.store).getAll())||[]}catch(e){}
     const ks=new Set(keys),have=new Map(rows.filter(r=>r&&ks.has(r.k)).map(r=>[r.k,r]));
     const extra=rows.filter(r=>!r||!ks.has(r.k)),miss=keys.filter(k=>!have.has(k));
-    for(const k of miss){const v=await albGet(k);if(!v)continue;const r={k,t:v.t||k,sm:v.sm||await smallThumb(v.img),name:v.name||''};have.set(k,r);
-      try{sdb.transaction(ALS.store,'readwrite').objectStore(ALS.store).put(r,k)}catch(e){}}
+    if(miss.length){const adb=await albDB();if(adb){const news=[];   // 원본 DB는 한 번만 열어요
+      for(const k of miss){let v=null;try{v=await reqP(adb.transaction(ALB.store).objectStore(ALB.store).get(k))}catch(e){}if(!v)continue;
+        const r={k,t:v.t||k,sm:v.sm||await smallThumb(v.img),name:v.name||''};have.set(k,r);news.push(r)}
+      adb.close();if(news.length)try{const st=sdb.transaction(ALS.store,'readwrite').objectStore(ALS.store);news.forEach(r=>st.put(r,r.k))}catch(e){}}}
     if(extra.length)try{const st=sdb.transaction(ALS.store,'readwrite').objectStore(ALS.store);extra.forEach(r=>{if(r&&r.k!=null)st.delete(r.k)})}catch(e){}
     return keys.slice().reverse().filter(k=>have.has(k)).map(k=>[k,have.get(k)])}finally{setTimeout(()=>sdb.close(),500)}}
 function alsPut(r){return alsDB().then(db=>{if(!db)return;try{const tx=db.transaction(ALS.store,'readwrite');tx.objectStore(ALS.store).put(r,r.k);tx.oncomplete=tx.onerror=()=>db.close()}catch(e){db.close()}})}
@@ -2148,7 +2275,7 @@ $('albDel').onclick=async()=>{const b=$('albDel');if(!b.dataset.ok){b.dataset.ok
 $('albShare').onclick=async()=>{const v=albCur&&albCur[1];if(!v||!v.img)return;const bl=dataBlob(v.img),d=new Date(v.t||albCur[0]),ext=/jpe?g/.test(bl.type)?'jpg':'png';
   await shareFile(bl,'doodle-그림-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.'+ext,'우리 아이가 그린 그림!')};
 $('albStage').onclick=async()=>{const v=albCur[1];const cv=await imgCanvas(v.img);if(!cv)return;$('albBox').hidden=true;
-  const c=addChar(cv,v.kind?defaultMotion(v.kind):null,v.name||null,{kind:v.kind,parts:v.parts,voice:v.voice});showTab('stage');toast.textContent=c.name+'가 무대에 나왔어요!'};
+  const c=addChar(cv,v.kind?defaultMotion(v.kind):null,v.name||null,{kind:v.kind,parts:v.parts,voice:v.voice,boxId:albCur[0]});showTab('stage');toast.textContent=josa(c.name,'이','가')+' 무대에 나왔어요!'};
 $('albOpen').onclick=albOpen;$('albClose').onclick=()=>{$('albBox').hidden=true};
 // 처음 한 번: 친구 상자에 있던 친구들을 만든 날짜 그대로 앨범에 넣기
 (async()=>{await kvReady;let done=false;try{done=localStorage.getItem('doodle-album-mig')==='1'}catch(e){}
@@ -2173,13 +2300,13 @@ function bookPage(img,cap,no,cover){const W=1200,H=1200,c=document.createElement
   if(no){g.font='34px "Gowun Dodum", sans-serif';g.fillStyle='#9AA7C0';g.textAlign='right';g.fillText(String(no),W-40,H-30)}return c}
 async function makeBook(){const msg=$('bookMsg');
   if(!chars.length){msg.textContent='무대에 친구가 있어야 그림책을 만들 수 있어요.';return}
-  if(!lineCount()){msg.textContent='먼저 대사를 하나 이상 적어 주세요. 대사 한 줄이 그림책 한 쪽이 돼요.';announce('먼저 대사를 적어 주세요','Write a line first');return}
+  if(!lineCount()){msg.textContent=noLine()+' 대사 한 줄이 그림책 한 쪽이 돼요.';announce('먼저 대사를 적어 주세요','Write a line first');return}
   msg.textContent='그림책을 만드는 중…';await new Promise(r=>setTimeout(r,30));
   try{await document.fonts.load('700 66px Gaegu')}catch(e){}
-  const pages=[];let sk=script[0]&&script[0].type==='scene'?script[0].scene:scene;const now=new Date();
+  const pages=[];let sk=script[0]&&script[0].type==='scene'?script[0].scene:(homeScene||scene);const now=new Date();
   pages.push(bookPage(frameShot(sk,null,''),chars.map(c=>c.name).join(' · ')+' · '+now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate(),0,true));
-  let no=1;for(const ln of script){if(ln.type==='scene'){sk=ln.scene;continue}const c=chars.find(x=>x.id===ln.who),t=(ln.text||'').trim();if(!c||!t)continue;
-    pages.push(bookPage(frameShot(sk,c,t),c.name+': '+t,no++));await new Promise(r=>setTimeout(r,0))}
+  let no=1;for(const ln of script){if(ln.type==='scene'){sk=ln.scene;continue}const c=lineChar(ln),t=(ln.text||'').trim();if(!c||!hasTalk(ln))continue;
+    pages.push(bookPage(frameShot(sk,c,t||'🎤'),t?c.name+': '+t:josa(c.name,'이','가')+' 말해요',no++));await new Promise(r=>setTimeout(r,0))}
   pages.push(bookPage(frameShot(sk,null,''),'끝 · 짝짝짝!',0));
   bookPages=pages.map(p=>p.toDataURL('image/jpeg',0.86));bookI=0;msg.textContent='';closeAllBoxes();$('bookNote').textContent='';$('bookBox').hidden=false;bookShow();
   announce('그림책이 완성됐어요!','Your picture book is ready!')}
@@ -2212,33 +2339,41 @@ $('bookSave').onclick=async()=>{const n=new Date(),name='doodle-그림책-'+n.ge
 const LIM_KEY='doodle-limit',USE_KEY='doodle-usage';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let limitMin=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(LIM_KEY)||'0',10)||0)}catch(e){return 0}})();
-let usage=(()=>{try{const u=JSON.parse(localStorage.getItem(USE_KEY)||'null');if(u&&u.d===today()&&typeof u.s==='number')return{d:u.d,s:u.s,b:+u.b||0}}catch(e){}return{d:today(),s:0,b:0}})();
+let usage=(()=>{try{const u=JSON.parse(localStorage.getItem(USE_KEY)||'null');if(u&&typeof u.d==='string'&&typeof u.s==='number')return{d:u.d,s:u.s,b:+u.b||0}}catch(e){}return{d:today(),s:0,b:0}})();
+// 날짜가 바뀌었으면 오늘 시간을 처음부터 (폰 날짜가 뒤로 가면 논 시간은 그대로 두고 날짜만 맞춤)
+const dayNum=d=>{const [y,m,x]=String(d).split('-').map(Number);return (y||0)*10000+(m||0)*100+(x||0)};
+function dayRoll(){const t=today(),a=dayNum(t),b=dayNum(usage.d);if(a===b)return false;if(b>a){usage.d=t;saveUsage();return false}usage={d:t,s:0,b:0};warned=false;saveUsage();return true}
 function saveUsage(){try{localStorage.setItem(USE_KEY,JSON.stringify(usage))}catch(e){}}
-let restOn=false,warned=false,lastTick=Date.now(),restQ=0,restMot=null;
+let restOn=false,warned=false,lastTick=Date.now(),restQ=0;dayRoll();
 function limText(){const used=Math.floor(usage.s/60);$('limNote').textContent=limitMin?'하루 '+limitMin+'분'+(usage.b?' (+'+usage.b+'분)':'')+' · 오늘 '+used+'분 놀았어요':'지금은 시간 제한이 없어요.';
   $('limUsed').textContent='오늘 논 시간: '+used+'분';[...$('limChips').children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===limitMin)))}
 [0,15,20,30,45,60].forEach(m=>{const b=document.createElement('button');b.className='chip';b.dataset.m=m;b.textContent=m?m+'분':'끄기';
   b.onclick=()=>{limitMin=m;try{localStorage.setItem(LIM_KEY,String(m))}catch(e){}warned=false;limText()};$('limChips').appendChild(b)});
 function restStart(){if(restOn)return;restOn=true;saveUsage();if(playing)stopPlay();if(autoOn)$('auto').click();if(musicOn)setMusic(false);if(recorder)stopRec();
-  closeAllBoxes();if($('drawbox').classList.contains('big'))setBig(false);showTab('stage');restMot=chars.map(c=>c.motion);
-  chars.forEach((c,i)=>{c.target=null;c.motion='sleep';if(i===0){c.say='이제 쉬자, 내일 또 놀자!';c.sayUntil=rt()+3}});
+  closeAllBoxes();if($('drawbox').classList.contains('big'))setBig(false);showTab('stage');
+  chars.forEach((c,i)=>{c.target=null;c.rest=true;if(i===0){c.say='이제 쉬자, 내일 또 놀자!';c.sayUntil=rt()+3}});
   sayNow('이제 쉬자, 내일 또 놀자!',"Let's rest now. Let's play again tomorrow!");
-  const t0=rt();const tick=()=>{restQ=Math.min(1,(rt()-t0-1.2)/1.2);if(restQ<1)requestAnimationFrame(tick)};tick();
-  setTimeout(()=>{$('restMore').hidden=true;$('restParent').hidden=false;$('restBox').hidden=false},2600)}
+  const t0=rt();const tick=()=>{if(!restOn)return;restQ=Math.max(0,Math.min(1,(rt()-t0-1.2)/1.2));if(restQ<1)requestAnimationFrame(tick)};tick();
+  setTimeout(()=>{if(!restOn)return;$('restMore').hidden=true;$('restParent').hidden=false;$('restBox').hidden=false},2600)}
 function restEnd(add){usage.b+=add;saveUsage();restOn=false;warned=false;$('restBox').hidden=true;
-  if(restMot)chars.forEach((c,i)=>{if(restMot[i])c.motion=restMot[i]});restMot=null;
-  const t0=rt();const tick=()=>{restQ=Math.max(0,1-(rt()-t0)/1);if(restQ>0)requestAnimationFrame(tick)};tick();
-  toast.textContent=add+'분 더 놀 수 있어요!';limText()}
-setInterval(()=>{const now=Date.now(),dt=Math.min(10,(now-lastTick)/1000);lastTick=now;if(document.hidden||restOn)return;
-  if(usage.d!==today()){usage={d:today(),s:0,b:0};warned=false}usage.s+=dt;saveUsage();
+  $('gateBox').hidden=true;gateCb=null;chars.forEach(c=>{c.rest=false});
+  const t0=rt();const tick=()=>{if(restOn)return;restQ=Math.max(0,1-(rt()-t0)/1);if(restQ>0)requestAnimationFrame(tick)};tick();
+  toast.textContent=add?add+'분 더 놀 수 있어요!':'새로운 날이에요! 다시 놀아요!';limText()}
+setInterval(()=>{const now=Date.now(),dt=Math.min(10,(now-lastTick)/1000);lastTick=now;if(document.hidden)return;
+  const newDay=dayRoll();if(restOn){if(newDay)restEnd(0);return}usage.s+=dt;saveUsage();
   if(!$('tab-friends').hidden)limText();if(!limitMin)return;const left=(limitMin+usage.b)*60-usage.s;
   if(left<=60&&left>0&&!warned){warned=true;const c=chars[0];if(c){c.say='1분 남았어요!';c.sayUntil=rt()+3}toast.textContent='⏰ 1분 뒤에 오늘 놀이가 끝나요.';sayNow('1분 남았어요!','One more minute!')}
   if(left<=0)restStart()},2000);
 // 부모님 확인 (간단한 셈)
 let gateCb=null,gateAns=0;
-function gate(cb){gateCb=cb;const a=3+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*4);gateAns=a*b;$('gateQ').textContent=a+' × '+b+' = ?';
-  $('gateIn').value='';$('gateMsg').textContent='';$('gateBox').hidden=false;setTimeout(()=>$('gateIn').focus(),50)}
-$('gateOk').onclick=()=>{if(parseInt($('gateIn').value,10)===gateAns){$('gateBox').hidden=true;const cb=gateCb;gateCb=null;if(cb)cb()}else{$('gateMsg').textContent='답이 달라요. 부모님이 해 주세요.';$('gateIn').value=''}};
+let gateBad=0,gateWait=0;
+function gateNew(){const a=12+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*7);gateAns=a*b;$('gateQ').textContent=a+' × '+b+' = ?';$('gateIn').value=''}
+function gate(cb){gateCb=cb;gateNew();$('gateMsg').textContent='';$('gateBox').hidden=false;setTimeout(()=>$('gateIn').focus(),50)}
+$('gateOk').onclick=()=>{const left=Math.ceil((gateWait-Date.now())/1000),v=$('gateIn').value.trim();
+  if(left>0){$('gateMsg').textContent=left+'초 뒤에 다시 할 수 있어요.';return}
+  if(!v){$('gateMsg').textContent='답을 적어 주세요.';return}
+  if(parseInt(v,10)===gateAns){gateBad=0;$('gateBox').hidden=true;const cb=gateCb;gateCb=null;if(cb)cb();return}
+  gateNew();if(++gateBad>=3){gateBad=0;gateWait=Date.now()+30000;$('gateMsg').textContent='여러 번 틀렸어요. 30초 뒤에 다시 해 주세요.'}else $('gateMsg').textContent='답이 달라요. 새 문제를 부모님이 풀어 주세요.'};
 $('gateIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('gateOk').click()});
 $('gateClose').onclick=()=>{$('gateBox').hidden=true;gateCb=null};
 $('limBtn').onclick=()=>gate(()=>{limText();$('limBox').hidden=false});
@@ -2258,7 +2393,7 @@ $('gTrace').onclick=()=>{traceOpen()};$('traceBtn').onclick=()=>{traceOpen()};
 /* 새 버전 알림 팝업은 뺐어요(12/13). 새 버전이 있으면 왼쪽 아래 버전 표시만 진한 노란색으로 바뀌어요. */
 
 /* ================= 무대 알림: 3.5초 뒤 사라짐 ================= */
-{let tt=null;new MutationObserver(()=>{clearTimeout(tt);if(toast.textContent)tt=setTimeout(()=>{toast.textContent=''},3500)}).observe(toast,{childList:true,characterData:true,subtree:true})}
+{let tt=null;new MutationObserver(()=>{clearTimeout(tt);if(toast.textContent){if(!stageVisible()||document.body.dataset.tab!=='stage')flashMsg(toast.textContent);tt=setTimeout(()=>{toast.textContent=''},3500)}}).observe(toast,{childList:true,characterData:true,subtree:true})}
 
 /* ================= v4.2: 첫 화면 바로 가기 · 저장 알림 · 글자 크기 ================= */
 $('firstDino').onclick=()=>goColor('trex');
@@ -2279,14 +2414,32 @@ $('saveWarnX').onclick=()=>{$('saveWarn').hidden=true};
   const ok=await restoreStage();
   // 처음 열면 빈 무대에서 시작 (예시 친구를 미리 넣지 않음)
   loadDex();renderBox();renderDex();renderStickers();restoreDraw();syncEmpty();
-  toast.textContent=ok?'친구를 톡 누르면 점프, 빈 곳을 누르면 걸어가요!':'그림을 그리거나 찍어서 첫 친구를 만들어 봐요!';
+  toast.textContent=ok?'친구를 톡 누르면 점프, 손가락으로 끌면 움직여요!':'그림을 그리거나 찍어서 첫 친구를 만들어 봐요!';
 })();
 requestAnimationFrame(loop);
 })();
 </script>
 <!--APPINFO--><script>
 document.addEventListener('touchstart',function(){},{passive:true});
-window.APP_INFO={"name": "Doodle", "repo": "mini-2026/doodle", "version": "5.0.14", "mount": ".ver", "notes": [{"v": "current", "d": "2026.12.27", "items": ["🔆 무대를 보거나 그림을 그리는 동안 화면이 꺼지지 않아요. 10분 동안 안 만지면 원래대로 꺼져요", "📱 화면이 꺼진 사이 휴대폰이 앱을 정리해도 앱이 꺼지지 않고 다시 열려요"]}, {"v": "v5.0.13", "d": "2026.12.27", "items": ["🔘 백업을 불러올 때 확인 창의 노란 버튼을 안전한 '돌아가기'로 바꿨어요. 기록이 바뀌는 '불러오기'는 빨간 글씨예요", "🔍 아이폰에서 입력칸을 누르면 화면이 확대되던 문제를 고쳤어요"]}, {"v": "v5.0.12", "d": "2026.12.27", "items": ["✨ 버튼을 누를 때 번쩍이지 않고 살짝 흐려져요"]}, {"v": "v5.0.11", "d": "2026.12.27", "items": ["💾 정보 창을 보는 중에 백업 알림이 위에 겹쳐 뜨지 않아요", "🧹 안 쓰는 이미지와 코드를 지웠어요"]}, {"v": "v5.0.10", "d": "2026.12.27", "items": ["🏷️ 왼쪽 아래 버전 표시를 작고 깔끔하게 바꿨어요. 앞 두 자리만 보이고, 누르면 전체 번호와 업데이트 내용이 나와요", "🟡 새 버전이 나오면 버전 글씨가 노랗고 굵게 바뀌어요"]}, {"v": "v5.0.9", "d": "2026.12.24", "items": ["📖 정보 창의 지난 업데이트 내용을 접어 뒀어요 — '지난 업데이트 보기'를 누르면 펼쳐져요"]}, {"v": "v5.0.8", "d": "2026.12.23", "items": ["🔧 정보 창을 열면 백업 알림 줄이 위에 겹쳐 보이던 것을 고쳤어요", "🔒 화면 보안 설정을 다른 앱과 같은 방식으로 더 단단하게 했어요"]}, {"v": "5.0.7", "d": "2026.12.23", "items": ["🔢 버전 표시를 아래 탭 줄 위로 옮겼어요 — 무대·그리기·연극·친구들 탭이 가려지지 않아요"]}, {"v": "5.0.6", "d": "2026.12.23", "items": ["💾 백업한 지 오래되면 화면 위에 한 줄로 알려 드리고, 정보 창에서 마지막 백업 날짜를 볼 수 있어요"]}, {"v": "5.0.5", "d": "2026.12.22", "items": ["🤖 자동 놀이·소리·사진 버튼과 제목 아이콘도 모두 새 그림으로 맞췄어요"]}, {"v": "5.0.4", "d": "2026.12.22", "items": ["🎨 메뉴·공룡 놀이·그리기 도구 아이콘을 새 그림으로 바꿨어요 — 어느 폰에서나 똑같이 보여요", "🏅 공룡 스티커 7개가 진짜 스티커 그림이 됐어요. 아직 못 받은 스티커는 그림자로 보여요", "🦴 화석 발굴 모래가 진짜 발굴장처럼 바뀌었어요"]}, {"v": "5.0.3", "d": "2026.12.22", "items": ["📖 공룡 도감이 12마리에서 51마리로 늘었어요 — 모두 설명을 읽어 주고, 새 스티커 3개도 있어요", "🏞️ 무대 배경을 작은 그림을 보고 고를 수 있어요", "🦖 공룡이 걸어가는 방향을 바라보게 고쳤어요", "🧹 예전 밑그림과 예전 배경은 지웠어요"]}, {"v": "5.0.2", "d": "2026.12.22", "items": ["🏞️ 무대 배경을 그림책 같은 새 그림으로 바꾸고 공룡 시대·바닷속·성 앞마당을 더했어요", "👑 공주·로봇·유니콘·성·용·쥐·아기 공룡 알 밑그림도 새 그림체로 바꿨어요", "🥚 아기 공룡이 알에서 머리와 두 팔을 흔들어요"]}, {"v": "5.0.1", "d": "2026.12.22", "items": ["🎨 밑그림을 새 그림체로 바꾸고 28가지에서 207가지로 늘렸어요 — 공룡·동물·탈것·음식·동화 나라", "🦖 공룡 11마리의 팔다리·꼬리 움직임을 새 그림에 맞추고, 움직일 때 머리가 안 보이던 문제를 고쳤어요", "🖍️ 색칠하던 그림은 예전 밑그림 그대로 이어서 칠할 수 있어요"]}, {"v": "5.0.0", "d": "2026.12.21", "items": ["☀️ 화면이 어둡게 보이던 문제를 고쳤어요 — 업데이트하면 한 번 '밝게'로 맞춰요 (어둡게 쓰려면 정보 창 '화면'에서 다시 골라 주세요)", "🔢 버전 표시를 새 방식(5.0.0)으로 바꿨어요"]}, {"v": "4.21", "d": "2026.12.21", "items": ["🎨 화면 색·글자 크기를 왼쪽 아래 버전을 누르면 나오는 정보 창의 '화면' 칸으로 옮겼어요 (모든 앱 같은 자리)", "☀️ 화면 색 기본값을 '밝게'로 바꿨어요"]}, {"v": "4.20", "d": "2026.12.21", "items": ["🔄 웹페이지 정보 창도 앱처럼 '지금 쓰는 버전이 최신이에요'와 새 버전 확인 버튼이 보여요"]}, {"v": "4.19", "d": "2026.12.13", "items": ["🔄 정보 창의 '새 버전 확인'을 동그란 아이콘 버튼으로 바꾸고, 버튼을 누르기 쉽게 했어요"]}, {"v": "4.18", "d": "2026.12.13", "items": ["🎨 왼쪽 아래 버전 표시를 모든 앱과 같은 모양·크기로 맞췄어요. 새 버전이 있으면 연노랑으로 바뀌어요", "🗂️ 버전을 누르면 나오는 정보 창을 모든 앱과 같은 카드 모양으로 바꿨어요", "✨ 업데이트 버튼을 작게 줄이고 이름을 '업데이트'로 짧게 바꿨어요"]}, {"v": "v4.17", "d": "2026.12.13", "items": ["🔔 새 버전 알림 창을 없앴어요. 새 버전이 나오면 왼쪽 아래 버전 표시가 진한 노란색으로 바뀌어요 — 눌러서 받으면 돼요"]}, {"v": "v4.16", "d": "2026.12.13", "items": ["🔔 새 버전 확인이 안 됐을 때 '최신이에요'로 잘못 보이던 문제를 고쳤어요. 이제 30분마다 새 버전을 확인해요"]}, {"v": "v4.15", "d": "2026.12.11", "items": ["✏️ 안내 말을 더 다정하게 다듬었어요. 부모님 확인 창의 버튼 이름도 '답 확인'으로 바꿨어요"]}, {"v": "4.14", "d": "2026.12.08", "items": ["🔒 휴대폰 보안 검사(Play 프로텍트)에 걸리지 않도록 앱 안에서 바로 설치하는 기능을 뺐어요. 새 버전은 [업데이트 받기]를 누르면 브라우저에서 받아져요. 받은 파일을 열어 설치하면 돼요"]}, {"v": "v4.13", "d": "2026.12.04", "items": ["✨ 종이에 그린 그림을 찍으면 종이는 지우고 그림만 가져와요 (「✨ 종이 지우기」를 눌러 사진 그대로 쓸 수도 있어요)"]}, {"v": "v4.12", "d": "2026.12.04", "items": ["✏️ 백업 비밀번호가 틀렸을 때 어떻게 하면 되는지 같이 알려 드려요"]}, {"v": "v4.11", "d": "2026.12.03", "items": ["🛠️ 저장된 무대·친구 상자가 망가져 있어도 첫 화면이 그대로 보이고, 새 친구와 대사가 저장돼요", "🦖 \"다 지울까요?\"에서 취소하면 따라 그리던 공룡 정보가 그대로 남아요", "🗣️ 연극 시작 안내와 읽어 주기 버튼 이름을 쉽게 고쳤어요"]}, {"v": "v4.10", "d": "2026.11.27", "items": ["✏️ 글씨를 더 크고 또렷하게 바꿨어요", "📷 무대 사진에 '사진 저장' 버튼을 넣었어요", "🔒 부모님 확인 문제를 아이가 풀기 어려운 곱셈으로 바꿨어요"]}, {"v": "v4.9", "d": "2026.11.26", "items": ["🔢 버전 정보 창에 지난 버전 번호가 보여서 계속 '새 버전이 있어요'라고 뜨던 문제를 고쳤어요", "👓 아래 탭과 버튼 이름 글자를 더 크게 했어요"]}, {"v": "v4.8", "d": "2026.11.26", "items": ["🛡 너무 큰 백업 파일(50MB 넘음)과 내용이 빈 백업 파일은 불러오지 않아요. 지금 그림이 지워지지 않게 막았어요", "✏️ 저장한 뒤에는 '적던 글이 남아 있어요' 알림이 다시 뜨지 않아요"]}, {"v": "v4.7", "d": "2026.11.26", "items": ["⬇️ 새 버전을 앱 안에서 바로 받아요. 왼쪽 아래 버전을 누르고 '업데이트 받기'를 누르면 얼마나 받았는지(%) 보이고, 다 받으면 설치 화면이 열려요", "🔒 받은 파일이 Doodle에서 만든 진짜 새 버전인지 확인한 뒤에만 설치해요. 받은 파일은 앱을 다시 열 때 저절로 지워져요", "🙋 처음 한 번은 폰이 '설치 허용'을 물어봐요. 켜고 돌아오면 이어서 설치돼요. 잘 안 되면 '브라우저로 받기'를 누르면 돼요"]}, {"v": "v4.6", "d": "2026.11.26", "items": ["👆 버튼 크게: 그리기·연극·친구들 탭의 작은 버튼과 색 동그라미를 아이 손가락으로 누르기 쉽게 키웠어요", "↶ 되돌리기: 「다 지우기」를 한 번 더 눌러야 지워지고, 되돌리면 밑그림까지 돌아와요", "🎭 연극 대사와 장면의 ×도 한 번 더 눌러야 지워져요", "📤 그림 앨범의 그림 하나를 저장하거나 보낼 수 있어요", "⚡ 그림이 많이 쌓여도 앨범과 「살아나라!」가 느려지지 않게 했어요", "🧹 보내려고 잠깐 만든 사진·영상·백업 파일을 폰에 남기지 않아요", "✏️ '적던 글이 남아 있어요' 안내가 자꾸 뜨던 문제를 고치고, 아이폰·마이크 안내 문구를 상황에 맞게 바꿨어요"]}, {"v": "v4.5", "d": "2026.11.20", "items": ["📝 적던 글 지키기: 글을 적다가 앱이 꺼져도 사라지지 않아요. 다시 열어 같은 칸을 열면 적던 글이 그대로 이어져요 (필요 없으면 '지우기'를 눌러 주세요)"]}, {"v": "v4.4", "d": "2026.11.15", "items": ["✏️ 글자 다듬기: '저장하세요'를 '저장해 주세요'처럼 부드럽게 바꾸고, 띄어쓰기(읽어 줘요·알려 주기)를 맞췄어요. 비밀번호·저장 공간 안내를 다른 앱과 같은 말로 맞추고, '내 데이터 백업'을 '내 기록 백업'으로 바꿨어요"]}, {"v": "v4.3", "d": "2026.11.13", "items": ["🎪 친구가 없을 때 무대 버튼(연극·녹화·자동 놀이·사진)은 흐리게 보여요. 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고 친구 만드는 곳으로 안내해요", "🌗 부모님 칸에 「화면 색」이 생겼어요. 폰 설정 따라·밝게·어둡게 중에 골라요", "🎨 주황 버튼 색을 진하게 해서 흰 글씨가 더 잘 보여요. 새 버전 알림 글씨도 밝은 화면에서 잘 보이게 했어요", "🔒 백업 비밀번호를 더 튼튼하게 만들어요. 이제 8글자 이상이고, 숫자만 쓰면 한 번 더 확인해요 (예전에 만든 백업도 그대로 열려요)", "💾 저장이 안 될 때 알림 문구를 알기 쉽게 바꾸고, 또 실패하면 다시 알려 줘요", "🔒 아이폰 웹앱이 같은 주소의 다른 앱 저장 파일을 지우지 않게 고쳤어요", "왼쪽 아래 버전 글씨를 누르기 쉽게 조금 넓혔어요"]}, {"v": "v4.2", "d": "2026.11.13", "items": ["🦖 처음 열면 무대 아래에 「공룡 색칠부터 해 보기」 버튼이 있어요. 눌러서 바로 시작해요", "🎭 친구가 없을 때 연극 탭이나 친구 꾸미기를 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고, 「친구 만들러 가기」로 바로 가요", "▶ 무대 버튼 아래에 연극·녹화·자동 놀이·소리·사진 이름을 붙였어요. 오른쪽 위 말하기 버튼도 「한국어·영어·조용히」로 보여요", "💾 그림을 더 넉넉한 저장 공간에 보관해요. 그림이 많아도 안 사라지고, 저장이 안 되면 화면에 알려 줘요 (예전 그림은 저절로 옮겨져요)", "🔒 백업 파일에 비밀번호를 걸 수 있어요 (6글자 이상). 아이 그림과 목소리를 더 안전하게 지켜요", "🧸 친구 상자에서 ×를 한 번 더 눌러야 빠져요 (실수로 지우지 않게). 빼도 그림 앨범에는 남아요", "🌙 어두운 화면에서 스티커·도감 카드가 눈부시지 않게 했어요. 부모님 칸에 글자 크기(보통·크게·아주 크게)가 생겼어요", "🔤 낱말이 중간에서 끊기지 않게 줄을 바꿔요. 왼쪽 아래 버전 글씨가 화면 내용을 가리지 않아요", "🔒 보안: 폰 자동 백업으로 그림이 밖으로 나가지 않게 하고, 암호화 안 된 인터넷 주소는 막았어요. 글꼴 파일을 줄여 앱이 더 가벼워졌어요", "「무대에서 내보내기」→「무대에서 빼기」, 「모두 같게」→「모두 같은 움직임」으로 쉬운 말로 바꿨어요"]}, {"v": "v4.1", "d": "2026.11.12", "items": ["🦴 화석 발굴 버튼 이름을 다른 놀이와 같게 「살아나라!」로 맞췄어요", "🔒 앱을 만들 때 쓰는 부품 버전을 고정해서 더 안전하게 만들어요"]}, {"v": "v4.0", "d": "2026.11.08", "items": ["🦴 화석 발굴: 모래를 문질러 공룡 화석을 찾고 살려내요 (도감에도 들어가요)", "🥚 알 부화: 알을 색칠하고 살아나라! 하면 흔들흔들 깨지며 아기 공룡이 태어나요", "🔊 누구일까?: 설명을 듣고 공룡 세 마리 중에 맞혀요 (한국어·영어)", "✏️ 따라 그리기: 점선을 순서대로 따라 그리면 공룡 완성 (알·티라노·브라키오·스테고)", "🎤 목소리 이름: 이름을 말로 담으면 무대에서 누를 때마다 그 목소리로 불러 줘요", "📅 그림 앨범: 만든 친구들이 날짜별로 모여요", "📖 연극 그림책: 대사 한 줄이 한 쪽! 그림책(PDF)으로 저장·카톡 보내기", "🔒 놀이 시간(부모님): 정한 시간이 되면 친구들이 인사하고 커튼을 닫아요", "보안: 앱이 쓰지 않는 바깥 글꼴·그림 주소를 막고, 인터넷은 업데이트 확인 주소만 쓰게 했어요"]}, {"v": "v3.8", "d": "2026.11.05", "items": ["보안 강화: 앱 화면이 허락된 곳 말고는 스크립트를 불러오지 못하게 막고, 폰의 다른 파일을 읽지 못하게 하고, 업데이트 파일은 이 앱 저장소 주소에서만 받아요"]}, {"v": "v3.7", "d": "2026.11.05", "items": ["📷 그림 사진: 사진 찍기와 앨범 고르기를 따로 눌러요 (앱에서 카메라가 안 열리던 문제 고침)", "사진에서 원하는 곳만 손가락으로 둘러 고르면, 사진 모습 그대로 그리기 화면에 들어가요. 그 위에 그리고 색칠한 뒤 살아나라!", "말로 알려 주기를 한국어·영어 중에 골라요 (오른쪽 위 🗣️ 버튼: 한 → EN → 끄기)", "종이 색칠 놀이를 뺐어요"]}, {"v": "v3.6", "d": "2026.11.05", "items": ["공룡 밑그림 12종을 도감처럼 고급스럽게 새로 그렸어요 (팔다리·꼬리 움직임도 새 그림에 맞춤)", "사진으로 밑그림: 사진을 찍고 색칠하고 싶은 것만 손가락으로 빙 두르면 배경을 빼고 색칠 밑그림으로 바꿔요 (선 적게·보통·많이)", "만든 사진 밑그림은 밑그림 고르기 → 📸 내 사진에 모여요"]}, {"v": "v3.5", "d": "2026.11.05", "items": ["아이폰·아이패드에서도 써요 (사파리에서 열고 홈 화면에 추가)", "스케치북에 그린 그림 사진에서 책상·그림자·누런 종이·스프링을 빼고 그림만 오려 친구로", "띠링·쿵 같은 효과음을 뺐어요 (말소리·목소리·배경 음악은 그대로)", "내 기록 백업: 왼쪽 아래 버전 → 친구·그림·대본을 파일로 저장했다가 새 폰(아이폰도)에서 불러오기"]}, {"v": "v3.4", "d": "2026.11.01", "items": ["그리기 탭에서도 '📷 그림 사진'으로 종이에 그린 그림을 찍어 친구 만들기", "작은 폰에서 그리기 탭 위쪽 버튼 글자가 두 줄로 깨지지 않게"]}, {"v": "v3.3", "d": "2026.11.01", "items": ["공룡 3·6·9·12마리를 모으면 스티커를 받고, 도감을 다 채우면 축하 화면이 떠요", "친구들 탭 맨 위에 '새 친구 만들기' 버튼", "휴대폰 뒤로 가기 버튼으로 열린 창부터 닫아요 (예전에는 바로 앱이 꺼졌어요)"]}, {"v": "v3.2", "d": "2026.11.01", "items": ["작은 폰에서 친구들 탭이 옆으로 밀리던 문제를 고쳤어요", "작은 폰에서 무대 버튼이 화면 밖으로 나가지 않게 했어요", "친구가 없을 때 꾸미기 버튼을 누르면 친구부터 만들라고 알려 줘요"]}, {"v": "v3.1", "d": "2026.11.01", "items": ["처음 열면 빈 무대에서 시작해요 (예시 친구를 미리 넣지 않아요)", "보안: 앱 서명 키를 새로 바꿨어요. 이번 한 번만 지우고 새로 설치해 주세요", "왼쪽 아래 버전을 누르면 앱 정보·업데이트 내용을 볼 수 있고, 새 버전이 있으면 노란색으로 알려 줘요"]}, {"v": "v3.0", "d": "2026.10.30", "items": ["공룡이 공룡처럼 걷고 울고 꼬리를 흔들어요, 공룡 도감 12칸", "누르는 것마다 이름을 읽어 줘요", "팔다리 만들기, 종이 색칠, 장면이 있는 연극과 영상 저장", "앱을 껐다 켜도 무대·대본·그림이 그대로"]}, {"v": "v2.2", "d": "2026.10.29", "items": ["앱 받기·사용 설명 페이지", "화면을 길게 눌러도 글자가 선택되지 않아요", "펜 굵기 미리보기 모양 수정"]}, {"v": "v2.1", "d": "2026.10.29", "items": ["무대 버튼을 아이콘으로 작게 정리", "친구 꾸미기는 친구들 탭, 배경·음악은 연극 탭으로"]}, {"v": "v1.8", "d": "2026.10.28", "items": ["새 버전이 나오면 앱을 켤 때 알려 줘요", "업데이트해도 만든 친구들은 그대로"]}], "privacy": "그린 그림, 가져온 사진, 친구, 대본, 녹음한 목소리, 그림 앨범은 이 폰에만 저장돼요. 저장하거나 보내려고 잠깐 만든 파일은 다음에 보낼 때나 앱을 열 때 지워요. 폰 자동 백업에도 실리지 않아요. 인터넷은 새 버전을 확인하고 받을 때만 써요.", "backup": {"keys": ["living-drawing-box-v1", "doodle-*"], "idb": [{"db": "doodle-data", "store": "kv"}, {"db": "doodle-album", "store": "items"}]}};
+window.APP_INFO={"name": "Doodle", "repo": "mini-2026/doodle", "version": "5.0.15", "mount": ".ver", "notes": [{"v": "current", "d": "2026.12.30", "items": ["🎤 연극 탭에서 친구 얼굴을 누르고 말하면 바로 대사가 돼요. 글로 안 적어도 연극과 그림책이 만들어져요", "👆 무대에서 친구를 손가락으로 끌어 움직일 수 있어요. 연극 중에도 돼요", "📖 친구를 바꾸거나 모두 빼도 적어 둔 대사와 녹음이 사라지지 않아요", "🎨 그리기 화면이 한눈에 들어와요. 「살아나라!」가 늘 보이고, 가로로 들어도 도구가 다 보여요", "🪣 색칠통을 쓰면서 두 손가락으로 확대해도 잘못 칠해지지 않아요. 사진의 넓게 칠한 부분도 안 지워져요", "💾 그림이 많아도 백업을 다시 불러올 수 있고, 망가진 백업은 지금 기록을 건드리지 않아요", "🌙 놀이 시간이 끝난 다음 날에는 쉬는 화면이 저절로 풀리고 친구들도 깨어나요"]}, {"v": "v5.0.14", "d": "2026.12.27", "items": ["🔆 무대를 보거나 그림을 그리는 동안 화면이 꺼지지 않아요. 10분 동안 안 만지면 원래대로 꺼져요", "📱 화면이 꺼진 사이 휴대폰이 앱을 정리해도 앱이 꺼지지 않고 다시 열려요"]}, {"v": "v5.0.13", "d": "2026.12.27", "items": ["🔘 백업을 불러올 때 확인 창의 노란 버튼을 안전한 '돌아가기'로 바꿨어요. 기록이 바뀌는 '불러오기'는 빨간 글씨예요", "🔍 아이폰에서 입력칸을 누르면 화면이 확대되던 문제를 고쳤어요"]}, {"v": "v5.0.12", "d": "2026.12.27", "items": ["✨ 버튼을 누를 때 번쩍이지 않고 살짝 흐려져요"]}, {"v": "v5.0.11", "d": "2026.12.27", "items": ["💾 정보 창을 보는 중에 백업 알림이 위에 겹쳐 뜨지 않아요", "🧹 안 쓰는 이미지와 코드를 지웠어요"]}, {"v": "v5.0.10", "d": "2026.12.27", "items": ["🏷️ 왼쪽 아래 버전 표시를 작고 깔끔하게 바꿨어요. 앞 두 자리만 보이고, 누르면 전체 번호와 업데이트 내용이 나와요", "🟡 새 버전이 나오면 버전 글씨가 노랗고 굵게 바뀌어요"]}, {"v": "v5.0.9", "d": "2026.12.24", "items": ["📖 정보 창의 지난 업데이트 내용을 접어 뒀어요 — '지난 업데이트 보기'를 누르면 펼쳐져요"]}, {"v": "v5.0.8", "d": "2026.12.23", "items": ["🔧 정보 창을 열면 백업 알림 줄이 위에 겹쳐 보이던 것을 고쳤어요", "🔒 화면 보안 설정을 다른 앱과 같은 방식으로 더 단단하게 했어요"]}, {"v": "5.0.7", "d": "2026.12.23", "items": ["🔢 버전 표시를 아래 탭 줄 위로 옮겼어요 — 무대·그리기·연극·친구들 탭이 가려지지 않아요"]}, {"v": "5.0.6", "d": "2026.12.23", "items": ["💾 백업한 지 오래되면 화면 위에 한 줄로 알려 드리고, 정보 창에서 마지막 백업 날짜를 볼 수 있어요"]}, {"v": "5.0.5", "d": "2026.12.22", "items": ["🤖 자동 놀이·소리·사진 버튼과 제목 아이콘도 모두 새 그림으로 맞췄어요"]}, {"v": "5.0.4", "d": "2026.12.22", "items": ["🎨 메뉴·공룡 놀이·그리기 도구 아이콘을 새 그림으로 바꿨어요 — 어느 폰에서나 똑같이 보여요", "🏅 공룡 스티커 7개가 진짜 스티커 그림이 됐어요. 아직 못 받은 스티커는 그림자로 보여요", "🦴 화석 발굴 모래가 진짜 발굴장처럼 바뀌었어요"]}, {"v": "5.0.3", "d": "2026.12.22", "items": ["📖 공룡 도감이 12마리에서 51마리로 늘었어요 — 모두 설명을 읽어 주고, 새 스티커 3개도 있어요", "🏞️ 무대 배경을 작은 그림을 보고 고를 수 있어요", "🦖 공룡이 걸어가는 방향을 바라보게 고쳤어요", "🧹 예전 밑그림과 예전 배경은 지웠어요"]}, {"v": "5.0.2", "d": "2026.12.22", "items": ["🏞️ 무대 배경을 그림책 같은 새 그림으로 바꾸고 공룡 시대·바닷속·성 앞마당을 더했어요", "👑 공주·로봇·유니콘·성·용·쥐·아기 공룡 알 밑그림도 새 그림체로 바꿨어요", "🥚 아기 공룡이 알에서 머리와 두 팔을 흔들어요"]}, {"v": "5.0.1", "d": "2026.12.22", "items": ["🎨 밑그림을 새 그림체로 바꾸고 28가지에서 207가지로 늘렸어요 — 공룡·동물·탈것·음식·동화 나라", "🦖 공룡 11마리의 팔다리·꼬리 움직임을 새 그림에 맞추고, 움직일 때 머리가 안 보이던 문제를 고쳤어요", "🖍️ 색칠하던 그림은 예전 밑그림 그대로 이어서 칠할 수 있어요"]}, {"v": "5.0.0", "d": "2026.12.21", "items": ["☀️ 화면이 어둡게 보이던 문제를 고쳤어요 — 업데이트하면 한 번 '밝게'로 맞춰요 (어둡게 쓰려면 정보 창 '화면'에서 다시 골라 주세요)", "🔢 버전 표시를 새 방식(5.0.0)으로 바꿨어요"]}, {"v": "4.21", "d": "2026.12.21", "items": ["🎨 화면 색·글자 크기를 왼쪽 아래 버전을 누르면 나오는 정보 창의 '화면' 칸으로 옮겼어요 (모든 앱 같은 자리)", "☀️ 화면 색 기본값을 '밝게'로 바꿨어요"]}, {"v": "4.20", "d": "2026.12.21", "items": ["🔄 웹페이지 정보 창도 앱처럼 '지금 쓰는 버전이 최신이에요'와 새 버전 확인 버튼이 보여요"]}, {"v": "4.19", "d": "2026.12.13", "items": ["🔄 정보 창의 '새 버전 확인'을 동그란 아이콘 버튼으로 바꾸고, 버튼을 누르기 쉽게 했어요"]}, {"v": "4.18", "d": "2026.12.13", "items": ["🎨 왼쪽 아래 버전 표시를 모든 앱과 같은 모양·크기로 맞췄어요. 새 버전이 있으면 연노랑으로 바뀌어요", "🗂️ 버전을 누르면 나오는 정보 창을 모든 앱과 같은 카드 모양으로 바꿨어요", "✨ 업데이트 버튼을 작게 줄이고 이름을 '업데이트'로 짧게 바꿨어요"]}, {"v": "v4.17", "d": "2026.12.13", "items": ["🔔 새 버전 알림 창을 없앴어요. 새 버전이 나오면 왼쪽 아래 버전 표시가 진한 노란색으로 바뀌어요 — 눌러서 받으면 돼요"]}, {"v": "v4.16", "d": "2026.12.13", "items": ["🔔 새 버전 확인이 안 됐을 때 '최신이에요'로 잘못 보이던 문제를 고쳤어요. 이제 30분마다 새 버전을 확인해요"]}, {"v": "v4.15", "d": "2026.12.11", "items": ["✏️ 안내 말을 더 다정하게 다듬었어요. 부모님 확인 창의 버튼 이름도 '답 확인'으로 바꿨어요"]}, {"v": "4.14", "d": "2026.12.08", "items": ["🔒 휴대폰 보안 검사(Play 프로텍트)에 걸리지 않도록 앱 안에서 바로 설치하는 기능을 뺐어요. 새 버전은 [업데이트 받기]를 누르면 브라우저에서 받아져요. 받은 파일을 열어 설치하면 돼요"]}, {"v": "v4.13", "d": "2026.12.04", "items": ["✨ 종이에 그린 그림을 찍으면 종이는 지우고 그림만 가져와요 (「✨ 종이 지우기」를 눌러 사진 그대로 쓸 수도 있어요)"]}, {"v": "v4.12", "d": "2026.12.04", "items": ["✏️ 백업 비밀번호가 틀렸을 때 어떻게 하면 되는지 같이 알려 드려요"]}, {"v": "v4.11", "d": "2026.12.03", "items": ["🛠️ 저장된 무대·친구 상자가 망가져 있어도 첫 화면이 그대로 보이고, 새 친구와 대사가 저장돼요", "🦖 \"다 지울까요?\"에서 취소하면 따라 그리던 공룡 정보가 그대로 남아요", "🗣️ 연극 시작 안내와 읽어 주기 버튼 이름을 쉽게 고쳤어요"]}, {"v": "v4.10", "d": "2026.11.27", "items": ["✏️ 글씨를 더 크고 또렷하게 바꿨어요", "📷 무대 사진에 '사진 저장' 버튼을 넣었어요", "🔒 부모님 확인 문제를 아이가 풀기 어려운 곱셈으로 바꿨어요"]}, {"v": "v4.9", "d": "2026.11.26", "items": ["🔢 버전 정보 창에 지난 버전 번호가 보여서 계속 '새 버전이 있어요'라고 뜨던 문제를 고쳤어요", "👓 아래 탭과 버튼 이름 글자를 더 크게 했어요"]}, {"v": "v4.8", "d": "2026.11.26", "items": ["🛡 너무 큰 백업 파일(50MB 넘음)과 내용이 빈 백업 파일은 불러오지 않아요. 지금 그림이 지워지지 않게 막았어요", "✏️ 저장한 뒤에는 '적던 글이 남아 있어요' 알림이 다시 뜨지 않아요"]}, {"v": "v4.7", "d": "2026.11.26", "items": ["⬇️ 새 버전을 앱 안에서 바로 받아요. 왼쪽 아래 버전을 누르고 '업데이트 받기'를 누르면 얼마나 받았는지(%) 보이고, 다 받으면 설치 화면이 열려요", "🔒 받은 파일이 Doodle에서 만든 진짜 새 버전인지 확인한 뒤에만 설치해요. 받은 파일은 앱을 다시 열 때 저절로 지워져요", "🙋 처음 한 번은 폰이 '설치 허용'을 물어봐요. 켜고 돌아오면 이어서 설치돼요. 잘 안 되면 '브라우저로 받기'를 누르면 돼요"]}, {"v": "v4.6", "d": "2026.11.26", "items": ["👆 버튼 크게: 그리기·연극·친구들 탭의 작은 버튼과 색 동그라미를 아이 손가락으로 누르기 쉽게 키웠어요", "↶ 되돌리기: 「다 지우기」를 한 번 더 눌러야 지워지고, 되돌리면 밑그림까지 돌아와요", "🎭 연극 대사와 장면의 ×도 한 번 더 눌러야 지워져요", "📤 그림 앨범의 그림 하나를 저장하거나 보낼 수 있어요", "⚡ 그림이 많이 쌓여도 앨범과 「살아나라!」가 느려지지 않게 했어요", "🧹 보내려고 잠깐 만든 사진·영상·백업 파일을 폰에 남기지 않아요", "✏️ '적던 글이 남아 있어요' 안내가 자꾸 뜨던 문제를 고치고, 아이폰·마이크 안내 문구를 상황에 맞게 바꿨어요"]}, {"v": "v4.5", "d": "2026.11.20", "items": ["📝 적던 글 지키기: 글을 적다가 앱이 꺼져도 사라지지 않아요. 다시 열어 같은 칸을 열면 적던 글이 그대로 이어져요 (필요 없으면 '지우기'를 눌러 주세요)"]}, {"v": "v4.4", "d": "2026.11.15", "items": ["✏️ 글자 다듬기: '저장하세요'를 '저장해 주세요'처럼 부드럽게 바꾸고, 띄어쓰기(읽어 줘요·알려 주기)를 맞췄어요. 비밀번호·저장 공간 안내를 다른 앱과 같은 말로 맞추고, '내 데이터 백업'을 '내 기록 백업'으로 바꿨어요"]}, {"v": "v4.3", "d": "2026.11.13", "items": ["🎪 친구가 없을 때 무대 버튼(연극·녹화·자동 놀이·사진)은 흐리게 보여요. 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고 친구 만드는 곳으로 안내해요", "🌗 부모님 칸에 「화면 색」이 생겼어요. 폰 설정 따라·밝게·어둡게 중에 골라요", "🎨 주황 버튼 색을 진하게 해서 흰 글씨가 더 잘 보여요. 새 버전 알림 글씨도 밝은 화면에서 잘 보이게 했어요", "🔒 백업 비밀번호를 더 튼튼하게 만들어요. 이제 8글자 이상이고, 숫자만 쓰면 한 번 더 확인해요 (예전에 만든 백업도 그대로 열려요)", "💾 저장이 안 될 때 알림 문구를 알기 쉽게 바꾸고, 또 실패하면 다시 알려 줘요", "🔒 아이폰 웹앱이 같은 주소의 다른 앱 저장 파일을 지우지 않게 고쳤어요", "왼쪽 아래 버전 글씨를 누르기 쉽게 조금 넓혔어요"]}, {"v": "v4.2", "d": "2026.11.13", "items": ["🦖 처음 열면 무대 아래에 「공룡 색칠부터 해 보기」 버튼이 있어요. 눌러서 바로 시작해요", "🎭 친구가 없을 때 연극 탭이나 친구 꾸미기를 누르면 「먼저 친구를 만들어 주세요」라고 알려 주고, 「친구 만들러 가기」로 바로 가요", "▶ 무대 버튼 아래에 연극·녹화·자동 놀이·소리·사진 이름을 붙였어요. 오른쪽 위 말하기 버튼도 「한국어·영어·조용히」로 보여요", "💾 그림을 더 넉넉한 저장 공간에 보관해요. 그림이 많아도 안 사라지고, 저장이 안 되면 화면에 알려 줘요 (예전 그림은 저절로 옮겨져요)", "🔒 백업 파일에 비밀번호를 걸 수 있어요 (6글자 이상). 아이 그림과 목소리를 더 안전하게 지켜요", "🧸 친구 상자에서 ×를 한 번 더 눌러야 빠져요 (실수로 지우지 않게). 빼도 그림 앨범에는 남아요", "🌙 어두운 화면에서 스티커·도감 카드가 눈부시지 않게 했어요. 부모님 칸에 글자 크기(보통·크게·아주 크게)가 생겼어요", "🔤 낱말이 중간에서 끊기지 않게 줄을 바꿔요. 왼쪽 아래 버전 글씨가 화면 내용을 가리지 않아요", "🔒 보안: 폰 자동 백업으로 그림이 밖으로 나가지 않게 하고, 암호화 안 된 인터넷 주소는 막았어요. 글꼴 파일을 줄여 앱이 더 가벼워졌어요", "「무대에서 내보내기」→「무대에서 빼기」, 「모두 같게」→「모두 같은 움직임」으로 쉬운 말로 바꿨어요"]}, {"v": "v4.1", "d": "2026.11.12", "items": ["🦴 화석 발굴 버튼 이름을 다른 놀이와 같게 「살아나라!」로 맞췄어요", "🔒 앱을 만들 때 쓰는 부품 버전을 고정해서 더 안전하게 만들어요"]}, {"v": "v4.0", "d": "2026.11.08", "items": ["🦴 화석 발굴: 모래를 문질러 공룡 화석을 찾고 살려내요 (도감에도 들어가요)", "🥚 알 부화: 알을 색칠하고 살아나라! 하면 흔들흔들 깨지며 아기 공룡이 태어나요", "🔊 누구일까?: 설명을 듣고 공룡 세 마리 중에 맞혀요 (한국어·영어)", "✏️ 따라 그리기: 점선을 순서대로 따라 그리면 공룡 완성 (알·티라노·브라키오·스테고)", "🎤 목소리 이름: 이름을 말로 담으면 무대에서 누를 때마다 그 목소리로 불러 줘요", "📅 그림 앨범: 만든 친구들이 날짜별로 모여요", "📖 연극 그림책: 대사 한 줄이 한 쪽! 그림책(PDF)으로 저장·카톡 보내기", "🔒 놀이 시간(부모님): 정한 시간이 되면 친구들이 인사하고 커튼을 닫아요", "보안: 앱이 쓰지 않는 바깥 글꼴·그림 주소를 막고, 인터넷은 업데이트 확인 주소만 쓰게 했어요"]}, {"v": "v3.8", "d": "2026.11.05", "items": ["보안 강화: 앱 화면이 허락된 곳 말고는 스크립트를 불러오지 못하게 막고, 폰의 다른 파일을 읽지 못하게 하고, 업데이트 파일은 이 앱 저장소 주소에서만 받아요"]}, {"v": "v3.7", "d": "2026.11.05", "items": ["📷 그림 사진: 사진 찍기와 앨범 고르기를 따로 눌러요 (앱에서 카메라가 안 열리던 문제 고침)", "사진에서 원하는 곳만 손가락으로 둘러 고르면, 사진 모습 그대로 그리기 화면에 들어가요. 그 위에 그리고 색칠한 뒤 살아나라!", "말로 알려 주기를 한국어·영어 중에 골라요 (오른쪽 위 🗣️ 버튼: 한 → EN → 끄기)", "종이 색칠 놀이를 뺐어요"]}, {"v": "v3.6", "d": "2026.11.05", "items": ["공룡 밑그림 12종을 도감처럼 고급스럽게 새로 그렸어요 (팔다리·꼬리 움직임도 새 그림에 맞춤)", "사진으로 밑그림: 사진을 찍고 색칠하고 싶은 것만 손가락으로 빙 두르면 배경을 빼고 색칠 밑그림으로 바꿔요 (선 적게·보통·많이)", "만든 사진 밑그림은 밑그림 고르기 → 📸 내 사진에 모여요"]}, {"v": "v3.5", "d": "2026.11.05", "items": ["아이폰·아이패드에서도 써요 (사파리에서 열고 홈 화면에 추가)", "스케치북에 그린 그림 사진에서 책상·그림자·누런 종이·스프링을 빼고 그림만 오려 친구로", "띠링·쿵 같은 효과음을 뺐어요 (말소리·목소리·배경 음악은 그대로)", "내 기록 백업: 왼쪽 아래 버전 → 친구·그림·대본을 파일로 저장했다가 새 폰(아이폰도)에서 불러오기"]}, {"v": "v3.4", "d": "2026.11.01", "items": ["그리기 탭에서도 '📷 그림 사진'으로 종이에 그린 그림을 찍어 친구 만들기", "작은 폰에서 그리기 탭 위쪽 버튼 글자가 두 줄로 깨지지 않게"]}, {"v": "v3.3", "d": "2026.11.01", "items": ["공룡 3·6·9·12마리를 모으면 스티커를 받고, 도감을 다 채우면 축하 화면이 떠요", "친구들 탭 맨 위에 '새 친구 만들기' 버튼", "휴대폰 뒤로 가기 버튼으로 열린 창부터 닫아요 (예전에는 바로 앱이 꺼졌어요)"]}, {"v": "v3.2", "d": "2026.11.01", "items": ["작은 폰에서 친구들 탭이 옆으로 밀리던 문제를 고쳤어요", "작은 폰에서 무대 버튼이 화면 밖으로 나가지 않게 했어요", "친구가 없을 때 꾸미기 버튼을 누르면 친구부터 만들라고 알려 줘요"]}, {"v": "v3.1", "d": "2026.11.01", "items": ["처음 열면 빈 무대에서 시작해요 (예시 친구를 미리 넣지 않아요)", "보안: 앱 서명 키를 새로 바꿨어요. 이번 한 번만 지우고 새로 설치해 주세요", "왼쪽 아래 버전을 누르면 앱 정보·업데이트 내용을 볼 수 있고, 새 버전이 있으면 노란색으로 알려 줘요"]}, {"v": "v3.0", "d": "2026.10.30", "items": ["공룡이 공룡처럼 걷고 울고 꼬리를 흔들어요, 공룡 도감 12칸", "누르는 것마다 이름을 읽어 줘요", "팔다리 만들기, 종이 색칠, 장면이 있는 연극과 영상 저장", "앱을 껐다 켜도 무대·대본·그림이 그대로"]}, {"v": "v2.2", "d": "2026.10.29", "items": ["앱 받기·사용 설명 페이지", "화면을 길게 눌러도 글자가 선택되지 않아요", "펜 굵기 미리보기 모양 수정"]}, {"v": "v2.1", "d": "2026.10.29", "items": ["무대 버튼을 아이콘으로 작게 정리", "친구 꾸미기는 친구들 탭, 배경·음악은 연극 탭으로"]}, {"v": "v1.8", "d": "2026.10.28", "items": ["새 버전이 나오면 앱을 켤 때 알려 줘요", "업데이트해도 만든 친구들은 그대로"]}], "privacy": "그린 그림, 가져온 사진, 친구, 대본, 녹음한 목소리, 그림 앨범은 이 폰에만 저장돼요. 저장하거나 보내려고 잠깐 만든 파일은 다음에 보낼 때나 앱을 열 때 지워요. 폰 자동 백업에도 실리지 않아요. 인터넷은 새 버전을 확인하고 받을 때만 써요.", "backup": {"keys": ["living-drawing-box-v1", "doodle-*"], "idb": [{"db": "doodle-data", "store": "kv"}, {"db": "doodle-album", "store": "items"}]}};
+/* 백업 검사·개수 세기 (이미지는 data:image, 목소리는 data:audio만) */
+(function(){var B=window.APP_INFO.backup,J=function(v){try{return JSON.parse(v)}catch(e){return undefined}};
+  var img=function(v){return typeof v==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/]/.test(v)},voc=function(v){return v==null||(typeof v==='string'&&/^data:audio\//.test(v))};
+  var obj=function(v){return !!v&&typeof v==='object'&&!Array.isArray(v)};
+  B.checkRow=function(d,k,v){
+    if(d.db==='doodle-album')return obj(v)&&img(v.img)&&voc(v.voice)&&(v.name==null||typeof v.name==='string');
+    if(typeof v!=='string')return false;if(k!=='living-drawing-box-v1'&&!/^doodle-(stage|draw|dex)-v1$/.test(k))return true;
+    var j=J(v);if(j===undefined)return false;if(j===null)return true;
+    if(k==='living-drawing-box-v1')return Array.isArray(j)&&j.every(function(x){return obj(x)&&img(x.img)&&voc(x.voice)});
+    if(k==='doodle-stage-v1')return obj(j)&&Array.isArray(j.chars)&&j.chars.every(function(c){return obj(c)&&img(c.img)});
+    return obj(j)};
+  B.count=function(o,rows){var box=0,alb=0,stage=0,talk=0,dex=0,draw=0,see=function(k,v){var j=J(v);if(!j)return;
+      if(k==='living-drawing-box-v1'&&Array.isArray(j))box=j.length;
+      if(k==='doodle-stage-v1'){stage=(j.chars||[]).length;talk=(Array.isArray(j.script)?j.script:[]).length}
+      if(k==='doodle-dex-v1')dex=Object.keys(j).length;if(k==='doodle-draw-v1')draw=j.img||j.sketch?1:0};
+    rows.forEach(function(r){if(r[0].db==='doodle-album')alb++;else see(r[1],r[2])});Object.keys(o.ls||{}).forEach(function(k){see(k,o.ls[k])});
+    return{total:box+alb+stage+talk+dex+draw,text:'상자 친구 '+box+'명, 앨범 그림 '+alb+'장, 무대 친구 '+stage+'명, 대사 '+talk+'줄'}};
+  B.hasData=function(){return !!(window.doodleHasData&&window.doodleHasData())}})();
 window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());window.APP_INFO.updBridge='DoodleUpd';window.APP_INFO.web=!window.APP_INFO.online&&/github\.io$/.test(location.hostname);if(window.APP_INFO.online)window.APP_INFO.backup.save=function(n,t){var P=Capacitor.Plugins;if(!P.Filesystem||!P.Share)return false;return Promise.resolve(window.doodleCleanCache&&window.doodleCleanCache()).then(function(){return P.Filesystem.writeFile({path:n,data:t,directory:'CACHE',encoding:'utf8'})}).then(function(w){return P.Share.share({title:n,files:[w.uri],dialogTitle:'백업 파일 저장하기'})}).then(function(){return true},function(e){if(/cancel/i.test(String(e&&e.message||e)))return false;throw e})};
 </script>
 <script>
@@ -2518,11 +2671,16 @@ window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacito
       }).then(function (rows) { db.close(); return Promise.all(rows.map(function (r) { return toPlain(r[1]).then(function (v) { return [r[0], v]; }); })); });
     });
   }
+  /* 한 번에 바꾸기: 하나라도 실패하면 거래 전체가 취소돼서 원래 기록이 남아요. 됐으면 true */
   function idbLoad(d, rows) {
     return idbOpen(d.db, d.store).then(function (db) {
-      if (!db || !db.objectStoreNames.contains(d.store)) return;
+      if (!db || !db.objectStoreNames.contains(d.store)) { if (db) db.close(); return false; }
       return new Promise(function (res) {
-        try { var tx = db.transaction(d.store, 'readwrite'), s = tx.objectStore(d.store); s.clear(); (rows || []).forEach(function (r) { s.put(fromPlain(r[1]), r[0]); }); tx.oncomplete = function () { db.close(); res(); }; tx.onerror = function () { db.close(); res(); }; } catch (e) { res(); }
+        var tx, end = function (ok) { try { db.close(); } catch (e) { /* 이미 닫힘 */ } res(ok); };
+        try {
+          tx = db.transaction(d.store, 'readwrite'); tx.oncomplete = function () { end(true); }; tx.onabort = function () { end(false); };
+          var st = tx.objectStore(d.store); st.clear(); rows.forEach(function (r) { st.put(fromPlain(r[1]), r[0]); });
+        } catch (e) { try { tx.abort(); } catch (e2) { end(false); } }
       });
     });
   }
@@ -2539,6 +2697,8 @@ window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacito
     Promise.all((B.idb || []).map(idbDump)).then(function (dumps) {
       var idb = {}; (B.idb || []).forEach(function (d, i) { idb[d.db + '/' + d.store] = dumps[i]; });
       var text = JSON.stringify({ app: C.name, repo: C.repo, version: cur(), at: new Date().toISOString(), ls: ls, idb: idb });
+      if (text.length > BK_PACK) text = bkPack(text);
+      if (text.length * (pw ? 1.37 : 1) > BK_MAX) { bkSet('그림이 너무 많아서 백업 파일을 만들지 못했어요. 앨범에서 안 보는 그림을 지우고 다시 해 주세요.'); return; }
       if (!pw) { bkWrite(text); return; }
       return BLOCK.seal(text, pw).then(function (o) { bkWrite(JSON.stringify({ app: C.name, repo: C.repo, version: cur(), at: new Date().toISOString(), enc: 1, lock: o })); });
     }).catch(function () { bkDone(false); });
@@ -2559,18 +2719,52 @@ window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacito
     inp.addEventListener('change', function () { var f = inp.files && inp.files[0]; inp.remove(); if (!f) return; if (f.size > BK_MAX) { bkSet('백업 파일이 너무 커요 (' + (f.size / 1048576).toFixed(1) + 'MB). ' + (BK_MAX / 1048576) + 'MB까지 불러올 수 있어요.'); return; } var r = new FileReader(); r.onload = function () { bkOpened(String(r.result)); }; r.onerror = function () { bkOpened(null); }; r.readAsText(f); });
     inp.click();
   }
-  var BK_MAX = 50 * 1024 * 1024;
+  var BK_MAX = 150 * 1024 * 1024, BK_PACK = 20 * 1024 * 1024;
+  /* 큰 백업 줄이기: 상자·앨범·무대에 똑같이 들어 있는 이미지와 목소리는 한 번만 담아요 */
+  function bkPack(text) {
+    var imgs = [], at = Object.create(null), out = [], i = 0, p;
+    while ((p = text.indexOf('data:', i)) >= 0) {
+      var q = text.indexOf('"', p), e = q < 0 ? text.length : q; while (text.charAt(e - 1) === '\\') e--;
+      var u = text.slice(p, e);
+      if (u.length < 500 || u.indexOf('\\') >= 0) { out.push(text.slice(i, p + 5)); i = p + 5; continue; }
+      if (at[u] === undefined) { at[u] = imgs.length; imgs.push(u); }
+      out.push(text.slice(i, p), '@@img:' + at[u] + '@@'); i = e;
+    }
+    out.push(text.slice(i));
+    return JSON.stringify({ app: C.name, repo: C.repo, version: cur(), at: new Date().toISOString(), pack: 1, imgs: imgs, body: out.join('') });
+  }
+  function bkUnpack(o) {
+    if (!Array.isArray(o.imgs) || typeof o.body !== 'string' || !o.imgs.every(function (u) { return typeof u === 'string' && /^data:[\w/+.;=,\- ]+$/.test(u.slice(0, 200)) && !/["\\]/.test(u); })) return null;
+    var sum = o.body.length, bad = false; o.body.replace(/@@img:(\d+)@@/g, function (m, n) { if (o.imgs[n] === undefined) bad = true; else sum += o.imgs[n].length; return ''; });
+    if (bad || sum > BK_MAX * 3) return null;
+    try { return JSON.parse(o.body.replace(/@@img:(\d+)@@/g, function (m, n) { return o.imgs[n]; })); } catch (e) { return null; }
+  }
+  /* 백업 안에 무엇이 들었는지 세고, 모양이 틀리면 null (불러오기 전에 검사해서 지금 기록을 지키기) */
+  function bkRows(o) {
+    if (o.idb === undefined) return [];
+    if (!o.idb || typeof o.idb !== 'object' || Array.isArray(o.idb)) return null;
+    var all = [], ok = (B.idb || []).every(function (d) {
+      var rows = o.idb[d.db + '/' + d.store]; if (rows === undefined) return true;
+      return Array.isArray(rows) && rows.every(function (r) {
+        var good = Array.isArray(r) && r.length === 2 && (typeof r[0] === 'string' || (typeof r[0] === 'number' && isFinite(r[0]))) && r[1] != null && (!B.checkRow || B.checkRow(d, r[0], r[1]));
+        if (good) all.push([d, r[0], r[1]]); return good;
+      });
+    });
+    return ok ? all : null;
+  }
   function bkOpened(text) {
     if (text == null) { bkSet(''); return; }
     var o = null; try { o = JSON.parse(text); } catch (e) { o = null; }
     if (o && o.enc === 1 && o.lock && o.repo === C.repo) { bk.locked = o; bk.pending = null; bkSet(''); return; }
+    if (o && o.pack === 1 && o.repo === C.repo) { o = bkUnpack(o); if (!o) { bkSet('백업 파일이 망가졌어요. 다른 백업 파일을 골라 주세요. 지금 기록은 그대로예요.'); return; } }
     if (!o || typeof o.ls !== 'object' || !o.ls) { bkSet(o && o.enc === 1 && o.repo !== C.repo ? '다른 앱의 백업이에요. ' + C.name + ' 백업 파일을 골라 주세요.' : '이 파일은 백업 파일이 아니에요.'); return; }
     if (o.repo !== C.repo) { bkSet('이 파일은 ' + (o.app ? '“' + o.app + '” 앱의' : '다른 앱의') + ' 백업이에요. ' + C.name + ' 백업 파일을 골라 주세요.'); return; }
     // 빈 백업은 받지 않음 (받으면 지금 기록이 지워져요)
-    if (!bkHas(o)) { bkSet('백업 파일 안의 기록이 비어 있거나 망가졌어요. 다른 백업 파일을 골라 주세요. 지금 기록은 그대로예요.'); return; }
+    if (!bkRows(o) || !bkHas(o)) { bkSet('백업 파일 안의 기록이 비어 있거나 망가졌어요. 다른 백업 파일을 골라 주세요. 지금 기록은 그대로예요.'); return; }
     bk.pending = o; bkSet('');
   }
   function bkHas(o) {
+    if (B.count) return B.count(o, bkRows(o) || []).total > 0;
     var ks = (B && B.keys) || [], n = 0;
     var m = function (k) { return ks.some(function (p) { return k === p || (p.slice(-1) === '*' && String(k).indexOf(p.slice(0, -1)) === 0); }); };
     var k0 = ks.filter(function (k) { return k.slice(-1) !== '*'; })[0];
@@ -2580,7 +2774,7 @@ window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacito
       var j; try { j = JSON.parse(v); } catch (e) { if (v.trim()) n++; return; }
       if (j && typeof j === 'object' ? Object.keys(j).length : (j !== null && j !== '' && j !== false)) n++;
     });
-    if (o.idb && typeof o.idb === 'object' && JSON.stringify(o.idb).length > 20) n++;
+    n += (bkRows(o) || []).length;
     return n > 0;
   }
   function bkUnlock() {
@@ -2604,9 +2798,21 @@ window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacito
     /* 다시 열리기 전에 앱이 예전 기록을 덮어쓰지 못하게 잠금 */
     SP.setItem = function (k, v) { if (this === localStorage && bkMatch(k)) return; return set0.apply(this, arguments); };
     SP.removeItem = function (k) { if (this === localStorage && bkMatch(k)) return; return rm0.apply(this, arguments); };
-    Promise.all((B.idb || []).map(function (d) { var rows = o.idb && o.idb[d.db + '/' + d.store]; return rows ? idbLoad(d, rows) : Promise.resolve(); })).then(function () {
+    var jobs = (B.idb || []).filter(function (d) { return o.idb && o.idb[d.db + '/' + d.store]; }), done = [];
+    var fail = function () { /* 되돌리기: 이미 바꾼 저장소와 localStorage를 원래대로 */
+      return done.reduce(function (p, x) { return p.then(function () { return idbLoad(x[0], x[1]); }); }, Promise.resolve()).then(function () {
+        SP.setItem = set0; SP.removeItem = rm0;
+        try { lsKeys().forEach(function (k) { rm0.call(localStorage, k); }); Object.keys(old).forEach(function (k) { set0.call(localStorage, k, old[k]); }); } catch (e) { /* 무시 */ }
+        bk.pending = null; window.__bkBusy = false; bkSet('불러오지 못했어요. 저장 공간을 비우고 다시 해 주세요. 원래 기록은 그대로예요.');
+      });
+    };
+    jobs.reduce(function (p, d) {
+      return p.then(function () { return idbDump(d); }).then(function (before) {
+        return idbLoad(d, o.idb[d.db + '/' + d.store]).then(function (ok) { if (!ok) throw new Error('idb'); done.push([d, before]); });
+      });
+    }, Promise.resolve()).then(function () {
       bkSet('다 불러왔어요! 잠깐 뒤 다시 열려요.', true); setTimeout(function () { try { location.reload(); } catch (e) { /* 무시 */ } }, 700);
-    });
+    }, fail);
   }
   /* ── 백업 알림: 마지막으로 백업한 때를 기록하고, 오래 지났으면 화면 아래에 한 줄로 알려 준다 (12/23).
      앱이 APP_INFO.backup.hasData = fn -> true/false 를 주면 그걸 쓰고, 없으면 저장된 기록 크기로 짐작한다 ── */
@@ -2662,7 +2868,7 @@ window.APP_INFO.online=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacito
     if (!B) return '';
     var p = bk.pending, when = p && p.at ? new Date(p.at) : null;
     return '<p class="lbl">내 기록 백업</p>' + bakLine() +
-      (p ? '<p class="hint">' + esc((when && !isNaN(when) ? (when.getMonth() + 1) + '월 ' + when.getDate() + '일 ' : '') + '백업 (v' + (p.version || '?') + ')') + '을 불러오면 지금 이 폰의 ' + esc(C.name) + ' 기록이 백업 내용으로 바뀌어요.</p>' +
+      (p ? '<p class="hint">' + esc((when && !isNaN(when) ? (when.getMonth() + 1) + '월 ' + when.getDate() + '일 ' : '') + '백업 (v' + (p.version || '?') + ')') + '을 불러오면 지금 이 폰의 ' + esc(C.name) + ' 기록이 백업 내용으로 바뀌어요.</p>' + (B.count ? '<p class="hint">담긴 것: ' + esc(B.count(p, bkRows(p) || []).text) + '</p>' : '') +
         '<div class="row"><button class="btn bad" type="button" data-bk="apply"' + (bk.busy ? ' disabled' : '') + '>불러오기</button><button class="btn main" type="button" data-bk="cancel">돌아가기</button></div>'
       : bk.locked ? '<p class="hint">🔒 비밀번호가 걸린 백업이에요. 저장할 때 넣은 비밀번호를 넣어 주세요.</p><input class="pw" id="bk-upw" type="password" autocomplete="off" maxlength="40" placeholder="백업 비밀번호" aria-label="백업 비밀번호"><div class="row"><button class="btn main" type="button" data-bk="unlock"' + (bk.busy ? ' disabled' : '') + '>열기</button><button class="btn" type="button" data-bk="cancel">돌아가기</button></div>'
       : '<p class="hint">폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두면 좋아요. 파일은 내가 고른 곳에만 저장되고 인터넷으로 보내지 않아요. 아이 그림과 녹음한 목소리가 들어 있으니 비밀번호를 걸어 두면 더 안전해요.</p>' +
