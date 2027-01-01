@@ -110,6 +110,12 @@ const T={
  async 백업알림(){const {page,ctx}=await open();await friend(page,'알림');await wait(500);await page.reload();await wait(3800);
   ok('친구가 있으면 백업 알림이 뜸',await page.evaluate(()=>[...document.querySelectorAll('body>div')].some(e=>e.shadowRoot&&e.shadowRoot.querySelector('.b'))));await ctx.close();
   const b=await open();await wait(2600);ok('처음에는 안 뜸',await b.page.evaluate(()=>![...document.querySelectorAll('body>div')].some(e=>e.shadowRoot&&e.shadowRoot.querySelector('.b'))));await b.ctx.close()},
+ async 소품과알(){const {page,ctx,errs}=await open();await wait(900);
+  ok('소품 그림 4개가 불러와짐',await page.evaluate(()=>['crown','party','bow','flower'].every(k=>PROP_IMG[k].complete&&PROP_IMG[k].naturalWidth>0)));
+  ok('알 밑그림에 선이 있음',await page.evaluate(()=>{loadEgg();const d=lnx.getImageData(0,0,PW,PH).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>120)n++;return sketchKey==='hatch'&&n>5000}));
+  await friend(page,'가');await page.evaluate(()=>{for(let i=0;i<3;i++)localStorage.setItem('zz'+i,'x'.repeat(900))});await wait(2600);await tab(page,'draw');await wait(300);
+  ok('백업 알림이 위쪽 버튼을 안 가림',await page.evaluate(()=>{const h=[...document.querySelectorAll('body>div')].find(d=>d.shadowRoot&&d.shadowRoot.querySelector('.b'));return !!h&&h.shadowRoot.querySelector('.b').getBoundingClientRect().bottom<=$('eggBtn').getBoundingClientRect().top}));
+  ok('오류 0',!errs.length,errs.join());await ctx.close()},
 };
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const only=process.env.ONLY&&process.env.ONLY.split(',');
   for(const k in T){if(only&&!only.includes(k))continue;console.log('— '+k);try{await T[k]()}catch(e){ok(k+' 끝까지 실행',false,String(e.message).split('\n').slice(0,2).join(' '))}}
